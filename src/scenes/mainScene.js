@@ -94,6 +94,16 @@ export default class Animation extends Phaser.Scene {
         this.spawn = new Phaser.Math.Vector2(this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400); //coordenadas de la base (sitio de spawn)
         // creacion de elementos del juego:
         this.player = new Psy(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400, "psy", this.psyInventory).setScale(0.3);
+        this.luzAntorcha = this.add.container(this.player.x, this.player.y);
+        this.luzAntorcha.setDepth(150);
+
+        const radios = [160, 120, 80, 45];
+        radios.forEach(radio => {
+            const aro = this.add.circle(0, 0, radio, 0xffcc44, 0.2);
+            this.luzAntorcha.add(aro);
+        });
+        this.luzAntorcha.setVisible(false);
+        
         this.physics.add.collider(this.player, this.murosLayer);
         this.physics.add.collider(this.player, this.vallasLayer);
         this.physics.add.collider(this.player, this.tejadosLayer);
@@ -166,7 +176,7 @@ export default class Animation extends Phaser.Scene {
         
         //Creación de objetos
         this.itemsGroup.add(new Item(this, 1000, 1000, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
-        this.itemsGroup.add(new Item(this, 1055, 1055, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        this.itemsGroup.add(new Item(this, 1055, 1055, "torch", "torch", ITEM_ENCYCLOPEDIA));
         this.itemsGroup.add(new Item(this, 800, 800, "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(0.15));
 
         // esto es para cratear una sala y probar brochachos
@@ -192,14 +202,6 @@ export default class Animation extends Phaser.Scene {
 
         //Mira si el jugador ha colisionado con un objeto
         this.physics.add.overlap(this.player, this.itemsGroup, this.player.collectItem, null, this.player); //Null: callback 
-        //this.physics.add.collider(player,this.enemiesGroup);
-        //mira si el jugador ha colisionado con un enemigo y le resta vida al jugador,collider para que los dos no se transpasen
-        // this.physics.add.overlap(player, this.enemiesGroup, (player, enemy) => {
-        // if (enemy.canAttack()) {
-        //     player.takeDamage(enemy.damage);
-        //     }
-        // });
-        // this.physics.add.overlap(player, craftingTable, craftingTable.activateCrafting, null, player);  // esto no va uwu
 
         // aqui se ve si hay partida guardada o no
         if (this.savedGame) {
@@ -302,6 +304,12 @@ export default class Animation extends Phaser.Scene {
             this.player.revive(this.spawn.x, this.spawn.y); // revivimos al jugador
         }
 
+        if (this.player.equippedItem && this.player.equippedItem.type === "torch") {
+            this.luzAntorcha.setVisible(true);
+            this.luzAntorcha.setPosition(this.player.x, this.player.y);
+        } else {
+            this.luzAntorcha.setVisible(false);
+        }
         //Comprobamos si todas las salas han llegado al nivel máximo para sacar la escena de fin
         const todasAlMaximo = ROOMS_LIST.every(room => room.activeLevel == 3);
         if (todasAlMaximo) {

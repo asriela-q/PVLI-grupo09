@@ -115,7 +115,7 @@ export default class Load extends Phaser.Scene {
         // herramientas
         this.load.image("stone_sword", "./assets/images/placeholders/stone_sword.png");
         this.load.image("metal_sword", "./assets/images/placeholders/metal_sword.png");
-        this.load.image("torch", "./assets/images/sprites/torch.png");
+        this.load.image("torch", "./assets/images/sprites/Materials/torch.png");
         this.load.image("stone_pick", "./assets/images/placeholders/pick.jpg");
         this.load.image("iron_axe", "./assets/images/placeholders/axe.jpg");
         this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png");

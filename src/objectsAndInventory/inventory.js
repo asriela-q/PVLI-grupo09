@@ -181,7 +181,7 @@ export default class Inventory {
                     this.removeItemBySlot(i, 1);
                     this.renderInventory(scene, container, player);
                     } else if (player) {
-                        player.equipItemFromInventory(item.id);
+                        player.equipItemFromInventory(item.id, i);
                     }
                     
                 });

@@ -40,6 +40,8 @@ export default class Psy extends Phaser.GameObjects.Container {
         this.armorSprite.setVisible(false); // Oculta por defecto al empezar
         this.add(this.armorSprite);
 
+        this.torchTimer = 0; //Acumulador de tiempo para gastar durabilidad de la antorcha
+
         this.scene.add.existing(this); // Nos añadimos a la escena para ser mostrados
         this.scene.physics.add.existing(this); // Le añadimos físicas al jugador
         this.body.setAllowGravity(false); // Así el jugador no cae por la gravidad de la física
@@ -254,6 +256,23 @@ export default class Psy extends Phaser.GameObjects.Container {
         {
             this.scene.cam.flash(dt);
         }
+
+        if (this.torchLight) {
+            this.torchLight.setPosition(this.x, this.y);
+        }
+        if (this.equippedItem && this.equippedItem.type === "torch") {
+            this.torchTimer += dt;
+    
+            if (this.torchTimer >= 1000) {
+                this.torchTimer -= 1000;
+                this.useTool(); //Resta durabilidad y la desequipa y destruye si llega a 0 
+        
+                //Si el inventario está abierto, refrescamos para que desaparezca al romperse
+                if (!this.equippedItem && this.inventory.isVisible) {
+                    this.inventory.render(this.scene, this.inventory.currentX, this.inventory.currentY, this);
+                }
+            }
+        }
     }
 
     checkInteractable(){
@@ -399,6 +418,13 @@ export default class Psy extends Phaser.GameObjects.Container {
         if (this.equippedItem) {
             this.equipedItem.setTexture(this.equippedItem.id);
             this.equipedItem.setVisible(true);
+
+            if(this.equipedItem.type === "torch") {
+                this.torchLight.setVisible(true);
+            }
+            else {
+                this.torchLight.setVisible(false);
+            }
         } 
         else {
             this.equipedItem.setVisible(false);
@@ -407,7 +433,7 @@ export default class Psy extends Phaser.GameObjects.Container {
 
     equipItemFromInventory(itemId, slotIndex) {
         const itemInfo = this.inventory.ITEM_ENCYCLOPEDIA[itemId];
-        if (itemInfo && (itemInfo.type === "weapon" || itemInfo.type === "pick" || itemInfo.type === "shovel" || itemInfo.type === "axe")) {
+        if (itemInfo && (itemInfo.type === "weapon" || itemInfo.type === "pick" || itemInfo.type === "shovel" || itemInfo.type === "axe" || itemInfo.type === "torch")) {
             //Guardamos el id y su tipo para saber qué puede hacer después
             this.equippedItem = {
                 id: itemId,

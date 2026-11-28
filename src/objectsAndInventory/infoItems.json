@@ -244,9 +244,9 @@
     "torch" : {
         "name": "Torch", 
         "texture": "torch", 
-        "stackable": true, 
-        "maxStack": 30, 
-        "type": "object" 
+        "stackable": false,  
+        "type": "torch",
+        "maxDurability": 200
     },
     "metal" : {
         "name": "Metal", 
