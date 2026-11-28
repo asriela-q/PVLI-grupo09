@@ -88,6 +88,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("craftbg", "./assets/images/placeholders/craftbg.jpg");
         this.load.image("roombg", "./assets/images/placeholders/roombg.jpg");
         this.load.image("cookingbg", "./assets/images/placeholders/cookingbg.jpg");
+        this.load.image("lvlupbg", "./assets/images/placeholders/lvlupbg.jpg");
         this.load.image("square", "./assets/images/placeholders/square.jpg");
         this.load.image("green", "./assets/images/placeholders/verde.jpg");
         this.load.image("storageRoomBg", "./assets/images/placeholders/storageRoomBg.jpg");

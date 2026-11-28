@@ -9,7 +9,6 @@ var COOKING_LIST = [
         quant1: 1,  // cantidad del item 1 rquerida
         ing2: 'candy',  // item 2   
         quant2: 2  // cantidad del item 2 rquerida
-        // items: [{id: 'apple', quantity: 1}, {id: 'candy', quantity: 2}]
     },
     {  
         dish: 'bistec',
@@ -21,7 +20,83 @@ var COOKING_LIST = [
         quant1: 2,
         ing2: 'pepper',
         quant2: 2
-        // items: [{id: 'meat', quantity: 2}, {id: 'pepper', quantity: 2}]
+    },
+    {  
+        dish: 'pineapple_juice',
+        number: 2,
+        unlocked: true,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'pineapple',
+        quant1: 2,
+        ing2: 'ice',
+        quant2: 1
+    },
+    {  
+        dish: 'whole_wheat_bread',
+        number: 3,
+        unlocked: false,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'seeds',
+        quant1: 2,
+        ing2: 'bread',
+        quant2: 1
+    },
+    {  
+        dish: 'escalope',
+        number: 4,
+        unlocked: false,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'seeds',
+        quant1: 2,
+        ing2: 'meat',
+        quant2: 1
+    },
+    {  
+        dish: 'sandwich',
+        number: 5,
+        unlocked: false,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'bread',
+        quant1: 1,
+        ing2: 'meat',
+        quant2: 2
+    },
+    {  
+        dish: 'macedonia',
+        number: 6,
+        unlocked: false,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'pineapple',
+        quant1: 2,
+        ing2: 'apple',
+        quant2: 3
+    },
+    {  
+        dish: 'energy_bar',
+        number: 7,
+        unlocked: false,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'candy',
+        quant1: 2,
+        ing2: 'cereal',
+        quant2: 4
+    },
+    {  
+        dish: 'vegan_sandwich',
+        number: 8,
+        unlocked: false,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'pepper',
+        quant1: 2,
+        ing2: 'bread',
+        quant2: 1
     }
 ];
 

@@ -271,7 +271,7 @@ export default class Animation extends Phaser.Scene {
     }
 
     upgradeRoom(roomId) {
-        let bg = this.add.image(0, 0, "roombg").setOrigin(0,0);
+        let bg = this.add.image(0, 0, "lvlupbg").setOrigin(0,0);
         bg.setScale(1.2);
         console.log(roomId);
         const room = ROOMS_LIST.find(r => r.room === roomId);

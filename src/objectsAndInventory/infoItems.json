@@ -234,6 +234,22 @@
         "foodPoints": 30,
         "type": "food" 
     },
+    "candy" : {
+        "name": "Candy", 
+        "texture": "candy",
+        "stackable": true, 
+        "maxStack": 15, 
+        "foodPoints": 30,
+        "type": "food" 
+    },
+    "pepper" : {
+        "name": "Pepper", 
+        "texture": "pepper",
+        "stackable": true, 
+        "maxStack": 15, 
+        "foodPoints": 30,
+        "type": "food" 
+    },
     "straw" : {
         "name": "Straw", 
         "texture": "straw", 
