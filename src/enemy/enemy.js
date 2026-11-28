@@ -41,11 +41,11 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
     canAttack()
     {
         const now = this.scene.time.now
-        if(now-this.lastAttack<this.cooldown){
-            return false;}
+        if (now - this.lastAttack < this.cooldown){
+            return false;
+        }
         this.lastAttack = now;
         return true;
-
     }
 
     //método que gestiona el ataque al jugador
@@ -61,7 +61,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
 
         if(this.lifeBar)
         {
-            this.lifeBar.x = this.x - this.lifeBar.originalWidth /2; 
+            this.lifeBar.x = this.x - this.lifeBar.originalWidth * this.lifeBar.scaleX / 2; 
             this.lifeBar.y = this.y - this.displayHeight /2 - 10;
         }
 
@@ -76,9 +76,8 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
         let totalDamage = recDamage - this.defense;
         totalDamage = Math.max(1, totalDamage);
         this.currentLife -= totalDamage;
-        if(this.currentLife<=0)
+        if (this.currentLife <= 0)
         {
-            // TODO: hacer q el enemigo dropee bullshit
             this.currentLife = 0
             this.lifeBar.destroy();
             this.lifeBar = null;
@@ -88,7 +87,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
                 this.body.enable = false;
             }
         }
-        else{
+        else {
             this.lifeBar.updateBar(this.currentLife, this.maxLife);
         }
     }

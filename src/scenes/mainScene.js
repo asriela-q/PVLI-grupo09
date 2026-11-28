@@ -109,9 +109,12 @@ export default class Animation extends Phaser.Scene {
             allowGravity: false
         });
 
-        // hay que definir primero el grupo de los items
-        let testChest = new Chest(this, 500, 400, "chest", 'WOODEN', this.itemsGroup).setScale(0.25);
-        //testChest.on("pointerdown", ()=> testChest.getRandomItem());
+
+         this.surpriseChestsGroup = this.physics.add.group({
+            allowGravity: false,
+        });
+        let chest1 = new Chest(this, 500, 400, "chest", 'WOODEN', this.itemsGroup).setScale(0.25);
+        this.surpriseChestsGroup.add(chest1);
         
         //Grupo de Phaser para gestionar las físicas de los enemigos
         this.enemiesGroup = this.physics.add.group({
@@ -126,7 +129,7 @@ export default class Animation extends Phaser.Scene {
         this.interactGroup = this.physics.add.group({
             allowGravity: false,
         });
-        this.interactGroup.add(testChest);
+        this.interactGroup.add(chest1);
 
         this.resourcesGroup = this.physics.add.group({
             allowGravity: false,
@@ -211,7 +214,7 @@ export default class Animation extends Phaser.Scene {
             }
         }
 
-        this.capaLuz = this.add.rectangle(0, 0, w, h, 0xffffff).setAlpha(0);
+        this.capaLuz = this.add.rectangle( 0, 0, w * 5, h * 5, 0xffffff).setAlpha(0).setOrigin(0, 0);
         this.capaLuz.setScrollFactor(0);
         this.capaLuz.setDepth(100);
         
@@ -276,10 +279,6 @@ export default class Animation extends Phaser.Scene {
 
     update(t,dt) {
         this.player.setDepth(10 + this.player.y / 10000);
-        if (this.capaLuz) {
-            this.capaLuz.x = this.cameras.main.worldView.centerX;
-            this.capaLuz.y = this.cameras.main.worldView.centerY;
-        }
 
         if(!this.freezeScene && this.flecha) {
             this.flecha.angle += 0.2;
@@ -326,7 +325,7 @@ export default class Animation extends Phaser.Scene {
                 //Dia
                 {
                     alpha: 0, 
-                    duration: 120000, //Dos minutos
+                    duration: 3000, //Dos minutos
                     onStart: () => { 
                         this.actualizarFantasmas(false); 
                         this.doubleDropChance = 0.5;
@@ -338,7 +337,7 @@ export default class Animation extends Phaser.Scene {
                 },
                 {
                     alpha: 0,
-                    duration: 120000, 
+                    duration: 5000, 
                     onStart: () => {
                         this.capaLuz.setFillStyle(Phaser.Display.Color.GetColor(colorDia.r, colorDia.g, colorDia.b));
                     }
@@ -347,7 +346,7 @@ export default class Animation extends Phaser.Scene {
                 //Tarde
                 {
                     alpha: 0.4, 
-                    duration: 120000,
+                    duration: 3000,
                     onStart: () => { this.doubleDropChance = 0},
                     onUpdate: (tween) => {
                         let colorInterpolado = Phaser.Display.Color.Interpolate.ColorWithColor(colorDia, colorTarde, 100, tween.progress * 100);
@@ -365,7 +364,7 @@ export default class Animation extends Phaser.Scene {
                 //Noche
                 {
                     alpha: 0.3, 
-                    duration: 5000,
+                    duration: 3000,
                     onStart: () => { this.actualizarFantasmas(true); },
                     onUpdate: (tween) => {
                         let colorInterpolado = Phaser.Display.Color.Interpolate.ColorWithColor(colorTarde, colorNoche, 100, tween.progress * 100);
@@ -383,6 +382,7 @@ export default class Animation extends Phaser.Scene {
                         if (this.dayCounter % 3 === 0) {
                             this.mercadona.refreshProducts();
                             this.actualizarRecursos();
+                            this.actualizarCofres();
                         }
                         this.actualizarEnemigos();
                         this.cicloDia();
@@ -418,6 +418,14 @@ export default class Animation extends Phaser.Scene {
         this.enemiesGroup.getChildren().forEach(enemy => {
             if (!enemy.active) {
                 enemy.respawn();
+            }
+        });
+    }
+
+    actualizarCofres() {
+        this.surpriseChestsGroup.getChildren().forEach(chest => {
+            if (!chest.active) {
+                chest.respawn();
             }
         });
     }

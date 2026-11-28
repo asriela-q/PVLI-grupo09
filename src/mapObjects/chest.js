@@ -69,8 +69,10 @@ export default class Chest extends Phaser.GameObjects.Sprite {
         for (let i = 0; i < nItems; i++)
             this.group.add(new Item(this.scene, this.x, this.y, this.ITEM_ENCYCLOPEDIA[item].texture, item, this.ITEM_ENCYCLOPEDIA).setScale(0.15));
         
-        //console.log(this.scene + this.x + this.y + this.ITEM_ENCYCLOPEDIA[item].texture + item + this.ITEM_ENCYCLOPEDIA);
-        this.destroy(this);
+        this.setActive(false).setVisible(false);
+        if (this.body) {
+            this.body.enable = false;
+        }
     }
 
     // método auxiliar para comprobar si las probabilidades estan correctas (suman exactamente 100)
@@ -81,5 +83,12 @@ export default class Chest extends Phaser.GameObjects.Sprite {
             if (add == 100) return false;
         }
         return true; // si sale del for, add != 100 por lo q devolvemos true
+    }
+
+    respawn(){
+        this.setActive(true).setVisible(true);
+        if (this.body) {
+            this.body.enable = true;
+        }
     }
 }
