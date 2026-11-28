@@ -282,6 +282,18 @@
         "stackable": false, 
         "type": "resource" 
     },
+    "pan" : {
+        "name": "Pan", 
+        "texture": "pan",
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "anvil" : {
+        "name": "Anvil", 
+        "texture": "anvil",
+        "stackable": false, 
+        "type": "resource" 
+    },
     "Bread" : {
         "name": "Bread", 
         "texture": "bread",

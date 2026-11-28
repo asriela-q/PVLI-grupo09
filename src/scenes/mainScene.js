@@ -279,7 +279,7 @@ export default class Animation extends Phaser.Scene {
     }
 
 
-    update(t,dt) {
+    update(t, dt) {
         this.player.setDepth(10 + this.player.y / 10000);
 
         if(!this.freezeScene && this.flecha) {
@@ -333,7 +333,7 @@ export default class Animation extends Phaser.Scene {
                 //Dia
                 {
                     alpha: 0, 
-                    duration: 3000, //Dos minutos
+                    duration: 120000, //Dos minutos
                     onStart: () => { 
                         this.actualizarFantasmas(false); 
                         this.doubleDropChance = 0.5;
@@ -354,7 +354,7 @@ export default class Animation extends Phaser.Scene {
                 //Tarde
                 {
                     alpha: 0.4, 
-                    duration: 3000,
+                    duration: 120000,
                     onStart: () => { this.doubleDropChance = 0},
                     onUpdate: (tween) => {
                         let colorInterpolado = Phaser.Display.Color.Interpolate.ColorWithColor(colorDia, colorTarde, 100, tween.progress * 100);
@@ -372,7 +372,7 @@ export default class Animation extends Phaser.Scene {
                 //Noche
                 {
                     alpha: 0.3, 
-                    duration: 3000,
+                    duration: 120000,
                     onStart: () => { this.actualizarFantasmas(true); },
                     onUpdate: (tween) => {
                         let colorInterpolado = Phaser.Display.Color.Interpolate.ColorWithColor(colorTarde, colorNoche, 100, tween.progress * 100);
