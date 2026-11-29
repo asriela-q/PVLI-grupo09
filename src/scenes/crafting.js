@@ -272,26 +272,25 @@ export default class Animation extends Phaser.Scene {
 
     upgradeRoom(roomId) {
         let bg = this.add.image(0, 0, "lvlupbg").setOrigin(0,0);
-        bg.setScale(1.2);
+        bg.setScale(0.5);
         console.log(roomId);
+        var ing1; var ing2; var quant1; var quant2;
         const room = ROOMS_LIST.find(r => r.room === roomId);
         if (room.activeLevel === 1) {
-            if(this.inventory.checkInventory(room.ing1) >= room.quant1lvl2 &&
-               this.inventory.checkInventory(room.ing2) >= room.quant2lvl2) {
-                var green = this.add.image(20, 20, "green").setOrigin(0, 0).setInteractive();
-                green.setScale(0.4);
-                green.on("pointerdown", ()=>this.lvlUpRoom(room));
-                this.recipesContainer.add(green);
-            }
-            else {
-                var square = this.add.image(20, 20, "square").setOrigin(0, 0);
-                square.setScale(0.4);
-                this.recipesContainer.add(square);
-            }   
+            ing1 = room.ing1lvl2;
+            ing2 = room.ing2lvl2;
+            quant1 = room.quant1lvl2;
+            quant2 = room.quant2lvl2; 
         }
         else if (room.activeLevel === 2) {
-            if(this.inventory.checkInventory(room.ing1) >= room.quant1lvl3 &&
-               this.inventory.checkInventory(room.ing2) >= room.quant2lvl3) {
+            ing1 = room.ing1lvl3;
+            ing2 = room.ing2lvl3;
+            quant1 = room.quant1lvl3;
+            quant2 = room.quant2lvl3;  
+        }
+
+        if (this.inventory.checkInventory(ing1) >= quant1 &&
+               this.inventory.checkInventory(ing2) >= quant2) {
                 var green = this.add.image(20, 20, "green").setOrigin(0, 0).setInteractive();
                 green.setScale(0.4);
                 green.on("pointerdown", ()=>this.lvlUpRoom(room));
@@ -301,14 +300,13 @@ export default class Animation extends Phaser.Scene {
                 var square = this.add.image(20, 20, "square").setOrigin(0, 0);
                 square.setScale(0.4);
                 this.recipesContainer.add(square);
-            }   
-        }
+            } 
 
         let object = this.add.image(25, 25, room.room).setOrigin(0, 0);
         object.setScale(0.1);
-        let ingredient1 = this.add.image(125, 25, room.ing1).setOrigin(0, 0);
+        let ingredient1 = this.add.image(125, 25, ing1).setOrigin(0, 0);
         ingredient1.setScale(0.1);
-        let ingredient2 = this.add.image(225, 25, room.ing2).setOrigin(0, 0);
+        let ingredient2 = this.add.image(225, 25, ing2).setOrigin(0, 0);
         ingredient2.setScale(0.1);
 
         this.recipesContainer.add([object, ingredient1, ingredient2]);

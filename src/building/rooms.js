@@ -9,12 +9,15 @@ var ROOMS_LIST = [
         ing1: 'stone',  // item 1
         quant1: 6,  // cantidad del item 1 rquerida
         ing2: 'wood',  // item 2
-        quant2: 20,  // cantidad del item 2 rquerida
-        quant1lvl2: 12,
-        quant2lvl2: 30,
-        quant1lvl3: 18,
-        quant2lvl3 : 50
-        // items_lvl0: [{id: 'metal', quantity: 6}, {id: 'wood', quantity: 20}]  // items para construir la sala al nivel 0
+        quant2: 15,  // cantidad del item 2 rquerida
+        ing1lvl2: 'metal',
+        quant1lvl2: 5,
+        ing2lvl2: 'iron',
+        quant2lvl2: 5,
+        ing1lvl3: 'fang',
+        quant1lvl3: 10,
+        ing2lvl3: 'stone_pick',
+        quant2lvl3 : 1
     },
     {  
         room: 'kitchen',
@@ -24,14 +27,17 @@ var ROOMS_LIST = [
         craftable: false,
         numIngredients: 2,  // el número de items que requiere su crafteo
         ing1: 'metal',  // item 1
-        quant1: 6,  // cantidad del item 1 rquerida
-        ing2: 'wood',  // item 2
-        quant2: 20,  // cantidad del item 2 rquerida
-        quant1lvl2: 12,
-        quant2lvl2: 30,
-        quant1lvl3: 18,
-        quant2lvl3 : 50
-        // items_lvl0: [{id: 'metal', quantity: 6}, {id: 'wood', quantity: 20}]
+        quant1: 10,  // cantidad del item 1 rquerida
+        ing2: 'iron',  // item 2
+        quant2: 1,  // cantidad del item 2 rquerida
+        ing1lvl2: 'iron',
+        quant1lvl2: 5,
+        ing2lvl2: 'water_bucket',
+        quant2lvl2: 2,
+        ing1lvl3: 'iron',
+        quant1lvl3: 10,
+        ing2lvl3: 'pan',
+        quant2lvl3 : 1
     },
     {  
         room: 'bedroom',
@@ -44,11 +50,14 @@ var ROOMS_LIST = [
         quant1: 10,  // cantidad del item 1 rquerida
         ing2: 'fabric',  // item 2
         quant2: 5,  // cantidad del item 2 rquerida
-        quant1lvl2: 12,
-        quant2lvl2: 30,
-        quant1lvl3: 18,
-        quant2lvl3 : 50
-        // items_lvl0: [{id: 'wood', quantity: 10}, {id: 'fabric', quantity: 5}]
+        ing1lvl2: 'fabric',
+        quant1lvl2: 10,
+        ing2lvl2: 'straw',
+        quant2lvl2: 5,
+        ing1lvl3: 'straw',
+        quant1lvl3: 15,
+        ing2lvl3: 'pillow',
+        quant2lvl3 : 1
     },
     {  
         room: 'bathroom',
@@ -61,11 +70,14 @@ var ROOMS_LIST = [
         quant1: 8,
         ing2: 'clay',
         quant2: 12,
-        quant1lvl2: 12,
-        quant2lvl2: 30,
-        quant1lvl3: 18,
-        quant2lvl3 : 50
-        // items_lvl0: [{id: 'stone', quantity: 8}, {id: 'clay', quantity: 12}]        
+        ing1lvl2: 'stone',
+        quant1lvl2: 15,
+        ing2lvl2: 'ceramic',
+        quant2lvl2: 5,
+        ing1lvl3: 'ceramic',
+        quant1lvl3: 15,
+        ing2lvl3: 'bathtub',
+        quant2lvl3 : 1
     },
     {  
         room: 'storage_room',
@@ -78,11 +90,14 @@ var ROOMS_LIST = [
         quant1: 15,
         ing2: 'stone',
         quant2: 10,
-        quant1lvl2: 12,
-        quant2lvl2: 30,
-        quant1lvl3: 18,
-        quant2lvl3 : 50
-        // items_lvl0: [{id: 'wood', quantity: 15}, {id: 'stone', quantity: 10}]
+        ing1lvl2: 'wood',
+        quant1lvl2: 20,
+        ing2lvl2: 'metal',
+        quant2lvl2: 5,
+        ing1lvl3: 'wood',
+        quant1lvl3: 25,
+        ing2lvl3: 'metal',
+        quant2lvl3 : 10
     },
     {  
         room: 'armory',
@@ -91,37 +106,19 @@ var ROOMS_LIST = [
         activeLevel: 0, 
         craftable: false,
         numIngredients: 2,
-        ing1: 'metal',
-        quant1: 10,
+        ing1: 'brick',
+        quant1: 5,
         ing2: 'stone',
         quant2: 5,
-        quant1lvl2: 12,
-        quant2lvl2: 30,
-        quant1lvl3: 18,
-        quant2lvl3 : 50
-        // items_lvl0: [{id: 'metal', quantity: 10}, {id: 'stone', quantity: 5}]
+        ing1lvl2: 'brick',
+        quant1lvl2: 10,
+        ing2lvl2: 'metal',
+        quant2lvl2: 5,
+        ing1lvl3: 'brick',
+        quant1lvl3: 15,
+        ing2lvl3: 'anvil',
+        quant2lvl3 : 1
     }
 ]
 
 export default ROOMS_LIST;
-
-/*
-workshop base level (level 0): 
-                    (level 1): 
-                    (level 2):
-kitchen base level (level 0): 6 metal, 20 wood
-                   (level 1): 
-                   (level 2): 
-bedroom base level (level 0): 
-                   (level 1): 
-                   (level 2): 
-bathroom base level (level 0): 
-                    (level 1): 
-                    (level 2):  
-storage_room base level (level 0):
-                        (level 1): 
-                        (level 2):
-armory base level (level 0):
-                  (level 1): 
-                  (level 2):
-*/

@@ -347,6 +347,12 @@
         "stackable": false, 
         "type": "resource" 
     },
+    "water_bucket" : {
+        "name": "Water bucket", 
+        "texture": "water_bucket",
+        "stackable": false, 
+        "type": "resource" 
+    },
     "auraOrb" : {
         "name": "Aura Orb",
         "texture": "auraOrb",
