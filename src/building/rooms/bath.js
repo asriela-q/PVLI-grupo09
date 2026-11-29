@@ -1,3 +1,5 @@
+import ROOMS_LIST from "../rooms.js";
+
 export default class Bathroom extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, texture, stats) {
         super(scene, x, y, texture);
@@ -9,9 +11,7 @@ export default class Bathroom extends Phaser.GameObjects.Sprite {
     }
 
     interact(){
-        let amount = 30;
-        if (this.level === 2) amount = 45;
-        if (this.level === 3) amount = 60;
-        this.stats.increaseHygiene(amount);
+        const room = ROOMS_LIST.find(r => r.room === 'bathroom');
+        this.stats.increaseHygiene(room.activeLevel);
     }
 }

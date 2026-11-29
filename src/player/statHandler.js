@@ -114,7 +114,7 @@ export default class statHandler
     }
 
     resetSleepyness(currentLvl) {
-        if (this.sleepynes < 50) {
+        if (this.sleepyness < 50) {
             if (currentLvl === 1) {
                 this.sleepyness = sleepyness - 20;
             }
@@ -127,8 +127,18 @@ export default class statHandler
         }
     }
 
-    increaseHygiene(amount) {
-        this.hygiene = Math.min(this.maxHygiene, this.hygiene + amount);
+    increaseHygiene(currentLvl) {
+        if (this.hygiene < 50) {
+            if (currentLvl === 1) {
+                this.hygiene = hygiene - 20;
+            }
+            else if (currentLvl === 2) {
+                this.hygiene = hygiene - 10;
+            }
+            else if (currentLvl === 3) {
+                this.hygiene = hygiene;
+            }
+        }
     }
 
     increaseHunger(amount) {

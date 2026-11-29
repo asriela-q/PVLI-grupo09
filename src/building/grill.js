@@ -1,5 +1,5 @@
-import ROOMS_LIST from "./rooms";
-import COOKING_LIST from "../objectsAndInventory/cooking";
+import ROOMS_LIST from "./rooms.js";
+import COOKING_LIST from "../objectsAndInventory/cooking.js";
 
 export default class Grill extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, texture, inventory) {

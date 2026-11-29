@@ -70,7 +70,6 @@ export default class storageRoom extends Inventory {
     }
 
     //Métodos para actualizar el cofre cuando se suba de nivel la sala:
-
     //Aumenta el tamaño del array
     upgradeCapacity(newSlotsCount) {
         if (newSlotsCount > this.maxSlots) {

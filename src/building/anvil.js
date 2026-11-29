@@ -1,4 +1,5 @@
 import ARMORY_COLUMNS, { ARMORY_MAX_LEVEL } from "./armoryUpgradeInfo.js";
+import ROOMS_LIST from "./rooms.js";
 
 export default class Anvil extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, texture, player, stats) {
@@ -17,6 +18,11 @@ export default class Anvil extends Phaser.GameObjects.Sprite {
 
     // al interactuar sale como si fuese un skill tree con las distintas mejoras q se pueden realizar, el nivel de las mejoras está ligado al nivel de la armería
     interact() {
+        const room = ROOMS_LIST.find(r => r.room === 'armory');
+
+        if (room && room.activeLevel > this.level && this.level < ARMORY_MAX_LEVEL) {
+            this.upgradeArmory();
+        }
         this.scene.scene.pause("main");
         this.scene.scene.launch("ArmoryUI", { armory: this });
     }
@@ -30,7 +36,7 @@ export default class Anvil extends Phaser.GameObjects.Sprite {
     for (const column of ARMORY_COLUMNS) {
         const found = column.upgrades.find(u => u.id === id); // el find busca para la variable u su id (vamos q simplemente busca q exista el id)
         if (found) return found;
-    }
+        }
         return null;
     }
 

@@ -1,3 +1,5 @@
+import ROOMS_LIST  from "./rooms.js";
+
 export default class storageChest extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, texture, inventory, storageChest) {
         super(scene, x, y, texture);
@@ -10,9 +12,16 @@ export default class storageChest extends Phaser.GameObjects.Sprite {
 
     interact() {
         this.scene.scene.pause("main");
+
+        const room = ROOMS_LIST.find(r => r.room === 'storage_room');
+        if (room && room.activeLevel > this.storageChest.level) {
+            this.storageChest.upgradeChest();
+        }
+
         this.scene.scene.launch("openChest", { 
             inventory: this.inventory, 
             chest: this.storageChest,
         });
+        
     }
 }
