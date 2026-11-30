@@ -80,13 +80,13 @@ export default class Animation extends Phaser.Scene {
                 // se renderiza el cuadrado de la receta
                 if (recipe.craftable) {
                     var green = this.add.image(20, cont, "green").setOrigin(0, 0).setInteractive();
-                    green.setScale(0.4);
+                    green.setScale(2.3);
                     green.on("pointerdown", ()=>this.craftRecipe(recipe, false));
                     this.recipesContainer.add(green);
                 }
                 else {
                     var square = this.add.image(20, cont, "square").setOrigin(0, 0);
-                    square.setScale(0.4);
+                    square.setScale(2.3);
                     this.recipesContainer.add(square);
                 }
 
@@ -150,13 +150,13 @@ export default class Animation extends Phaser.Scene {
                 // se renderiza el cuadrado de la receta
                 if (room.craftable) {
                     var green = this.add.image(20, cont, "green").setOrigin(0, 0).setInteractive();
-                    green.setScale(0.4);
+                    green.setScale(2.3);
                     green.on("pointerdown", ()=>this.craftRecipe(room, true, buildSpace));
                     this.recipesContainer.add(green);
                 }
                 else {
                     var square = this.add.image(20, cont, "square").setOrigin(0, 0);
-                    square.setScale(0.4);
+                    square.setScale(2.3);
                     this.recipesContainer.add(square);
                 }
 
@@ -180,7 +180,7 @@ export default class Animation extends Phaser.Scene {
                 // }
 
                 this.recipesContainer.add([object, ingredient1, ingredient2]);
-                cont = cont + 170;
+                cont = cont + 110;
             }
         }
         if (this.invContainer) this.invContainer.destroy();
@@ -218,13 +218,13 @@ export default class Animation extends Phaser.Scene {
                 // se renderiza el cuadrado de la receta
                 if (recipe.craftable) {
                     var green = this.add.image(20, cont, "green").setOrigin(0, 0).setInteractive();
-                    green.setScale(0.4);
+                    green.setScale(2.3);
                     green.on("pointerdown", ()=>this.craftRecipe(recipe, false));
                     this.recipesContainer.add(green);
                 }
                 else {
                     var square = this.add.image(20, cont, "square").setOrigin(0, 0);
-                    square.setScale(0.4);
+                    square.setScale(2.3);
                     this.recipesContainer.add(square);
                 }
 
@@ -292,13 +292,13 @@ export default class Animation extends Phaser.Scene {
         if (this.inventory.checkInventory(ing1) >= quant1 &&
                this.inventory.checkInventory(ing2) >= quant2) {
                 var green = this.add.image(20, 20, "green").setOrigin(0, 0).setInteractive();
-                green.setScale(0.4);
+                green.setScale(2.3);
                 green.on("pointerdown", ()=>this.lvlUpRoom(room));
                 this.recipesContainer.add(green);
             }
             else {
                 var square = this.add.image(20, 20, "square").setOrigin(0, 0);
-                square.setScale(0.4);
+                square.setScale(2.3);
                 this.recipesContainer.add(square);
             } 
 

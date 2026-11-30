@@ -129,26 +129,26 @@ export default class Inventory {
             this.container.setVisible(this.isVisible);
             this.container.setDepth(1000);
         }
-        this.renderInventory(scene, this.container, player);
+        this.renderInventory(scene, this.container, player, 1);
     }
 
     renderCraft(scene, x, y) {
         const container = scene.add.container(x, y);
         container.setDepth(1000);
-        this.renderInventory(scene, container, null);
+        this.renderInventory(scene, container, null, 2);
         return container;
     }
 
-    renderInventory(scene, container, player) {
+    renderInventory(scene, container, player, scale) {
         //Sirve para que se actualice mientras se renderiza el inventario
         container.removeAll(true);
 
-        const bg = scene.add.rectangle(0, 0, 425, 425, 0x000000, 1).setOrigin(0).setScale(0.53);
+        const bg = scene.add.rectangle(0, 0, 425, 425, 0x000000, 1).setOrigin(0).setScale(0.53 * scale);
         container.add(bg);
 
         const totalCols = 4; //Columnas totales, luego esto se usa para calcular las filas   
-        const slotSize = 50; //Tamaño en píxeles de cada cuadrícula del inventario     
-        const separation = 5; //Separación entre cuadrados      
+        const slotSize = 50 * scale; //Tamaño en píxeles de cada cuadrícula del inventario     
+        const separation = 5 * scale; //Separación entre cuadrados      
 
         
         for (let i = 0; i < this.slots.length; i++) {

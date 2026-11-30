@@ -89,8 +89,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("roombg", "./assets/images/placeholders/roombg.jpg");
         this.load.image("cookingbg", "./assets/images/placeholders/cookingbg.jpg");
         this.load.image("lvlupbg", "./assets/images/placeholders/lvlupbg.jpg");
-        this.load.image("square", "./assets/images/placeholders/square.jpg");
-        this.load.image("green", "./assets/images/placeholders/verde.jpg");
+        this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");
+        this.load.image("green", "./assets/images/sprites/UI/craftUI/green.png");
         this.load.image("storageRoomBg", "./assets/images/placeholders/storageRoomBg.jpg");
         this.load.image("armoryCraftBg", "/assets/images/placeholders/armoryCraftfondo.jpg");
 
@@ -104,7 +104,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("straw", "./assets/images/sprites/materials/straw.png");
         this.load.image("an_skin", "./assets/images/placeholders/an_skin.png");
         this.load.image("fang", "./assets/images/sprites/materials/fang.png");
-        this.load.image("meat", "./assets/images/placeholders/meat.jpg");
+        this.load.image("meat", "./assets/images/sprites/food/meat.png");
         this.load.image("brick", "./assets/images/sprites/materials/brick.png");
         this.load.image("clay", "./assets/images/placeholders/clay.jpg");
         this.load.image("fabric", "./assets/images/placeholders/fabric.jpg");
@@ -122,7 +122,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png");
 
         // ingredientes (comida)
-        this.load.image("apple", "./assets/images/placeholders/apple.jpg");
+        this.load.image("apple", "./assets/images/sprites/food/apple.png");
         this.load.image("cereal", "./assets/images/placeholders/cereal.jpg");
         this.load.image("pineapple", "./assets/images/placeholders/pineapple.png");
         this.load.image("candy", "./assets/images/placeholders/candy.jpg");
@@ -130,7 +130,7 @@ export default class Load extends Phaser.Scene {
 
         // platos (comida)
         this.load.image("caramelized_apple", "./assets/images/placeholders/caramelized_apple.jpg");
-        this.load.image("bistec", "./assets/images/placeholders/bistec.jpg");
+        this.load.image("bistec", "./assets/images/sprites/food/bistec.png");
 
         // habitaciones
         this.load.image("kitchen", "./assets/images/placeholders/kitchen.jpg");
