@@ -81,7 +81,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("bath", "./assets/images/placeholders/bath.jpg");
         this.load.image("bed", "./assets/images/placeholders/bed.jpg");
         this.load.image("anvil", "./assets/images/placeholders/anvil.jpg");
-        this.load.spritesheet("cofre",  "assets/mapa/tilesets/cofreSprite.png" , { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet("cofre",  "assets/images/sprites/map_objects/cofreSprite.png" , { frameWidth: 64, frameHeight: 64 });
         this.load.image("grill", "./assets/images/placeholders/grill.png")
 
         // interfaz de crafting (tanto objetos como salas)
@@ -95,17 +95,17 @@ export default class Load extends Phaser.Scene {
         this.load.image("armoryCraftBg", "/assets/images/placeholders/armoryCraftfondo.jpg");
 
         // objetos
-        this.load.image("coal", "./assets/images/sprites/Materials/coal.png");
+        this.load.image("coal", "./assets/images/sprites/materials/coal.png");
         this.load.image("wood", "./assets/images/placeholders/Wood.jpg");
-        this.load.image("metal", "./assets/images/sprites/Materials/metal.png");
-        this.load.image("iron", "./assets/images/sprites/Materials/iron.png");
-        this.load.image("stone", "./assets/images/sprites/Materials/stone.png");
-        this.load.image("seeds", "./assets/images/sprites/Materials/seeds.png");
-        this.load.image("straw", "./assets/images/sprites/Materials/straw.png");
+        this.load.image("metal", "./assets/images/sprites/materials/metal.png");
+        this.load.image("iron", "./assets/images/sprites/materials/iron.png");
+        this.load.image("stone", "./assets/images/sprites/materials/stone.png");
+        this.load.image("seeds", "./assets/images/sprites/materials/seeds.png");
+        this.load.image("straw", "./assets/images/sprites/materials/straw.png");
         this.load.image("an_skin", "./assets/images/placeholders/an_skin.png");
-        this.load.image("fang", "./assets/images/sprites/Materials/fang.png");
+        this.load.image("fang", "./assets/images/sprites/materials/fang.png");
         this.load.image("meat", "./assets/images/placeholders/meat.jpg");
-        this.load.image("brick", "./assets/images/sprites/Materials/brick.png");
+        this.load.image("brick", "./assets/images/sprites/materials/brick.png");
         this.load.image("clay", "./assets/images/placeholders/clay.jpg");
         this.load.image("fabric", "./assets/images/placeholders/fabric.jpg");
         this.load.image("stoneBlock", "./assets/images/placeholders/stoneBlock.jpg");
@@ -114,9 +114,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("auraOrb", "./assets/images/placeholders/auraOrb.png");
 
         // herramientas
-        this.load.image("stone_sword", "./assets/images/placeholders/stone_sword.png");
-        this.load.image("metal_sword", "./assets/images/placeholders/metal_sword.png");
-        this.load.image("torch", "./assets/images/sprites/Materials/torch.png");
+        this.load.image("stone_sword", "./assets/images/sprites/tools/stone_sword.png");
+        this.load.image("metal_sword", "./assets/images/sprites/tools/metal_sword.png");
+        this.load.image("torch", "./assets/images/sprites/tools/torch.png");
         this.load.image("stone_pick", "./assets/images/placeholders/pick.jpg");
         this.load.image("iron_axe", "./assets/images/placeholders/axe.jpg");
         this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png");
@@ -141,11 +141,11 @@ export default class Load extends Phaser.Scene {
         this.load.image("armory", "./assets/images/placeholders/armory.jpg");
 
         //UI
-        this.load.image("vida", "./assets/images/sprites/Materials/vida.png");
-        this.load.image("stamina", "./assets/images/sprites/Materials/staminabarra.png");
-        this.load.image("hunger", "./assets/images/sprites/Materials/hunger.png");
-        this.load.image("higiene", "./assets/images/sprites/Materials/higiene.png");
-        this.load.image("sueño", "./assets/images/sprites/Materials/sueño.png");
+        this.load.image("vida", "./assets/images/sprites/UI/vida.png");
+        this.load.image("stamina", "./assets/images/sprites/UI/staminabarra.png");
+        this.load.image("hunger", "./assets/images/sprites/UI/hunger.png");
+        this.load.image("higiene", "./assets/images/sprites/UI/higiene.png");
+        this.load.image("sueño", "./assets/images/sprites/UI/sueño.png");
         this.load.image("fullscreen", "./assets/images/placeholders/fullscreen.jpg");
 
 
@@ -157,17 +157,17 @@ export default class Load extends Phaser.Scene {
             frameHeight: 32 
         });
 
-        this.load.spritesheet("dog","./assets/images/sprites/perro.png",{
+        this.load.spritesheet("dog","./assets/images/sprites/characters/perro.png",{
             frameWidth:192,
             frameHeight:192
         });
 
-        this.load.spritesheet("ghost","./assets/images/sprites/Characters/fantasma.png",{
+        this.load.spritesheet("ghost","./assets/images/sprites/characters/fantasma.png",{
             frameWidth:224,
             frameHeight:224
         });
 
-        this.load.spritesheet("psyS","./assets/images/sprites/catSprite.png",{ 
+        this.load.spritesheet("psyS","./assets/images/sprites/characters/catSprite.png",{ 
             frameWidth:192,
             frameHeight:192
         });

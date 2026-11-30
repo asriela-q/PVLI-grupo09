@@ -1,12 +1,12 @@
 :root {
-  --beige: #fff8e6;        /* fondo de la página */
+  --beige: #fff8e6;  /* fondo de la página */
   --skyBlue: #a2f0fa; 
   --lighterSkyBlue: #c4f8ff;
   --lightBrown: #c4a284;
   --brown: #8c6038;
   --lightGreen: #cdf1e2;
   --green: #96e090;
-  --darkBrown: #6b4458;        /* texto y bordes */
+  --darkBrown: #6b4458;  /* texto y bordes */
   --white: #ffffff;
   /* botones performativos de la ventana de juego */
   --red: #ff4747;
@@ -158,7 +158,7 @@ h2 {
 }
 .square p { margin: 0; max-width: 60ch; }
 
-/* Teclas */
+/* teclas */
 .keys {
   list-style: none;
   margin: 0;

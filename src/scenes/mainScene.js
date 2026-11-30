@@ -180,7 +180,7 @@ export default class Animation extends Phaser.Scene {
         this.itemsGroup.add(new Item(this, 800, 800, "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(0.15));
 
         // esto es para cratear una sala y probar brochachos
-        for (let i = 0; i < 100; i++)  {
+        /*for (let i = 0; i < 100; i++)  {
             this.itemsGroup.add(new Item(this, 800, 1100, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
         for (let i = 0; i < 100; i++)  {
@@ -194,7 +194,7 @@ export default class Animation extends Phaser.Scene {
         }
         for (let i = 0; i < 100; i++)  {
             this.itemsGroup.add(new Item(this, 600, 1100, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(0.15));
-        }
+        }*/
         this.itemsGroup.add(new Item(this, 100, 1150, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 130, 1150, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 130, 1150, "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(0.10));

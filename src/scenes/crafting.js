@@ -146,7 +146,7 @@ export default class Animation extends Phaser.Scene {
         for(let i = 0; i < Object.keys(ROOMS_LIST).length; i++) {
             const room = ROOMS_LIST.find(r => r.number === i);
             console.log(room);
-            if(room.unlocked) {
+            if(room.unlocked  && room.activeLevel === 0) {
                 // se renderiza el cuadrado de la receta
                 if (room.craftable) {
                     var green = this.add.image(20, cont, "green").setOrigin(0, 0).setInteractive();
