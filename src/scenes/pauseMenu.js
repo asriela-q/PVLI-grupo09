@@ -7,7 +7,6 @@ const C3 = '#7a4f3a';
 const C4 = '#c0763f';
 
 // cursor de la pata de gato
-//const CURSOR_NORMAL = 'url(./assets/images/cursor/idleIcon.png) 8 8, auto';
 const CURSOR_HOVER = 'url(./assets/images/cursor/pointIcon.png) 8 8, pointer';
 const CURSOR_PRESS = 'url(./assets/images/cursor/holdIcon.png) 8 8, pointer';
 
