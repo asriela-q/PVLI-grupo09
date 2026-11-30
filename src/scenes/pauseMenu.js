@@ -64,7 +64,9 @@ export default class Animation extends Phaser.Scene {
         const handle = this.add.image(minX + this.sound.volume * barWidth, barY, 'sliderBt').setInteractive({ draggable: true, useHandCursor: true }).setScale(2);
         const canvas = this.sys.game.canvas;
 
-        handle.on('pointerover', () => { canvas.style.cursor = CURSOR_HOVER; });
+        handle.on('pointerover', () => { 
+            canvas.style.cursor = CURSOR_HOVER; 
+        });
 
         handle.on('drag', (pointer, dragX) => {
             canvas.style.cursor = CURSOR_PRESS;
