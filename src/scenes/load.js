@@ -152,12 +152,17 @@ export default class Load extends Phaser.Scene {
         // personajes y enemigos
         this.load.image("enemy", "./assets/images/placeholders/enemigo.png");
 
+        this.load.spritesheet("menuButton", "./assets/images/sprites/UI/playButton.png", { 
+            frameWidth: 96, 
+            frameHeight: 32 
+        });
+
         this.load.spritesheet("dog","./assets/images/sprites/perro.png",{
             frameWidth:192,
             frameHeight:192
         });
 
-        this.load.spritesheet("ghost","./assets/images/sprites/characters/fantasma.png",{
+        this.load.spritesheet("ghost","./assets/images/sprites/Characters/fantasma.png",{
             frameWidth:224,
             frameHeight:224
         });
