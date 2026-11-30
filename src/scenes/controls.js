@@ -1,3 +1,5 @@
+const FONT = 'PixelFont';
+
 export default class credits extends Phaser.Scene {
     constructor() {
         super({key: "controls"});
@@ -26,7 +28,7 @@ export default class credits extends Phaser.Scene {
         ];
 
         const format = this.add.text(width / 2, height * 0.2, text.join('\n'), {
-            fontFamily: 'Arial',
+            fontFamily: FONT,
             fontSize: '18px',
             color: '#ffffff',
             align: 'center',

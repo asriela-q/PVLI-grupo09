@@ -147,15 +147,26 @@ export default class Load extends Phaser.Scene {
         this.load.image("higiene", "./assets/images/sprites/UI/higiene.png");
         this.load.image("sueño", "./assets/images/sprites/UI/sueño.png");
         this.load.image("fullscreen", "./assets/images/placeholders/fullscreen.jpg");
+        this.load.image("sliderBt", "./assets/images/sprites/UI/sliderButton.png");
 
-
-        // personajes y enemigos
-        this.load.image("enemy", "./assets/images/placeholders/enemigo.png");
-
+        // elementos de UI
         this.load.spritesheet("menuButton", "./assets/images/sprites/UI/playButton.png", { 
             frameWidth: 96, 
             frameHeight: 32 
         });
+
+        this.load.spritesheet("menuBg", "./assets/images/sprites/UI/menuUIbg.png", { 
+            frameWidth: 128, 
+            frameHeight: 144 
+        });
+
+        this.load.spritesheet("menuSlider", "./assets/images/sprites/UI/sliderBoxes.png", { 
+            frameWidth: 48, 
+            frameHeight: 16 
+        });
+
+        // personajes y enemigos
+        this.load.image("enemy", "./assets/images/placeholders/enemigo.png");
 
         this.load.spritesheet("dog","./assets/images/sprites/characters/perro.png",{
             frameWidth:192,
@@ -218,7 +229,6 @@ export default class Load extends Phaser.Scene {
         this.load.tilemapTiledJSON('ciudad', 'assets/mapa/ciudad_destruida.json');    }
 
     create() {
-
 
         //anim perro
         this.anims.create({
