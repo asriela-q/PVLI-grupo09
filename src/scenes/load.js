@@ -204,10 +204,13 @@ export default class Load extends Phaser.Scene {
         this.load.image("bgSnow",   "assets/mapa/tilesets/Background_Snow_TileSet.png");
         this.load.image("snowTop",  "assets/mapa/tilesets/Snow_On-Top_TileSet.png");
         this.load.image("fence",  "assets/mapa/tilesets/Iron-Fence_TileSet.png");
+        this.load.image("agua",    "assets/mapa/tilesets/Water_TileSet.png");
+        this.load.image("cascada", "assets/mapa/tilesets/Cascada.png");
+        this.load.image("montana", "assets/mapa/tilesets/Montana.png");
+        
         this.load.spritesheet("objetos",  "assets/mapa/tilesets/Objetos_Ciudad.png" , { frameWidth: 192, frameHeight: 116 });
     
-         this.load.tilemapTiledJSON('ciudad', 'assets/mapa/ciudad.tmj');
-    }
+        this.load.tilemapTiledJSON('ciudad', 'assets/mapa/ciudad_destruida.json');    }
 
     create() {
 

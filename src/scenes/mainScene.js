@@ -107,6 +107,7 @@ export default class Animation extends Phaser.Scene {
         this.physics.add.collider(this.player, this.vallasLayer);
         this.physics.add.collider(this.player, this.tejadosLayer);
         this.physics.add.collider(this.player, this.basuraLayer);
+        this.physics.add.collider(this.player, this.aguaLayer);
 
         this.physics.add.collider(this.player, this.colisiones);
         
@@ -167,8 +168,8 @@ export default class Animation extends Phaser.Scene {
             this.interactGroup.add(blankSpace);
         }
         
-        let w = this.scale.width;
-        let h = this.scale.height;
+        let w = this.mapaCiudad.widthInPixels;
+        let h = this.mapaCiudad.heightInPixels;
         //llamada a la función que organiza todo de la cámara
         this.cam = new Camera(this, this.player, 1, 1, this.mapaCiudad.widthInPixels, this.mapaCiudad.heightInPixels);        
         this.cam.followPl();
@@ -231,7 +232,7 @@ export default class Animation extends Phaser.Scene {
         map.addTilesetImage('Background_Bleak-Yellow_TileSet', 'bgYellow'),
         map.addTilesetImage('Background_Green_TileSet', 'bgGreen'),
         map.addTilesetImage('Background_Dark-Green_TileSet', 'bgDark'),
-        map.addTilesetImage('Brick-Wall_TileSet', 'brick'),
+        map.addTilesetImage('Brick-Wall_TileSet', 'brickWall'),
         map.addTilesetImage('Garbage_TileSet', 'garbage'),
         map.addTilesetImage('Grass_On-Top_TileSet', 'grassTop'),
         map.addTilesetImage('Gutter-And-Downspout', 'gutter'),
@@ -239,42 +240,63 @@ export default class Animation extends Phaser.Scene {
         map.addTilesetImage('Roof_TileSet', 'roof'),
         map.addTilesetImage('Background_Snow_TileSet', 'bgSnow'),
         map.addTilesetImage('Snow_On-Top_TileSet', 'snowTop'),
-        map.addTilesetImage('Gutter-And-Downspout', 'pipe'),
+        map.addTilesetImage('Water_TileSet', 'agua'),
+        map.addTilesetImage('Cascada', 'cascada'),
+        map.addTilesetImage('Montana', 'montana'),
     ];
 
-    this.sueloLayer = map.createLayer('Terreno/Suelo', tilesets);
-    this.bordesLayer = map.createLayer('Terreno/Suelo_bordes', tilesets);
-    this.callesLayer = map.createLayer('Terreno/Calles', tilesets);
-    this.interioresLayer = map.createLayer('Terreno/Interiores', tilesets);
-    this.escombrosLayer = map.createLayer('Terreno/Escombros', tilesets);
-    this.basuraLayer = map.createLayer('Obstaculos/Basura', tilesets);
-    this.murosLayer = map.createLayer('Edificios/Muros', tilesets);
-    this.tejadosLayer = map.createLayer('Edificios/Tejados', tilesets);
-    this.vallasLayer = map.createLayer('Edificios/Vallas', tilesets);
-    this.canalonesLayer = map.createLayer('Edificios/Canalones', tilesets);
-    this.musgoLayer = map.createLayer('Edificios/Musgo', tilesets);
+        this.sueloLayer = map.createLayer('Terreno/Suelo', tilesets);
+        this.montanaLayer = map.createLayer('Terreno/Montana', tilesets);
+        this.aguaLayer = map.createLayer('Terreno/Agua', tilesets);
+        this.cascadaLayer = map.createLayer('Terreno/Cascada', tilesets);
+        this.bordesLayer = map.createLayer('Terreno/Suelo_bordes', tilesets);
+        this.callesLayer = map.createLayer('Terreno/Calles', tilesets);
+        this.interioresLayer = map.createLayer('Terreno/Interiores', tilesets);
+        this.escombrosLayer = map.createLayer('Terreno/Escombros', tilesets);
+        this.basuraLayer = map.createLayer('Obstaculos/Basura', tilesets);
+        this.murosLayer = map.createLayer('Edificios/Muros', tilesets);
+        this.tejadosLayer = map.createLayer('Edificios/Tejados', tilesets);
+        this.vallasLayer = map.createLayer('Edificios/Vallas', tilesets);
+        this.canalonesLayer = map.createLayer('Edificios/Canalones', tilesets);
+        this.musgoLayer = map.createLayer('Edificios/Musgo', tilesets);
 
-    this.basuraLayer.setCollisionByProperty({ colision: true });
-    this.murosLayer.setCollisionByProperty({ colision: true });
-    this.tejadosLayer.setCollisionByProperty({ colision: true });
-    this.vallasLayer.setCollisionByProperty({ colision: true });
+        this.basuraLayer.setCollisionByProperty({ colision: true });
+        this.murosLayer.setCollisionByProperty({ colision: true });
+        this.tejadosLayer.setCollisionByProperty({ colision: true });
+        this.vallasLayer.setCollisionByProperty({ colision: true });
+        this.aguaLayer.setCollisionByProperty({ colision: true });
 
-    map.addTilesetImage('Objetos_Ciudad', 'objetos');  
+        map.addTilesetImage('Objetos_Ciudad', 'objetos');
 
-    map.addTilesetImage('Objetos_Ciudad', 'objetos');
+        // objetos de Tiled
+        map.createFromObjects('Decoracion_suelo', {});
+        map.createFromObjects('Fachadas', {});
+        const objetos = map.createFromObjects('Objetos', {});
+        objetos.forEach(object => object.setDepth(10 + object.y / 10000));
 
-    // objetos de Tiled
-    map.createFromObjects('Decoracion_suelo', {});
-    map.createFromObjects('Fachadas', {});
-    const objetos = map.createFromObjects('Objetos', {});
-    objetos.forEach(o => o.setDepth(10 + o.y / 10000));
-
-    // colisiones de Tiled
-    this.colisiones = this.physics.add.staticGroup();
-    map.getObjectLayer('Colisiones').objects.forEach(c => {
-        this.colisiones.add(this.add.rectangle(c.x + c.width / 2, c.y + c.height / 2, c.width, c.height));
-    });
+        // colisiones de Tiled
+        this.colisiones = this.physics.add.staticGroup();
+        map.getObjectLayer('Colisiones').objects.forEach(collision => {
+            this.colisiones.add(this.add.rectangle(collision.x + collision.width / 2, collision.y + collision.height / 2, collision.width, collision.height));
+        });
         this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+
+
+        // animación de la cascada 
+        const ts = map.getTileset('Cascada');
+        const animados = [];
+        this.cascadaLayer.forEachTile(tile => {
+        const datos = ts.tileData[tile.index - ts.firstgid];
+        if (datos && datos.animation) {
+            animados.push({ tile, frames: datos.animation.map(f => f.tileid + ts.firstgid), paso: 0 });
+        }
+        });
+        this.time.addEvent({ delay: 110, loop: true, callback: () => {
+            animados.forEach(frame => {
+                frame.paso = (frame.paso + 1) % frame.frames.length;
+                frame.tile.index = frame.frames[frame.paso];
+            });
+        }});
     }
 
 

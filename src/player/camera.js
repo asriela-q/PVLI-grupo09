@@ -7,7 +7,7 @@ export default class Camera {
         this.player=player;
         this.lerp=lerp;
         this.zoom=zoom;
-        this,ancho=ancho;
+        this.ancho=ancho;
         this.alto=alto;
         this.duration=duration; //duracion del efecto
         this.timer=0; //timer para los flasheos
