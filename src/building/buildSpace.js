@@ -11,7 +11,6 @@ export default class buildSpace extends Phaser.GameObjects.Sprite {
     // se llama al pulsar la tecla F en la mesa de crafteo
     interact(){
         this.activateCrafting();
-        console.log("me gusta chupar pito");
     }
 
     activateCrafting() {

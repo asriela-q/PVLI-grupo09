@@ -72,9 +72,6 @@ export default class Animation extends Phaser.Scene {
         let ITEM_ENCYCLOPEDIA = this.cache.json.get("infoItems");
         this.psyInventory.ITEM_ENCYCLOPEDIA = ITEM_ENCYCLOPEDIA;
 
-        // let bggame = this.add.image(0, 0, "bggame").setOrigin(0,0);
-        // bggame.setScale(2.5);
-
         let hudContenedor = this.add.container(40, 40).setScale(0.4); // contenedor anclado a la esquina superior de la camara
         hudContenedor.setScrollFactor(0);
         hudContenedor.setDepth(100000);
@@ -93,6 +90,7 @@ export default class Animation extends Phaser.Scene {
         this.spawn = new Phaser.Math.Vector2(this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400); //coordenadas de la base (sitio de spawn)
         // creacion de elementos del juego:
         this.player = new Psy(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400, "psy", this.psyInventory).setScale(0.3);
+
         this.luzAntorcha = this.add.container(this.player.x, this.player.y);
         this.luzAntorcha.setDepth(150);
 
@@ -102,7 +100,53 @@ export default class Animation extends Phaser.Scene {
             this.luzAntorcha.add(aro);
         });
         this.luzAntorcha.setVisible(false);
-        
+
+        this.usosLagoHoy = 0;
+        this.maxUsosLago = 6;
+
+        const interactuarConLago = () => {
+        const objetoEquipado = this.player.equippedItem;
+
+        // 1. Si tiene el cubo vacío equipado, recoge agua
+        if (objetoEquipado && objetoEquipado.id === "bucket") {
+            this.psyInventory.slots[objetoEquipado.slotIndex] = { id: "water_bucket", amount: 1 }; 
+            this.player.equippedItem = null;
+            this.player.updateEquipedItem();
+            console.log("agua recogida");
+            return; //para que no se bañe también al recoger agua
+        }
+
+        // 2. Si no tiene el cubo, intenta bañarse
+        if (this.usosLagoHoy < this.maxUsosLago) {
+            this.usosLagoHoy++;
+            this.stats.increaseHygiene(40); 
+            console.log("te has bañado en el lago");
+        } else {
+            console.log("ya no te puedes bañar más hoy");
+        }
+        };
+
+        const puntosOrilla = [
+            { x: 2900, y: 1450 },
+            { x: 2900, y: 1470 },
+            { x: 2900, y: 1500 },
+            { x: 2900, y: 1530 },
+            { x: 2900, y: 1550 },
+            { x: 2900, y: 1580 },
+            { x: 2900, y: 1600 },
+            { x: 2900, y: 1630 },
+            { x: 2900, y: 1650 },
+            { x: 2900, y: 1680 },
+            { x: 2900, y: 1700 },
+            { x: 2900, y: 1730 },
+            { x: 3175, y: 1250 },
+            { x: 3200, y: 1250 },
+            { x: 3150, y: 1250 },
+            { x: 3175, y: 1850 },
+            { x: 3200, y: 1850 },
+            { x: 3150, y: 1850 }
+        ];
+
         this.physics.add.collider(this.player, this.murosLayer);
         this.physics.add.collider(this.player, this.vallasLayer);
         this.physics.add.collider(this.player, this.tejadosLayer);
@@ -120,7 +164,7 @@ export default class Animation extends Phaser.Scene {
         });
 
 
-         this.surpriseChestsGroup = this.physics.add.group({
+        this.surpriseChestsGroup = this.physics.add.group({
             allowGravity: false,
         });
         let chest1 = new Chest(this, 500, 400, "chest", 'WOODEN', this.itemsGroup).setScale(0.25);
@@ -139,7 +183,13 @@ export default class Animation extends Phaser.Scene {
         this.interactGroup = this.physics.add.group({
             allowGravity: false,
         });
+
         this.interactGroup.add(chest1);
+        puntosOrilla.forEach(punto => {
+        const zona = this.add.zone(punto.x, punto.y, 50, 50);
+        zona.interact = interactuarConLago;
+        this.interactGroup.add(zona);
+        });
 
         this.resourcesGroup = this.physics.add.group({
             allowGravity: false,
@@ -197,7 +247,7 @@ export default class Animation extends Phaser.Scene {
         }*/
         this.itemsGroup.add(new Item(this, 100, 1150, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 130, 1150, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(0.10));
-        this.itemsGroup.add(new Item(this, 130, 1150, "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(0.10));
+        this.itemsGroup.add(new Item(this, 800, 1100, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(0.2));
         this.itemsGroup.add(new Item(this, 0, 1150, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(0.10));
 
         //Mira si el jugador ha colisionado con un objeto
@@ -331,13 +381,6 @@ export default class Animation extends Phaser.Scene {
         } else {
             this.luzAntorcha.setVisible(false);
         }
-        //Comprobamos si todas las salas han llegado al nivel máximo para sacar la escena de fin
-        const todasAlMaximo = ROOMS_LIST.every(room => room.activeLevel == 3);
-        if (todasAlMaximo) {
-            console.log("Todas las salas han alcanzado el nivel máximo");
-            this.scene.pause();
-            this.scene.launch('end');
-        }
     }
 
     /*
@@ -408,6 +451,7 @@ export default class Animation extends Phaser.Scene {
                     },
                     onComplete: () => {
                         this.dayCounter++;
+                        this.usosLagoHoy = 0;
                         if (this.dayCounter % 3 === 0) {
                             this.mercadona.refreshProducts();
                             this.actualizarRecursos();

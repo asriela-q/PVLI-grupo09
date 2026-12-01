@@ -144,4 +144,8 @@ export default class statHandler
     increaseHunger(amount) {
         this.hunger = Math.min(this.maxHunger, this.hunger + amount);
     }
+
+    increaseHygiene(amount) {
+        this.hygiene = Math.min(this.maxHygiene, this.hygiene + amount);
+    }
 }

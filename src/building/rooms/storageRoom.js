@@ -1,7 +1,7 @@
 import Inventory from "../../objectsAndInventory/inventory.js"
 
 export default class storageRoom extends Inventory {
-    constructor(conterSlots = 8, ITEM_ENCYCLOPEDIA, texture) {
+    constructor(conterSlots = 8, ITEM_ENCYCLOPEDIA) {
         super(conterSlots, ITEM_ENCYCLOPEDIA);
         this.maxSlots = conterSlots;
         this.level = 1;

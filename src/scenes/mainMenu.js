@@ -9,7 +9,7 @@ const CURSOR_NORMAL = 'url(./assets/images/cursor/idleIcon.png) 8 8, auto';
 const CURSOR_HOVER = 'url(./assets/images/cursor/pointIcon.png) 8 8, pointer';
 const CURSOR_PRESS = 'url(./assets/images/cursor/holdIcon.png) 8 8, pointer';
 
-// cololres
+// colores
 const C1 = '#fff3d6';
 const C2 = '#5b3a29';
 const C3 = '#7a4f3a';

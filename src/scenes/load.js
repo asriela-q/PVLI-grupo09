@@ -120,6 +120,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("stone_pick", "./assets/images/placeholders/pick.jpg");
         this.load.image("iron_axe", "./assets/images/placeholders/axe.jpg");
         this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png");
+        this.load.image("bucket", "./assets/images/placeholders/bucket.png");
+        this.load.image("water_bucket", "./assets/images/placeholders/waterBucket.jpg");
 
         // ingredientes (comida)
         this.load.image("apple", "./assets/images/sprites/food/apple.png");

@@ -418,13 +418,6 @@ export default class Psy extends Phaser.GameObjects.Container {
         if (this.equippedItem) {
             this.equipedItem.setTexture(this.equippedItem.id);
             this.equipedItem.setVisible(true);
-
-            if(this.equipedItem.type === "torch") {
-                this.torchLight.setVisible(true);
-            }
-            else {
-                this.torchLight.setVisible(false);
-            }
         } 
         else {
             this.equipedItem.setVisible(false);
@@ -433,7 +426,7 @@ export default class Psy extends Phaser.GameObjects.Container {
 
     equipItemFromInventory(itemId, slotIndex) {
         const itemInfo = this.inventory.ITEM_ENCYCLOPEDIA[itemId];
-        if (itemInfo && (itemInfo.type === "weapon" || itemInfo.type === "pick" || itemInfo.type === "shovel" || itemInfo.type === "axe" || itemInfo.type === "torch")) {
+        if (itemInfo && (itemInfo.type === "weapon" || itemInfo.type === "pick" || itemInfo.type === "shovel" || itemInfo.type === "axe" || itemInfo.type === "torch" || itemInfo.type === "bucket")) {
             //Guardamos el id y su tipo para saber qué puede hacer después
             this.equippedItem = {
                 id: itemId,
