@@ -38,6 +38,7 @@ export default class openChest extends Phaser.Scene {
     }
 
     closeUI() {
+        this.sound.play('closeChest', { volume: 0.5 });
         this.scene.resume("main");
         this.scene.stop();
     }

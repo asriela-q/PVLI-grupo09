@@ -88,6 +88,7 @@ export default class Animation extends Phaser.Scene {
 
         // boton pa salirse al menu principal
         this.createButton(width / 2, height * 0.725, 'MAIN MENU', () => {
+            this.sound.stopAll()
             this.scene.start('start');
             this.scene.stop('main');
         });

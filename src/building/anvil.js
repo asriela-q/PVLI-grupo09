@@ -74,6 +74,7 @@ export default class Anvil extends Phaser.GameObjects.Sprite {
 
         this.player.auraOrbs -= upgrade.costs[tier]; // le restamos al jugador el coste de los orbes
         this.player.armoryTiers[id] = tier + 1; // subimos la tier de la upgrade
+        this.scene.sound.play('levelUp', { volume: 0.5 });
 
         this.applyBonus(id, upgrade.values[tier] - oldValue);
         return 'ok';

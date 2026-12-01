@@ -329,6 +329,7 @@ export default class Animation extends Phaser.Scene {
                 console.log(recipe.ing2 + "removed");
             }
             if (isRoom) {
+                this.sound.play('buildingRoom', { volume: 0.5 });
                 buildSpace.delete(recipe.room);
                 this.closeUI();
             }
@@ -341,7 +342,7 @@ export default class Animation extends Phaser.Scene {
 
     lvlUpRoom(room) {
         room.activeLevel++;
-
+        this.sound.play('buildingRoom', { volume: 0.5 });
         this.closeUI();
         if (ROOMS_LIST.every(r => r.activeLevel >= 3)) {
             console.log("Todas las salas han alcanzado el nivel máximo");

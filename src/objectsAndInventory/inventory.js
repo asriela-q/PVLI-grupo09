@@ -30,16 +30,18 @@ export default class Inventory {
         const objectSlot = this.slots.find(slot => slot !== null && slot.id === itemId && iteminfo && iteminfo.stackable && slot.quantity < iteminfo.maxStack);
         if (objectSlot) {
             objectSlot.quantity += 1;
+            this.currentScene.sound.play('pickItem', { volume: 1 });
             return true;
         }
 
         const emptySlot = this.findEmptySlot();
-        if(emptySlot !== -1) { //Se ha encontrado un slot vacío
+        if (emptySlot !== -1) { //Se ha encontrado un slot vacío
             let newItem = {id: itemId, quantity: 1};
             if(iteminfo.maxDurability) {
                 newItem.durability = iteminfo.maxDurability;
             }
             this.slots[emptySlot] = newItem;
+            this.currentScene.sound.play('pickItem', { volume: 0.6 });
             return true;
         }
 

@@ -9,7 +9,7 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
         const damage = 25;
         const defense = 60;
         const life = 500;
-        const cooldown = 800;
+        const cooldown = 1500;
 
         super(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown, player);
  
@@ -33,7 +33,7 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
         const x = this.body.velocity.x;
         const y = this.body.velocity.y;
         
-        //TODO: animación del fantasma
+
         
         if(Math.abs(x) > Math.abs(y))
         {

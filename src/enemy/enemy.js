@@ -82,6 +82,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
             this.lifeBar.destroy();
             this.lifeBar = null;
             this.dropItems();
+            this.scene.sound.play('enemyDeath', { volume: 0.6 });
             this.setActive(false).setVisible(false);
             if (this.body) {
                 this.body.enable = false;

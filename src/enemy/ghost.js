@@ -9,7 +9,7 @@ export default class Ghost extends Enemy {
         const damage = 40;
         const defense = 20;
         const life = 300;
-        const cooldown = 800;
+        const cooldown = 1500;
 
         super(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown, player);
  

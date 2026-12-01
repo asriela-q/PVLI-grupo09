@@ -107,7 +107,7 @@ export default class Animation extends Phaser.Scene {
         const interactuarConLago = () => {
         const objetoEquipado = this.player.equippedItem;
 
-        // 1. Si tiene el cubo vacío equipado, recoge agua
+        //Si tiene el cubo vacío equipado, recoge agua
         if (objetoEquipado && objetoEquipado.id === "bucket") {
             this.psyInventory.slots[objetoEquipado.slotIndex] = { id: "water_bucket", amount: 1 }; 
             this.player.equippedItem = null;
@@ -116,7 +116,7 @@ export default class Animation extends Phaser.Scene {
             return; //para que no se bañe también al recoger agua
         }
 
-        // 2. Si no tiene el cubo, intenta bañarse
+        //Si tiene el cubo equipado intenta bañarse
         if (this.usosLagoHoy < this.maxUsosLago) {
             this.usosLagoHoy++;
             this.stats.increaseHygiene(40); 
@@ -163,7 +163,6 @@ export default class Animation extends Phaser.Scene {
             allowGravity: false
         });
 
-
         this.surpriseChestsGroup = this.physics.add.group({
             allowGravity: false,
         });
@@ -194,8 +193,8 @@ export default class Animation extends Phaser.Scene {
         this.resourcesGroup = this.physics.add.group({
             allowGravity: false,
         });
-        let rocks = new stoneBlock(this, 600, 600, "stoneBlock", this.itemsGroup).setScale(0.25);
-        let tree = new Tree(this, 600, 800, "tree", this.itemsGroup).setScale(0.25);
+        let rocks = new stoneBlock(this, 600, 600, "stoneBlock", this.itemsGroup, "pickHit").setScale(0.25);
+        let tree = new Tree(this, 600, 800, "tree", this.itemsGroup, "axeHit").setScale(0.25);
         this.resourcesGroup.add(rocks).add(tree);
 
         this.mercadona = new Mercadona(this, 1500, 200, "mercadona").setScale(0.1);
@@ -225,7 +224,7 @@ export default class Animation extends Phaser.Scene {
         this.cam.followPl();
         
         //Creación de objetos
-        this.itemsGroup.add(new Item(this, 1000, 1000, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        this.itemsGroup.add(new Item(this, 1000, 1000, "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(0.15));
         this.itemsGroup.add(new Item(this, 1055, 1055, "torch", "torch", ITEM_ENCYCLOPEDIA));
         this.itemsGroup.add(new Item(this, 800, 800, "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(0.15));
 
@@ -240,12 +239,12 @@ export default class Animation extends Phaser.Scene {
             this.itemsGroup.add(new Item(this, 800, 1150, "stone", "stone", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150, "clay", "clay", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 800, 1150, "brick", "brick", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
         for (let i = 0; i < 100; i++)  {
             this.itemsGroup.add(new Item(this, 600, 1100, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }*/
-        this.itemsGroup.add(new Item(this, 100, 1150, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
+        this.itemsGroup.add(new Item(this, 50, 1000, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 130, 1150, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 800, 1100, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(0.2));
         this.itemsGroup.add(new Item(this, 0, 1150, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(0.10));

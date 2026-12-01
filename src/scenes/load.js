@@ -196,6 +196,25 @@ export default class Load extends Phaser.Scene {
 
         //Cargar música
         this.load.audio("bgMusic", "./assets/sounds/music/animalCrossingBgMusic.mp3");
+        this.load.audio("menuMusic", "./assets/sounds/music/menuMusic.mp3");
+        this.load.audio("sleepSound", "./assets/sounds/soundEffects/sleepUp.mp3");
+        this.load.audio("eatSound", "./assets/sounds/soundEffects/eat.mp3");
+        this.load.audio("hygieneSound", "./assets/sounds/soundEffects/hygieneUp.mp3");
+        this.load.audio("pickItem", "./assets/sounds/soundEffects/minecraft_item_pickup.mp3");
+        this.load.audio("playerAttackSound", "./assets/sounds/soundEffects/playerAttack.mp3");
+        this.load.audio("playerWalkSound", "./assets/sounds/soundEffects/walk.mp3");
+        this.load.audio("toolBreak", "./assets/sounds/soundEffects/toolBreak.mp3");
+        this.load.audio("equipTool", "./assets/sounds/soundEffects/equipItem.mp3");
+        this.load.audio("hurtPsy", "./assets/sounds/soundEffects/hurtPsy.mp3");
+        this.load.audio("enemyDeath", "./assets/sounds/soundEffects/enemyDeath.mp3");
+        this.load.audio("buildingRoom", "./assets/sounds/soundEffects/buildingRoom.mp3");
+        this.load.audio("enemyChase", "./assets/sounds/soundEffects/enemy.mp3");
+        this.load.audio("openChest", "./assets/sounds/soundEffects/openChest.mp3");
+        this.load.audio("closeChest", "./assets/sounds/soundEffects/closeChest.mp3");
+        this.load.audio("levelUp", "./assets/sounds/soundEffects/levelUp.mp3");
+        this.load.audio("axeHit", "./assets/sounds/soundEffects/axeHit.mp3");
+        this.load.audio("shovelHit", "./assets/sounds/soundEffects/shovelHit.mp3");
+        this.load.audio("pickHit", "./assets/sounds/soundEffects/pickHit.mp3");
 
         this.load.on('complete', () => {
             progressBar.destroy();

@@ -26,6 +26,19 @@ export default class MainMenu extends Phaser.Scene {
         this.input.mouse.disableContextMenu();
         this.input.setDefaultCursor(CURSOR_NORMAL);
 
+        this.musicaMenu = this.sound.get('menuMusic');
+
+        if (!this.musicaMenu) {
+            this.musicaMenu = this.sound.add('menuMusic', {
+            volume: 0.5,
+            loop: true
+            });
+        }
+
+        if (!this.musicaMenu.isPlaying) {
+            this.musicaMenu.play();
+        }
+
         // pa q no explote esperamos a q se cargue la font antes d hacer los textos
         document.fonts.load(`${FONT}`).catch(() => {}).then(() => {
                 if (this.sys.isActive()) this.buildMenu();
@@ -43,10 +56,18 @@ export default class MainMenu extends Phaser.Scene {
         this.add.image(0, 0, "bg").setOrigin(0.25, 0).setScale(0.4).setDepth(-500);
 
         // botones del menu
-        this.createButton(cx, 300, 'NEW GAME', () => this.scene.start("main", { saved: false }));
-
+        this.createButton(cx, 300, 'NEW GAME', () => {
+            this.sound.stopAll();
+            this.scene.start("main", { saved: false })
+        });
+        
         const hasSave = loadProgress() !== null;
-        this.createButton(cx, 410, 'LOAD GAME', () => this.scene.start("main", { saved: true }), hasSave);
+        this.createButton(cx, 410, 'LOAD GAME', () => { 
+            this.sound.stopAll();
+            this.scene.start("main", { saved: true }
+            )},
+            hasSave
+        );
 
         this.createButton(cx, 520, 'CREDITS', () => this.scene.start("credits"));
 

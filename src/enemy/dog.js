@@ -14,7 +14,7 @@ export default class Dog extends Enemy {
         const damage = 20;
         const defense = 12;
         const life = 150;
-        const cooldown = 800;
+        const cooldown = 1500;
 
         super(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown, player);
  
