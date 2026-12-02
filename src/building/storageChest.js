@@ -12,6 +12,7 @@ export default class storageChest extends Phaser.GameObjects.Sprite {
 
     interact() {
         this.scene.scene.pause("main");
+        this.scene.sound.play('openChest', { volume: 0.5 });
 
         const room = ROOMS_LIST.find(r => r.room === 'storage_room');
         if (room && room.activeLevel > this.storageChest.level) {

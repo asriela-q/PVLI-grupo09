@@ -144,6 +144,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
             this.lifeBar = null;
             
             this.dropItems();
+            this.scene.sound.play('enemyDeath', { volume: 0.6 });
             this.setActive(false).setVisible(false);
             if (this.body) {
                 this.body.enable = false;
@@ -176,8 +177,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
 
     // metodo auxiliar para spawnear los items y una cantidad rtandom
     itemSpawner(data){
-        if (!this.ITEM_ENCYCLOPEDIA[data]) console.log("olaolaolaolaola fea y gorda");
-
+        if (!this.ITEM_ENCYCLOPEDIA[data]) return false;
         let nItems = 1; // valor para los items q son armas/armaduras/key items cualquier cosa menos un resource vamos
         if (this.ITEM_ENCYCLOPEDIA[data].type == "resource"){
             const r = Math.random() * (this.maxRange - this.minRange + 1) + this.minRange; // num entre minRange y maxRange + 1

@@ -125,6 +125,7 @@ export default class statHandler
                 this.sleepyness = sleepyness;
             }
         }
+        this.scene.sound.play('sleepSound', { volume: 0.5 });
     }
 
     increaseHygiene(currentLvl) {
@@ -139,9 +140,16 @@ export default class statHandler
                 this.hygiene = hygiene;
             }
         }
+        this.scene.sound.play('hygieneSound', { volume: 0.5 });
     }
 
     increaseHunger(amount) {
         this.hunger = Math.min(this.maxHunger, this.hunger + amount);
+        this.scene.sound.play('eatSound', { volume: 0.5 });
+    }
+
+    increaseHygiene(amount) {
+        this.hygiene = Math.min(this.maxHygiene, this.hygiene + amount);
+        this.scene.sound.play('hygieneSound', { volume: 0.5 });
     }
 }

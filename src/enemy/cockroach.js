@@ -9,8 +9,9 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
         const damage = 25;
         const defense = 60;
         const life = 500;
-        const cooldown = 800;
+        const cooldown = 1500;
         const attackRange = 30;
+
 
         super(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown, player, attackRange);
  
@@ -49,6 +50,7 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
         if (stop) {
             x = this.player.x - this.x;
             y = this.player.y - this.y;
+
         }
 
         let dir;

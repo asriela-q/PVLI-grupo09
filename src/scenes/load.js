@@ -90,8 +90,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("roombg", "./assets/images/placeholders/roombg.jpg");
         this.load.image("cookingbg", "./assets/images/placeholders/cookingbg.jpg");
         this.load.image("lvlupbg", "./assets/images/placeholders/lvlupbg.jpg");
-        this.load.image("square", "./assets/images/placeholders/square.jpg");
-        this.load.image("green", "./assets/images/placeholders/verde.jpg");
+        this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");
+        this.load.image("green", "./assets/images/sprites/UI/craftUI/green.png");
         this.load.image("storageRoomBg", "./assets/images/placeholders/storageRoomBg.jpg");
         this.load.image("armoryCraftBg", "/assets/images/placeholders/armoryCraftfondo.jpg");
 
@@ -106,7 +106,7 @@ export default class Load extends Phaser.Scene {
 
         this.load.image("an_skin", "./assets/images/placeholders/an_skin.png");
         this.load.image("fang", "./assets/images/sprites/materials/fang.png");
-        this.load.image("meat", "./assets/images/placeholders/meat.jpg");
+        this.load.image("meat", "./assets/images/sprites/food/meat.png");
         this.load.image("brick", "./assets/images/sprites/materials/brick.png");
         this.load.image("clay", "./assets/images/placeholders/clay.jpg");
         this.load.image("fabric", "./assets/images/placeholders/fabric.jpg");
@@ -122,9 +122,11 @@ export default class Load extends Phaser.Scene {
         this.load.image("stone_pick", "./assets/images/placeholders/pick.jpg");
         this.load.image("iron_axe", "./assets/images/placeholders/axe.jpg");
         this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png");
+        this.load.image("bucket", "./assets/images/placeholders/bucket.png");
+        this.load.image("water_bucket", "./assets/images/placeholders/waterBucket.jpg");
 
         // ingredientes (comida)
-        this.load.image("apple", "./assets/images/placeholders/apple.jpg");
+        this.load.image("apple", "./assets/images/sprites/food/apple.png");
         this.load.image("cereal", "./assets/images/placeholders/cereal.jpg");
         this.load.image("pineapple", "./assets/images/placeholders/pineapple.png");
         this.load.image("candy", "./assets/images/placeholders/candy.jpg");
@@ -132,7 +134,7 @@ export default class Load extends Phaser.Scene {
 
         // platos (comida)
         this.load.image("caramelized_apple", "./assets/images/placeholders/caramelized_apple.jpg");
-        this.load.image("bistec", "./assets/images/placeholders/bistec.jpg");
+        this.load.image("bistec", "./assets/images/sprites/food/bistec.png");
 
         // habitaciones
         this.load.image("kitchen", "./assets/images/placeholders/kitchen.jpg");
@@ -214,6 +216,25 @@ export default class Load extends Phaser.Scene {
 
         //Cargar música
         this.load.audio("bgMusic", "./assets/sounds/music/animalCrossingBgMusic.mp3");
+        this.load.audio("menuMusic", "./assets/sounds/music/menuMusic.mp3");
+        this.load.audio("sleepSound", "./assets/sounds/soundEffects/sleepUp.mp3");
+        this.load.audio("eatSound", "./assets/sounds/soundEffects/eat.mp3");
+        this.load.audio("hygieneSound", "./assets/sounds/soundEffects/hygieneUp.mp3");
+        this.load.audio("pickItem", "./assets/sounds/soundEffects/minecraft_item_pickup.mp3");
+        this.load.audio("playerAttackSound", "./assets/sounds/soundEffects/playerAttack.mp3");
+        this.load.audio("playerWalkSound", "./assets/sounds/soundEffects/walk.mp3");
+        this.load.audio("toolBreak", "./assets/sounds/soundEffects/toolBreak.mp3");
+        this.load.audio("equipTool", "./assets/sounds/soundEffects/equipItem.mp3");
+        this.load.audio("hurtPsy", "./assets/sounds/soundEffects/hurtPsy.mp3");
+        this.load.audio("enemyDeath", "./assets/sounds/soundEffects/enemyDeath.mp3");
+        this.load.audio("buildingRoom", "./assets/sounds/soundEffects/buildingRoom.mp3");
+        this.load.audio("enemyChase", "./assets/sounds/soundEffects/enemy.mp3");
+        this.load.audio("openChest", "./assets/sounds/soundEffects/openChest.mp3");
+        this.load.audio("closeChest", "./assets/sounds/soundEffects/closeChest.mp3");
+        this.load.audio("levelUp", "./assets/sounds/soundEffects/levelUp.mp3");
+        this.load.audio("axeHit", "./assets/sounds/soundEffects/axeHit.mp3");
+        this.load.audio("shovelHit", "./assets/sounds/soundEffects/shovelHit.mp3");
+        this.load.audio("pickHit", "./assets/sounds/soundEffects/pickHit.mp3");
 
         this.load.on('complete', () => {
             progressBar.destroy();

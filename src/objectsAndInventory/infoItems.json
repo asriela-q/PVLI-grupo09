@@ -345,13 +345,13 @@
         "name": "Bucket", 
         "texture": "bucket",
         "stackable": false, 
-        "type": "resource" 
+        "type": "bucket" 
     },
     "water_bucket" : {
         "name": "Water bucket", 
         "texture": "water_bucket",
         "stackable": false, 
-        "type": "resource" 
+        "type": "bucket" 
     },
     "auraOrb" : {
         "name": "Aura Orb",

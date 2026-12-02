@@ -19,6 +19,16 @@ export default class resourceObject extends Phaser.GameObjects.Sprite {
 
     hit(toolType) {
         if (toolType !== this.requiredTool || this.hits <= 0 || !this.active) return;
+        const toolSounds = {
+            pick: 'pickHit', 
+            axe: 'axeHit',
+            shovel: 'shovelHit'
+        };
+        const soundKey = toolSounds[toolType];
+        if (soundKey) {
+            this.scene.sound.play(soundKey, { volume: 0.7 });
+        }
+
         this.hits--;
         if (this.body) {
             this.body.enable = false;

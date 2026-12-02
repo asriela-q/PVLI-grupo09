@@ -29,6 +29,9 @@ const GREY = 0xb5b5b5;
 const FONT = "pixelFont"; // letra
 const DEBUG = true; // esto de normal que esté en false (es pa yo probar cositas locas)
 
+const CURSOR_HOVER = 'url(./assets/images/cursor/pointIcon.png) 8 8, pointer';
+const CURSOR_PRESS = 'url(./assets/images/cursor/holdIcon.png) 8 8, pointer';
+
 export default class ArmoryUI extends Phaser.Scene {
     constructor() {
         super({ key: "ArmoryUI" });
@@ -155,9 +158,16 @@ export default class ArmoryUI extends Phaser.Scene {
 
         // comportamiento de las cartas
         frame.setInteractive({ useHandCursor: state !== "max" });
-        frame.on("pointerover", () => { if (state === "ok") frame.setFillStyle(HOVER_CLR[index]); }); // cambia d color cuando el raton esta encima
+        frame.on("pointerover", () => { 
+            if (state === "ok") frame.setFillStyle(HOVER_CLR[index]); 
+            this.sys.game.canvas.style.cursor = CURSOR_HOVER;
+        }); // cambia d color cuando el raton esta encima
         frame.on("pointerout", () => frame.setFillStyle(CARD_FILL)); // quita el color cuando sale
-        frame.on("pointerdown", () => this.onCardClicked(up, card, x)); // llama a onCardClicked al pulsar
+        frame.on("pointerdown", () => {
+            this.onCardClicked(up, card, x)
+            this.sys.game.canvas.style.cursor = CURSOR_PRESS;
+        }); // llama a onCardClicked al pulsar
+        frame.on('pointerup', () => this.sys.game.canvas.style.cursor = CURSOR_HOVER );
 
         return card;
     }

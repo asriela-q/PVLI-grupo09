@@ -158,7 +158,19 @@ export default class Psy extends Phaser.GameObjects.Container {
             }
         }
 
+        if (!this.walkSound) {
+            this.walkSound = this.scene.sound.add('playerWalkSound', { volume: 0.3, loop: true });
+        }
         const isMoving = this.moveDir.x !== 0 || this.moveDir.y !== 0; // true si se mueve en alguna de las dos direcciones (x o y), false si no se mueve para nada
+        if (isMoving) {
+            if (!this.walkSound.isPlaying) {
+                this.walkSound.play();
+            }
+        } else {
+            if (this.walkSound.isPlaying) {
+                this.walkSound.stop();
+            }
+        }
         this.isRunning = isMoving && this.run.isDown && this.currentStamina > 0 && !this.isExhausted; // será true si se cumplen todas las condiciones para q pueda correr
         this.speed = this.isRunning ? this.runSpeed : this.walkSpeed; // si isRunning es true, speed será igual a la velocidad de correr
 
@@ -313,6 +325,7 @@ export default class Psy extends Phaser.GameObjects.Container {
         totalDamage = Math.max(1, totalDamage); //Esto es para que si por lo que sea sale que el daño es negativo hacer 1 de daño
         this.currentLife -= totalDamage;
         this.damageArmor();
+        this.scene.sound.play('hurtPsy', { volume: 0.5 });
         if(this.currentLife <= 0)
         {
             this.currentLife = 0; //Se evita que tomen valores negativos
@@ -360,6 +373,7 @@ export default class Psy extends Phaser.GameObjects.Container {
             let attackCollider = this.scene.add.zone(posAttackX, posAttackY, colliderWidth, colliderHeight);
             this.scene.physics.add.existing(attackCollider);
             attackCollider.body.setAllowGravity(false);
+            this.scene.sound.play('playerAttackSound', { volume: 0.5 });
 
             //Si hay un enemigo con la capacidad de ser atacado le resta vida
             if(this.scene.enemiesGroup) {
@@ -428,13 +442,6 @@ export default class Psy extends Phaser.GameObjects.Container {
         if (this.equippedItem) {
             this.equipedItem.setTexture(this.equippedItem.id);
             this.equipedItem.setVisible(true);
-
-            if(this.equipedItem.type === "torch") {
-                this.torchLight.setVisible(true);
-            }
-            else {
-                this.torchLight.setVisible(false);
-            }
         } 
         else {
             this.equipedItem.setVisible(false);
@@ -443,7 +450,7 @@ export default class Psy extends Phaser.GameObjects.Container {
 
     equipItemFromInventory(itemId, slotIndex) {
         const itemInfo = this.inventory.ITEM_ENCYCLOPEDIA[itemId];
-        if (itemInfo && (itemInfo.type === "weapon" || itemInfo.type === "pick" || itemInfo.type === "shovel" || itemInfo.type === "axe" || itemInfo.type === "torch")) {
+        if (itemInfo && (itemInfo.type === "weapon" || itemInfo.type === "pick" || itemInfo.type === "shovel" || itemInfo.type === "axe" || itemInfo.type === "torch" || itemInfo.type === "bucket")) {
             //Guardamos el id y su tipo para saber qué puede hacer después
             this.equippedItem = {
                 id: itemId,
@@ -453,6 +460,7 @@ export default class Psy extends Phaser.GameObjects.Container {
             if (itemInfo.type === "weapon") {
                 this.bonusAttack = itemInfo.bonusAttack;
             }
+            this.scene.sound.play('equipTool', { volume: 0.5 });
         } 
         else if (itemInfo && itemInfo.type === "armor") {
             //Si el jugador hace clic en la misma armadura se la quita
@@ -488,6 +496,7 @@ export default class Psy extends Phaser.GameObjects.Container {
         if (isBroken) {
             this.equippedItem = null; 
             this.bonusAttack = 0;
+            this.scene.sound.play('toolBreak', { volume: 0.3 });
             this.updateEquipedItem();
         }
     }
