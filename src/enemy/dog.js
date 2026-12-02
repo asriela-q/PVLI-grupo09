@@ -9,8 +9,8 @@ import Patrol from "../enemy/patrol.js"
 export default class Dog extends Enemy {
     constructor(scene, x, y, player, itemGroup, patrolPoints)
     {   const texture = 'dog';
-        const vel = 200;
-        const chaseVel = 400;
+        const vel = 120;
+        const chaseVel = 200;
         const damage = 20;
         const attackRange = 30;
         const defense = 12;

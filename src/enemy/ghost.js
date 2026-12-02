@@ -57,7 +57,7 @@ export default class Ghost extends Enemy {
 
         if (stop) {
             // quieto mirando al jugador
-            const primerFrame = { Left: 0, Right: 5, Down: 10, Up: 15 };
+            const primerFrame = { Left: 9, Right: 6, Down: 0, Up: 3 };
             this.anims.stop();
             this.setTexture('ghost', primerFrame[dir]);
         }

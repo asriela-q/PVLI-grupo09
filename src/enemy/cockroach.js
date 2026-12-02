@@ -4,8 +4,8 @@ import Patrol from "../enemy/patrol.js"
 export default class Cockroach extends Enemy { 
 constructor(scene, x, y, player, itemGroup, patrolPoints)
     {   const texture = 'cockroach';
-        const vel = 200;
-        const chaseVel = 400;
+        const vel = 120;
+        const chaseVel = 300;
         const damage = 25;
         const defense = 60;
         const life = 500;

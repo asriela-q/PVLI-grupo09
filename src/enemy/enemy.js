@@ -121,7 +121,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
             //si tiene algun comportamiento, lo ejecuta
             this.status.preUpdate(t, dt)
 
-            // si está persiguiendo está cerca ataca 
+            // si está persiguiendo y está cerca ataca 
             const d = Phaser.Math.Distance.Between(this.x, this.y, this.player.x, this.player.y);
             if (this.status.state === 'CHASE' && d <= this.attackRange) {
             this.body.setVelocity(0, 0);

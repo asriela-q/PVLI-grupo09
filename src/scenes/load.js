@@ -81,7 +81,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("storageChest", "./assets/images/placeholders/storageChestClosed.jpg");
         this.load.image("bath", "./assets/images/placeholders/bath.jpg");
         this.load.image("bed", "./assets/images/placeholders/bed.jpg");
-        this.load.image("anvil", "./assets/images/placeholders/anvil.jpg");
+        this.load.image("anvil", "./assets/images/sprites/materials/anvil.png");
         this.load.spritesheet("cofre",  "assets/images/sprites/map_objects/cofreSprite.png" , { frameWidth: 64, frameHeight: 64 });
         this.load.image("grill", "./assets/images/placeholders/grill.png")
 
@@ -104,13 +104,13 @@ export default class Load extends Phaser.Scene {
         this.load.image("seeds", "./assets/images/sprites/materials/seeds.png");
         this.load.image("straw", "./assets/images/sprites/materials/straw.png");
 
-        this.load.image("an_skin", "./assets/images/placeholders/an_skin.png");
+        this.load.image("an_skin", "./assets/images/sprites/materials/skin.png");
         this.load.image("fang", "./assets/images/sprites/materials/fang.png");
         this.load.image("meat", "./assets/images/sprites/food/meat.png");
         this.load.image("brick", "./assets/images/sprites/materials/brick.png");
-        this.load.image("clay", "./assets/images/placeholders/clay.jpg");
-        this.load.image("fabric", "./assets/images/placeholders/fabric.jpg");
-        this.load.image("stoneBlock", "./assets/images/placeholders/stoneBlock.jpg");
+        this.load.image("clay", "./assets/images/sprites/materials/clay.png");
+        this.load.image("fabric", "./assets/images/sprites/materials/cloth.png");
+        this.load.image("stoneBlock", "./assets/images/sprites/materials/stoneBlock.png");
         this.load.image("tree", "./assets/images/placeholders/tree.png");
         this.load.image("tick", "./assets/images/sprites/tick.png");
         this.load.image("auraOrb", "./assets/images/placeholders/auraOrb.png");
@@ -122,18 +122,18 @@ export default class Load extends Phaser.Scene {
         this.load.image("stone_pick", "./assets/images/placeholders/pick.jpg");
         this.load.image("iron_axe", "./assets/images/placeholders/axe.jpg");
         this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png");
-        this.load.image("bucket", "./assets/images/placeholders/bucket.png");
-        this.load.image("water_bucket", "./assets/images/placeholders/waterBucket.jpg");
+        this.load.image("bucket", "./assets/images/sprites/tools/bucket.png");
+        this.load.image("water_bucket", "./assets/images/sprites/tools/waterBucket.png");
 
         // ingredientes (comida)
         this.load.image("apple", "./assets/images/sprites/food/apple.png");
         this.load.image("cereal", "./assets/images/placeholders/cereal.jpg");
-        this.load.image("pineapple", "./assets/images/placeholders/pineapple.png");
-        this.load.image("candy", "./assets/images/placeholders/candy.jpg");
+        this.load.image("pineapple", "./assets/images/sprites/food/pineapple.png");
+        this.load.image("candy", "./assets/images/sprites/food/candy.png");
         this.load.image("pepper", "./assets/images/placeholders/pepper.jpg");
 
         // platos (comida)
-        this.load.image("caramelized_apple", "./assets/images/placeholders/caramelized_apple.jpg");
+        this.load.image("caramelized_apple", "./assets/images/sprites/food/caramelized_apple.png");
         this.load.image("bistec", "./assets/images/sprites/food/bistec.png");
 
         // habitaciones
@@ -423,7 +423,7 @@ export default class Load extends Phaser.Scene {
             repeat:0 
         });
         this.anims.create({
-            key:'ghostARight',
+            key:'ghostALeft',
             frames:this.anims.generateFrameNumbers('ghostAttack',{start:17, end:23}),
             frameRate:10,
             repeat:0 
