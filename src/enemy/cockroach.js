@@ -3,15 +3,16 @@ import Patrol from "../enemy/patrol.js"
 
 export default class Cockroach extends Enemy { 
 constructor(scene, x, y, player, itemGroup, patrolPoints)
-    {   const texture = 'ghost';
+    {   const texture = 'cockroach';
         const vel = 200;
         const chaseVel = 400;
         const damage = 25;
         const defense = 60;
         const life = 500;
         const cooldown = 800;
+        const attackRange = 30;
 
-        super(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown, player);
+        super(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown, player, attackRange);
  
         // Comportamiento
         this.status = new Patrol(this, 200, 400, patrolPoints = [
@@ -21,38 +22,49 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
             { x: x,       y: y + 250 },
         ]);
  
-        this.scene.physics.add.collider(this, this.player, () => this.attack());
         this.key = "cockroach"; // tipo de enemigo para el drop de items
         this.group = itemGroup; // grupo de fisicas de los items
 
+        this.attackAnim = 'roachA';
+        this.walkFrameSize = 216;
+        this.attackFrameSize = 216;
+
+        this.attacking = false;
+
+        // this.on('animationcomplete', (anim) => {
+        //     if (anim.key.startsWith('roachA')) this.endAttack();
+        // });
     }
     preUpdate(t, dt)
     {
         super.preUpdate(t, dt);
+
+        if (this.attacking) return;
  
-        const x = this.body.velocity.x;
-        const y = this.body.velocity.y;
-        
-        //TODO: animación del fantasma
-        
-        if(Math.abs(x) > Math.abs(y))
-        {
-            if(x>0)
-            this.play('cockroachRight', true);
-            else 
-            this.play('cockroachLeft', true);
-        }
-        else if(y > 0)
-        {
-            this.play('cockroachDown', true);
-        }
-        else 
-        {
-            this.play('cockroachUp', true);
+        let x = this.body.velocity.x;
+        let y = this.body.velocity.y;
+        const stop = Math.abs(x) < 1 && Math.abs(y) < 1;
+
+        // si está parado, la dirección es hacia el jugador
+        if (stop) {
+            x = this.player.x - this.x;
+            y = this.player.y - this.y;
         }
 
-        this.anims.timeScale = this.status.state === 'CHASE' ? 1.7 : 1;
-        
+        let dir;
+        if (Math.abs(x) > Math.abs(y)) dir = x > 0 ? 'Right' : 'Left';
+        else dir = y > 0 ? 'Down' : 'Up';
+
+        if (stop) {
+            // quieto mirando al jugador
+            const primerFrame = { Left: 16, Right: 0, Down: 8, Up: 24 };
+            this.anims.stop();
+            this.setTexture('cockroach', primerFrame[dir]);
+        }
+        else {
+            this.play('roach' + dir, true);
+            this.anims.timeScale = this.status.state === 'CHASE' ? 1.7 : 1;
+        }
     }
 
 }

@@ -70,6 +70,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("arrow", "./assets/images/placeholders/Arrow.png");
         this.load.image("deathStone", "./assets/images/placeholders/deathStone.jpg");
         this.load.image("bgPause", "./assets/images/placeholders/bg.jpg");
+        this.load.image("bgStat", "./assets/images/sprites/UI/bg.png");
         this.load.image("buttonPause", "./assets/images/placeholders/button.jpg");
 
         // elementos del juego
@@ -96,12 +97,13 @@ export default class Load extends Phaser.Scene {
 
         // objetos
         this.load.image("coal", "./assets/images/sprites/materials/coal.png");
-        this.load.image("wood", "./assets/images/placeholders/Wood.jpg");
+        this.load.image("wood", "./assets/images/sprites/materials/wood.png");
         this.load.image("metal", "./assets/images/sprites/materials/metal.png");
         this.load.image("iron", "./assets/images/sprites/materials/iron.png");
         this.load.image("stone", "./assets/images/sprites/materials/stone.png");
         this.load.image("seeds", "./assets/images/sprites/materials/seeds.png");
         this.load.image("straw", "./assets/images/sprites/materials/straw.png");
+
         this.load.image("an_skin", "./assets/images/placeholders/an_skin.png");
         this.load.image("fang", "./assets/images/sprites/materials/fang.png");
         this.load.image("meat", "./assets/images/placeholders/meat.jpg");
@@ -110,7 +112,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("fabric", "./assets/images/placeholders/fabric.jpg");
         this.load.image("stoneBlock", "./assets/images/placeholders/stoneBlock.jpg");
         this.load.image("tree", "./assets/images/placeholders/tree.png");
-        this.load.image("tick", "./assets/images/placeholders/pulga.png");
+        this.load.image("tick", "./assets/images/sprites/tick.png");
         this.load.image("auraOrb", "./assets/images/placeholders/auraOrb.png");
 
         // herramientas
@@ -155,6 +157,7 @@ export default class Load extends Phaser.Scene {
             frameHeight: 32 
         });
 
+
         this.load.spritesheet("menuBg", "./assets/images/sprites/UI/menuUIbg.png", { 
             frameWidth: 128, 
             frameHeight: 144 
@@ -168,6 +171,12 @@ export default class Load extends Phaser.Scene {
         // personajes y enemigos
         this.load.image("enemy", "./assets/images/placeholders/enemigo.png");
 
+
+        this.load.spritesheet("dogAttack","./assets/images/sprites/characters/dogAttack.png",{
+            frameWidth:288,
+            frameHeight:288
+        });
+
         this.load.spritesheet("dog","./assets/images/sprites/characters/perro.png",{
             frameWidth:192,
             frameHeight:192
@@ -178,9 +187,20 @@ export default class Load extends Phaser.Scene {
             frameHeight:224
         });
 
+
+        this.load.spritesheet("ghostAttack","./assets/images/sprites/characters/ghostAttack.png",{
+            frameWidth:336,
+            frameHeight:336
+        });
+
         this.load.spritesheet("psyS","./assets/images/sprites/characters/catSprite.png",{ 
             frameWidth:192,
             frameHeight:192
+        });
+
+        this.load.spritesheet("cockroach","./assets/images/sprites/characters/cockcroach.png",{ 
+            frameWidth:216,
+            frameHeight:216
         });
 
         // cargar fonts
@@ -229,20 +249,72 @@ export default class Load extends Phaser.Scene {
         this.load.tilemapTiledJSON('ciudad', 'assets/mapa/ciudad_destruida.json');    }
 
     create() {
+        //anim cucaracha
+        this.anims.create({
+            key:'roachRight', 
+            frames:this.anims.generateFrameNumbers('cockroach',{start:0, end:3}),
+            frameRate:10, 
+            repeat:-1 
+        });
+        this.anims.create({
+            key:'roachDown',
+            frames:this.anims.generateFrameNumbers('cockroach',{start:8, end:11}),
+            frameRate:10,
+            repeat:-1 
+        });
+        this.anims.create({
+            key:'roachLeft',
+            frames:this.anims.generateFrameNumbers('cockroach',{start:16,end:19}), 
+            frameRate:10,
+            repeat:-1
+        });
+        this.anims.create({
+            key:'roachUp',    frames:this.anims.generateFrameNumbers('cockroach',{start:24,end:27}), 
+            frameRate:10,
+            repeat:-1 
+        });
+
+
+        //cucaracha ataque
+        this.anims.create({
+            key:'roachARight',
+            frames:this.anims.generateFrameNumbers('cockroach',{start:4, end:7}),
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'roachADown',
+            frames:this.anims.generateFrameNumbers('cockroach',{start:12,end:15}), 
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'roachALeft',
+            frames:this.anims.generateFrameNumbers('cockroach',{start:20,end:23}),
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'roachAUp',
+            frames:this.anims.generateFrameNumbers('cockroach',{start:28,end:31}),
+            frameRate:10,
+            repeat:0 
+        });
+
 
         //anim perro
         this.anims.create({
-                key:'dogLeft',
-                frames:this.anims.generateFrameNumbers('dog',{start:0,end:4}),
-                frameRate:7,
-                repeat:-1
-            })
+            key:'dogLeft',
+            frames:this.anims.generateFrameNumbers('dog',{start:0,end:4}),
+            frameRate:7,
+            repeat:-1
+        })
         this.anims.create({
-        key: 'dogRight',
-        frames: this.anims.generateFrameNumbers('dog', { start: 5, end: 9 }),
-        frameRate: 7,
-        repeat: -1
-            });
+            key: 'dogRight',
+            frames: this.anims.generateFrameNumbers('dog', { start: 5, end: 9 }),
+            frameRate: 7,
+            repeat: -1
+        });
         this.anims.create({
             key:'dogDown',
             frames:this.anims.generateFrameNumbers('dog',{start:10,end:13}),
@@ -257,6 +329,33 @@ export default class Load extends Phaser.Scene {
             repeat:-1
         })
 
+        //anim ataque perro
+        this.anims.create({
+            key:'dogALeft',
+            frames:this.anims.generateFrameNumbers('dogAttack',{start:0, end:5}),
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'dogARight',
+            frames:this.anims.generateFrameNumbers('dogAttack',{start:6, end:11}),
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'dogADown',
+            frames:this.anims.generateFrameNumbers('dogAttack',{start:12, end:17}),
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'dogAUp',
+            frames:this.anims.generateFrameNumbers('dogAttack',{start:18, end:23}),
+            frameRate:10,
+            repeat:0 
+        });
+
+        //anim fantasma
         this.anims.create({
             key:'ghostDown',
             frames:this.anims.generateFrameNumbers('ghost',{start:0,end:2}),
@@ -270,18 +369,44 @@ export default class Load extends Phaser.Scene {
             repeat:-1
         })
         this.anims.create({
-        key: 'ghostRight',
-        frames: this.anims.generateFrameNumbers('ghost', { start:6, end: 8 }),
-        frameRate: 7,
-        repeat: -1
-            });
+            key: 'ghostRight',
+            frames: this.anims.generateFrameNumbers('ghost', { start:6, end: 8 }),
+            frameRate: 7,
+            repeat: -1
+        });
 
         this.anims.create({
             key:'ghostLeft',
             frames:this.anims.generateFrameNumbers('ghost',{start:9,end:11}),
             frameRate:7,
             repeat:-1
-            })
+        })
+
+        //anim fantasma ataque
+        this.anims.create({
+            key:'ghostADown',
+            frames:this.anims.generateFrameNumbers('ghostAttack',{start:0, end:5}),
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'ghostAUp',
+            frames:this.anims.generateFrameNumbers('ghostAttack',{start:6, end:11}),
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'ghostARight',
+            frames:this.anims.generateFrameNumbers('ghostAttack',{start:12, end:17}),
+            frameRate:10,
+            repeat:0 
+        });
+        this.anims.create({
+            key:'ghostARight',
+            frames:this.anims.generateFrameNumbers('ghostAttack',{start:17, end:23}),
+            frameRate:10,
+            repeat:0 
+        });
 
 
         //anim psy

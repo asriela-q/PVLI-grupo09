@@ -330,17 +330,27 @@ export default class Psy extends Phaser.GameObjects.Container {
     attack(){
         if (this.isPerformingAction) return;
 
-        let posAttackX = this.x, posAttackY = this.y, colliderHeight = 50, colliderWidth = 70; 
+         const alcance = 30;
+        const ancho = 60;
+        const alto = 40;
+        let posAttackX = this.x, posAttackY = this.y, colliderHeight = ancho, colliderWidth = alto; 
 
+        const vertical = this.facingDirection === 'up' || this.facingDirection === 'down';
+        if (vertical) [colliderWidth, colliderHeight] = [colliderHeight, colliderWidth];
+        
         //Miramos la última dirección del jugador y colocamos el collider en función de ello
         if (this.facingDirection === 'right') {
             posAttackX = this.x + 50;
+            posAttackX = this.x + alcance;
         } else if (this.facingDirection === 'left') {
             posAttackX = this.x - 50;
+            posAttackX = this.x - alcance;
         } else if (this.facingDirection === 'up') {
             posAttackY = this.y - 50;
+            posAttackY = this.y - alcance;
         } else if (this.facingDirection === 'down') {
             posAttackY = this.y + 50;
+            posAttackY = this.y + alcance;
         }
 
         if (!this.equippedItem || this.equippedItem.type === "weapon") {

@@ -21,6 +21,7 @@ import { saveProgress, loadProgress, deleteProgress } from '../saves/saveGame.js
 import Anvil from "../building/anvil.js";
 import Bed from "../building/bed.js";
 import Grill from "../building/grill.js";
+import Cockroach from "../enemy/cockroach.js";
 
 
 export default class Animation extends Phaser.Scene {
@@ -130,10 +131,14 @@ export default class Animation extends Phaser.Scene {
         this.enemiesGroup = this.physics.add.group({
             allowGravity: false,
         });
-        let enemy = new Dog(this, this.sys.game.canvas.width * 0.8, this.sys.game.canvas.height * 0.8, this.player, this.itemsGroup).setScale(0.2);
-        let enemy2 = new Ghost(this, this.sys.game.canvas.width, this.sys.game.canvas.height * 0.8, this.player, this.itemsGroup).setScale(0.2);
-        this.enemiesGroup.add(enemy);
+        //let enemy = new Dog(this, this.sys.game.canvas.width * 0.8, this.sys.game.canvas.height * 0.8, this.player, this.itemsGroup).setScale(0.3);
+        let enemy2 = new Ghost(this, this.sys.game.canvas.width, this.sys.game.canvas.height * 0.8, this.player, this.itemsGroup).setScale(0.3);
+        let enemy4 = new Cockroach(this, this.sys.game.canvas.width* 0.8, this.sys.game.canvas.height * 0.8, this.player, this.itemsGroup).setScale(0.3);
+
+        //this.enemiesGroup.add(enemy);
         this.enemiesGroup.add(enemy2);
+                this.enemiesGroup.add(enemy4);
+
 
         // grupo con todos los objetos interactuables del juego
         this.interactGroup = this.physics.add.group({
@@ -243,7 +248,7 @@ export default class Animation extends Phaser.Scene {
         map.addTilesetImage('Water_TileSet', 'agua'),
         map.addTilesetImage('Cascada', 'cascada'),
         map.addTilesetImage('Montana', 'montana'),
-    ];
+        ];
 
         this.sueloLayer = map.createLayer('Terreno/Suelo', tilesets);
         this.montanaLayer = map.createLayer('Terreno/Montana', tilesets);

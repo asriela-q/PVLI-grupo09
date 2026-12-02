@@ -4,7 +4,7 @@ import StatsBar from "../player/barUIHandler.js";
 import Item from "../objectsAndInventory/items.js";
 
 export default class Enemy extends Phaser.GameObjects.Sprite {
-constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown = 1000, player)
+constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown = 1000, player,range)
 {
     super(scene, x, y, texture);
      this.scene.add.existing(this);
@@ -18,22 +18,36 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
     this.currentLife = life; //vida del enemigo
     this.maxLife = life;
     this.player = player;
+    this.attackRange = range;
     this.key = null;
     this.group = null; // grupo de fisicas de los objetos
 
     //para manejar tiempo entre ataques
-     this.cooldown = cooldown;
+    this.cooldown = cooldown;
+
+    //para que la animacion de ataque y daño esten sincronizados
+    this.hitFrame = 0;
+    
+    //para manejar ataque(animacion)
+    this.attackAnim = null;
+    this.walkFrameSize = 0;
+    this.attackFrameSize = 0;
+    this.attacking = false;
+    this.lastAttack = 0;
+    this.on('animationcomplete', (anim) => {
+        if (this.attackAnim && anim.key.startsWith(this.attackAnim)) this.endAttack();
+    });
   
-     this.lifeBar = new StatsBar(this.scene, x, y, 100, 25, 0x56F85400).setDepth(200).setScale(0.5); //barra de vida
+    this.lifeBar = new StatsBar(this.scene, x, y, 100, 25, 0x56F85400).setDepth(200).setScale(0.5); //barra de vida
 
-     //comportamiento del enemigo, lo iniciamos vacio para decirlo que todavia no haga nada
-     this.status = null;
+    //comportamiento del enemigo, lo iniciamos vacio para decirlo que todavia no haga nada
+    this.status = null;
 
-     this.itemDrops = scene.cache.json.get("enemyDrops"); // json con los drops de los enemigos
-     this.ITEM_ENCYCLOPEDIA = scene.cache.json.get("infoItems");
+    this.itemDrops = scene.cache.json.get("enemyDrops"); // json con los drops de los enemigos
+    this.ITEM_ENCYCLOPEDIA = scene.cache.json.get("infoItems");
 
-     this.minRange = 1; // cantidad minima de items
-     this.maxRange = 3; // cantidad maxima de items
+    this.minRange = 1; // cantidad minima de items
+    this.maxRange = 3; // cantidad maxima de items
 
 }
 
@@ -51,8 +65,44 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
     //método que gestiona el ataque al jugador
     attack()
     {
-        if (!this.canAttack()) return;
+        if (!this.canAttack() || this.attacking) return;
+
         this.player.takeDamage(this.damage);
+
+        // solo hace daño si no tiene animacion
+        if (!this.attackAnim) return;
+
+        // dirección hacia el jugador
+        const dx = this.player.x - this.x;
+        const dy = this.player.y - this.y;
+        let dir;
+        if (Math.abs(dx) > Math.abs(dy)) dir = dx > 0 ? 'Right' : 'Left';
+        else dir = dy > 0 ? 'Down' : 'Up';
+
+        const key = this.attackAnim + dir;
+        const anim = this.scene.anims.get(key);
+        if (!anim || anim.frames.length === 0) {
+            console.warn('Falta la animación de ataque (o no tiene frames):', key);
+            return;
+        }
+
+        this.attacking = true;
+        this.body.setVelocity(0, 0);
+        // offset pq el frame de ataque es mas grande que el de caminar
+        const off = (this.attackFrameSize - this.walkFrameSize) / 2;
+        this.body.setOffset(off, off);
+        this.anims.timeScale = 1;
+        this.play(this.attackAnim + dir);
+    }
+
+    endAttack()
+    {
+        const d = Phaser.Math.Distance.Between(this.x, this.y, this.player.x, this.player.y);
+        if (d <= this.attackRange + 20) this.player.takeDamage(this.damage);
+
+        this.attacking = false;
+        this.body.setOffset(0, 0);
+        this.lastAttack = this.scene.time.now;   // cooldown desde que acaba
     }
 
     preUpdate(t, dt){
@@ -65,8 +115,19 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
             this.lifeBar.y = this.y - this.displayHeight /2 - 10;
         }
 
-        //si tiene algun comportamiento, lo ejecuta
-        if (this.status) this.status.preUpdate(t, dt);
+        if (this.attacking) this.body.setVelocity(0, 0);
+        else if (this.status) 
+        {
+            //si tiene algun comportamiento, lo ejecuta
+            this.status.preUpdate(t, dt)
+
+            // si está persiguiendo está cerca ataca 
+            const d = Phaser.Math.Distance.Between(this.x, this.y, this.player.x, this.player.y);
+            if (this.status.state === 'CHASE' && d <= this.attackRange) {
+            this.body.setVelocity(0, 0);
+            this.attack();
+            }
+        }
     }
 
     //método que gestiona el daño que recibe el enemigo
@@ -81,6 +142,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
             this.currentLife = 0
             this.lifeBar.destroy();
             this.lifeBar = null;
+            
             this.dropItems();
             this.setActive(false).setVisible(false);
             if (this.body) {

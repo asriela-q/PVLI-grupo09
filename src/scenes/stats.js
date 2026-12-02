@@ -2,7 +2,7 @@ import StatsBar from "../player/barUIHandler.js";
  
 const BAR_WIDTH = 30;
 const BAR_HEIGHT = 250;
-const BAR_BOTTOM = 380; 
+const BAR_BOTTOM = 430; 
 const FRAME_W = 50;   //ancho borde de stat    
 const FRAME_H = 300; //alto borde de stat
 
@@ -17,21 +17,20 @@ export default class stats extends Phaser.Scene {
         //recibe las estadisticas y player
         this.stats = data.stats;
         this.player = data.player;
+        this.closing = false;
 
         const { width, height } = this.scale;
         const panelWidth = width / 3;
  
         this.closeTab = this.input.keyboard.addKey("TAB");
         this.closeQ = this.input.keyboard.addKey("Q");
- 
-        // panel dentro de un contenedor
-        this.panel = this.add.container(width / 2+ 70, 0);
- 
-        const bg = this.add.rectangle(0, 0, panelWidth, height, 0x000000, 0.75).setOrigin(0, 0);
+        
+        this.panel = this.add.container(width / 2 + 70, 30).setAlpha(0);
+
+        const bg = this.add.image(0,-40, 'bgStat').setOrigin(0, 0).setDisplaySize(panelWidth, height+ 100);
         this.panel.add(bg);
  
-
-        const title = this.add.text(panelWidth / 2, 30, "STATS", {
+        const title = this.add.text(panelWidth / 2, 60, "STATS", {
             fontFamily: FONT, fontSize: "28px", color: "#ffffff", fontStyle: "bold"
 
         }).setOrigin(0.5, 0);
@@ -52,16 +51,25 @@ export default class stats extends Phaser.Scene {
             `Defense: ${player.playerDefense + player.bonusDefense}`,
             `Aura Orbs: x${player.auraOrbs}`,
         ], {
-            fontFamily: FONT, fontSize: "18px", color: "#ffffff", align: "center", lineSpacing: 6
+            fontFamily: FONT, fontSize: "16px", color: "#5a3636", align: "center", lineSpacing: 2
 
         }).setOrigin(0.5, 0);
         this.panel.add(extra);
+
+       this.tweens.add({
+            targets: this.panel,
+            y: 0,
+            alpha: 1,
+            duration: 300,
+            ease: 'Quad.easeOut'
+        });
+        
     }
  
     //método que ayuda a crear todo relacionado con las barras de estadistica dentro del panel de estadisticas
     createStatColumn(centerX, framek, color, value, max) {
         const x = centerX - BAR_WIDTH / 2;
- 
+        
         const bar = new StatsBar(this, x, BAR_BOTTOM, BAR_WIDTH, BAR_HEIGHT, color, true);
         bar.updateBar(Math.max(0, value), max);
  
@@ -74,7 +82,7 @@ export default class stats extends Phaser.Scene {
             //porcentaje
             const percent = Phaser.Math.Clamp(Math.round((value / max) * 100), 0, 100);
             const text = this.add.text(centerX, BAR_BOTTOM  + 15, `${percent}%`, {
-            fontFamily: FONT, fontSize: "18px", color: "#ffffff"
+            fontFamily: FONT, fontSize: "18px", color: "#5a3636"
 
         }).setOrigin(0.5, 0);
  
@@ -87,7 +95,21 @@ export default class stats extends Phaser.Scene {
     }
  
     closeUI() {
-        this.scene.resume("main");
-        this.scene.stop();
+        if (this.closing) return;   // evita cerrar dos veces
+        this.closing = true;
+        // this.scene.resume("main");
+        // this.scene.stop();
+
+        this.tweens.add({
+            targets: this.panel,
+            y: 30,
+            alpha: 0,
+            duration: 200,
+            ease: 'Quad.easeIn',
+            onComplete: () => {
+                this.scene.resume("main");
+                this.scene.stop();
+            }
+        });
     }
 }

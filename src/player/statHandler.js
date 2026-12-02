@@ -40,13 +40,13 @@ export default class statHandler
         this.timer = 0;
         this.Inventory = scene.psyInventory;
         this.hungerBar = new StatBar(this.scene, 780, BAR_Y, BAR_W, BAR_H, 0xE67E22, true).setScrollFactor(0).setDepth(200); //barra de hunger
-        scene.add.image(780 + BAR_W / 2, BAR_Y, "hunger").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2);
+        scene.add.image(780 + BAR_W / 2, BAR_Y+5, "hunger").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2.15);
 
         this.hygienetBar = new StatBar(this.scene, 760, BAR_Y, BAR_W, BAR_H, 0x5b94e0, true).setScrollFactor(0).setDepth(200); //barra de higiene
-        scene.add.image(760 + BAR_W / 2, BAR_Y, "higiene").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2);
+        scene.add.image(760 + BAR_W / 2, BAR_Y+5, "higiene").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2.15);
 
         this.sleepynessBar = new StatBar(this.scene, 740, BAR_Y, BAR_W, BAR_H, 0x908f9a, true).setScrollFactor(0).setDepth(200); //barra de sueño
-        scene.add.image(740 + BAR_W / 2, BAR_Y, "sueño").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2);
+        scene.add.image(740 + BAR_W / 2, BAR_Y+5, "sueño").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2.15);
 
     }
         
