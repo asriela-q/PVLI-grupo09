@@ -289,22 +289,26 @@ export default class Psy extends Phaser.GameObjects.Container {
 
     checkInteractable(){
         const objects = this.scene.interactGroup.getChildren();
-        let nearest = null; // guarda que objeto interactuable esta mas cerca del jugador (en el caso de que haya múltiples dentro del rango)
+        let newDepth = -1;
+        let intObject = null; // el objeto q elegimos para interactuar
         let minDist = INTERACT_RANGE; // distancia del objeto mas cercano
 
         if (objects.length < 1) return; // si no hay objetos return
 
         for (let i = 0; i < objects.length; i++){
             // calculamos la distancia entre el jugador y el objeto
-            const newDist = Phaser.Math.Distance.Between(this.x, this.y, objects[i].x, objects[i].y);
+            const objectDist = Phaser.Math.Distance.Between(this.x, this.y, objects[i].x, objects[i].y);
 
-            if (newDist < minDist){ 
-                nearest = objects[i];
-                minDist = newDist; // cambiamos la distancia mínima
+            if(!objects[i].depth) console.log("no funciona");
+
+            if (objectDist < minDist && objects[i].depth > newDepth){ 
+                newDepth = objects[i].depth;
+                intObject = objects[i];
+                minDist = objectDist; // cambiamos la distancia mínima
             }
         }
 
-        if (nearest && nearest.interact) nearest.interact();
+        if (intObject && intObject.interact) intObject.interact();
     }
 
     collectItem(player, item){ //El atributo del player aunque no se use en el método, a la hora de llamar al método hace falta

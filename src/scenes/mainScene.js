@@ -23,6 +23,8 @@ import Bed from "../building/bed.js";
 import Grill from "../building/grill.js";
 import Cockroach from "../enemy/cockroach.js";
 
+const ROOM_DEPTH = 10;
+const OBJ_DEPTH = 20;
 
 export default class Animation extends Phaser.Scene {
 
@@ -167,7 +169,7 @@ export default class Animation extends Phaser.Scene {
         this.surpriseChestsGroup = this.physics.add.group({
             allowGravity: false,
         });
-        let chest1 = new Chest(this, 500, 400, "chest", 'WOODEN', this.itemsGroup).setScale(0.25);
+        let chest1 = new Chest(this, 500, 400, "chest", 'WOODEN', this.itemsGroup).setScale(0.25).setDepth(OBJ_DEPTH);
         this.surpriseChestsGroup.add(chest1);
         
         //Grupo de Phaser para gestionar las físicas de los enemigos
@@ -180,8 +182,7 @@ export default class Animation extends Phaser.Scene {
 
         //this.enemiesGroup.add(enemy);
         this.enemiesGroup.add(enemy2);
-                this.enemiesGroup.add(enemy4);
-
+        this.enemiesGroup.add(enemy4);
 
         // grupo con todos los objetos interactuables del juego
         this.interactGroup = this.physics.add.group({
@@ -209,7 +210,7 @@ export default class Animation extends Phaser.Scene {
         let contY = 900;
         let complete = false;
         for (let i = 0; i < 6; i++) {
-            let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setScale(0.2);
+            let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setScale(0.2).setDepth(OBJ_DEPTH);
             blankSpace.on("pointerdown", () => blankSpace.activateCrafting());
             if (contX > 1200 && !complete) { 
                 contY += 200;
@@ -234,7 +235,7 @@ export default class Animation extends Phaser.Scene {
         this.itemsGroup.add(new Item(this, 800, 800, "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(0.15));
 
         // esto es para cratear una sala y probar brochachos
-        /*for (let i = 0; i < 100; i++)  {
+        for (let i = 0; i < 100; i++)  {
             this.itemsGroup.add(new Item(this, 800, 1100, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
         for (let i = 0; i < 100; i++)  {
@@ -248,7 +249,7 @@ export default class Animation extends Phaser.Scene {
         }
         for (let i = 0; i < 100; i++)  {
             this.itemsGroup.add(new Item(this, 600, 1100, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(0.15));
-        }*/
+        }
         this.itemsGroup.add(new Item(this, 50, 1000, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 130, 1150, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 800, 1100, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(0.2));
@@ -528,41 +529,41 @@ export default class Animation extends Phaser.Scene {
         const roomToCraft = ROOMS_LIST.find(r => r.room === room);
         roomToCraft.activeLevel = 1;
         if (room === "kitchen") {
-            let kitchen = new Room(this, posX, posY, "kitchen", this.psyInventory, "kitchen").setScale(0.3);
+            let kitchen = new Room(this, posX, posY, "kitchen", this.psyInventory, "kitchen").setScale(0.3).setDepth(ROOM_DEPTH);
             this.interactGroup.add(kitchen);
-            let grill = new Grill(this, posX, posY + 200, "grill", this.psyInventory).setScale(0.3);
+            let grill = new Grill(this, posX + 25, posY - 20, "grill", this.psyInventory).setScale(0.3).setDepth(OBJ_DEPTH);
             this.interactGroup.add(grill);
         }
         else if (room === "bedroom") {
-            let bedroom = new Room(this, posX, posY, "bedroom", this.psyInventory, "bedroom").setScale(0.3);
+            let bedroom = new Room(this, posX, posY, "bedroom", this.psyInventory, "bedroom").setScale(0.3).setDepth(ROOM_DEPTH);
             this.interactGroup.add(bedroom);
-            let bed = new Bed(this, posX, posY + 200, "bed", this.stats).setScale(0.3);
+            let bed = new Bed(this, posX + 25, posY - 20, "bed", this.stats).setScale(0.3).setDepth(OBJ_DEPTH);
             this.interactGroup.add(bed);
         }
         else if (room == "storage_room") {
-            let storageRoom = new Room(this, posX, posY, "storage_room", this.psyInventory, "storage_room").setScale(0.1);
+            let storageRoom = new Room(this, posX, posY, "storage_room", this.psyInventory, "storage_room").setScale(0.1).setDepth(ROOM_DEPTH);
             this.interactGroup.add(storageRoom);
             this.chestStorage = new StorageRoom(8, this.psyInventory.ITEM_ENCYCLOPEDIA);
-            const storagChest = new StorageChest(this, posX, posY + 200, "storageChest", this.psyInventory, this.chestStorage).setScale(0.25);
+            const storagChest = new StorageChest(this, posX + 25, posY - 20, "storageChest", this.psyInventory, this.chestStorage).setScale(0.25).setDepth(OBJ_DEPTH);
             this.interactGroup.add(storagChest);
         }
         else if (room == "bathroom") {
-            const bathroom = new Room(this, posX, posY, "bathroom", this.psyInventory, "bathroom").setScale(0.45);
-            const bath = new Bath(this, posX, posY + 200, "bath", this.stats).setScale(0.15);
+            const bathroom = new Room(this, posX, posY, "bathroom", this.psyInventory, "bathroom").setScale(0.45).setDepth(ROOM_DEPTH);
+            const bath = new Bath(this, posX + 25, posY - 20, "bath", this.stats).setScale(0.15).setDepth(OBJ_DEPTH);
             this.interactGroup.add(bathroom);
             this.interactGroup.add(bath);
         }
         else if (room === "workshop") {
-            const workshop = new Room(this, posX, posY, "workshop", this.psyInventory, "workshop").setScale(0.25);
+            const workshop = new Room(this, posX, posY, "workshop", this.psyInventory, "workshop").setScale(0.25).setDepth(ROOM_DEPTH);
             this.interactGroup.add(workshop);
-            let craftingTable = new Craft(this, posX, posY + 200, "craft", this.psyInventory).setScale(0.3);
+            let craftingTable = new Craft(this, posX + 25, posY - 20, "craft", this.psyInventory).setScale(0.3).setDepth(OBJ_DEPTH);
             craftingTable.on("pointerdown", () => craftingTable.activateCrafting());
             this.interactGroup.add(craftingTable);
         }
         else if (room === "armory") {
             const armory = new Room(this, posX, posY, "armory", this.psyInventory, "armory").setScale(0.25);
             this.interactGroup.add(armory);
-            let anvil = new Anvil(this, posX, posY + 200, "anvil", this.player, this.stats).setScale(0.1);
+            let anvil = new Anvil(this, posX + 30, posY - 20, "anvil", this.player, this.stats).setScale(0.1).setDepth(OBJ_DEPTH);
             this.interactGroup.add(anvil);
         }
     }
