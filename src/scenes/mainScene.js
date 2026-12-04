@@ -26,6 +26,8 @@ import Cockroach from "../enemy/cockroach.js";
 const ROOM_DEPTH = 10;
 const OBJ_DEPTH = 20;
 
+const OFF_Y = 1536;
+
 export default class Animation extends Phaser.Scene {
 
     constructor() {
@@ -90,9 +92,9 @@ export default class Animation extends Phaser.Scene {
         hudContenedor.add(this.flecha);
         this.flecha.setAngle(-135);
 
-        this.spawn = new Phaser.Math.Vector2(this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400); //coordenadas de la base (sitio de spawn)
+        this.spawn = new Phaser.Math.Vector2(this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 +OFF_Y); //coordenadas de la base (sitio de spawn)
         // creacion de elementos del juego:
-        this.player = new Psy(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400, "psy", this.psyInventory).setScale(0.3);
+        this.player = new Psy(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 + OFF_Y, "psy", this.psyInventory).setScale(0.3);
 
         this.luzAntorcha = this.add.container(this.player.x, this.player.y);
         this.luzAntorcha.setDepth(150);
@@ -130,24 +132,24 @@ export default class Animation extends Phaser.Scene {
         };
 
         const puntosOrilla = [
-            { x: 2900, y: 1450 },
-            { x: 2900, y: 1470 },
-            { x: 2900, y: 1500 },
-            { x: 2900, y: 1530 },
-            { x: 2900, y: 1550 },
-            { x: 2900, y: 1580 },
-            { x: 2900, y: 1600 },
-            { x: 2900, y: 1630 },
-            { x: 2900, y: 1650 },
-            { x: 2900, y: 1680 },
-            { x: 2900, y: 1700 },
-            { x: 2900, y: 1730 },
-            { x: 3175, y: 1250 },
-            { x: 3200, y: 1250 },
-            { x: 3150, y: 1250 },
-            { x: 3175, y: 1850 },
-            { x: 3200, y: 1850 },
-            { x: 3150, y: 1850 }
+            { x: 2900, y: 1450 + OFF_Y },
+            { x: 2900, y: 1470 + OFF_Y },
+            { x: 2900, y: 1500 + OFF_Y },
+            { x: 2900, y: 1530 + OFF_Y },
+            { x: 2900, y: 1550+ OFF_Y  },
+            { x: 2900, y: 1580 + OFF_Y },
+            { x: 2900, y: 1600 + OFF_Y },
+            { x: 2900, y: 1630 + OFF_Y },
+            { x: 2900, y: 1650 + OFF_Y },
+            { x: 2900, y: 1680 + OFF_Y },
+            { x: 2900, y: 1700 + OFF_Y },
+            { x: 2900, y: 1730 + OFF_Y },
+            { x: 3175, y: 1250 + OFF_Y },
+            { x: 3200, y: 1250 + OFF_Y },
+            { x: 3150, y: 1250+ OFF_Y  },
+            { x: 3175, y: 1850 + OFF_Y },
+            { x: 3200, y: 1850 + OFF_Y },
+            { x: 3150, y: 1850 + OFF_Y }
         ];
 
         this.physics.add.collider(this.player, this.murosLayer);
@@ -169,16 +171,16 @@ export default class Animation extends Phaser.Scene {
         this.surpriseChestsGroup = this.physics.add.group({
             allowGravity: false,
         });
-        let chest1 = new Chest(this, 500, 400, "chest", 'WOODEN', this.itemsGroup).setScale(0.25).setDepth(OBJ_DEPTH);
+        let chest1 = new Chest(this, 500, 400 + OFF_Y , "chest", 'WOODEN', this.itemsGroup).setScale(0.25).setDepth(OBJ_DEPTH);
         this.surpriseChestsGroup.add(chest1);
         
         //Grupo de Phaser para gestionar las físicas de los enemigos
         this.enemiesGroup = this.physics.add.group({
             allowGravity: false,
         });
-        //let enemy = new Dog(this, this.sys.game.canvas.width * 0.8, this.sys.game.canvas.height * 0.8, this.player, this.itemsGroup).setScale(0.3);
-        let enemy2 = new Ghost(this, this.sys.game.canvas.width, this.sys.game.canvas.height * 0.8, this.player, this.itemsGroup).setScale(0.3);
-        let enemy4 = new Cockroach(this, this.sys.game.canvas.width* 0.8, this.sys.game.canvas.height * 0.8, this.player, this.itemsGroup).setScale(0.3);
+        //let enemy = new Dog(this, this.sys.game.canvas.width * 0.8, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
+        let enemy2 = new Ghost(this, this.sys.game.canvas.width, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
+        let enemy4 = new Cockroach(this, this.sys.game.canvas.width* 0.8, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
 
         //this.enemiesGroup.add(enemy);
         this.enemiesGroup.add(enemy2);
@@ -199,15 +201,15 @@ export default class Animation extends Phaser.Scene {
         this.resourcesGroup = this.physics.add.group({
             allowGravity: false,
         });
-        let rocks = new stoneBlock(this, 600, 600, "stoneBlock", this.itemsGroup, "pickHit").setScale(0.25);
-        let tree = new Tree(this, 600, 800, "tree", this.itemsGroup, "axeHit").setScale(0.25);
+        let rocks = new stoneBlock(this, 600, 600+ OFF_Y , "stoneBlock", this.itemsGroup, "pickHit").setScale(0.25);
+        let tree = new Tree(this, 600, 800+ OFF_Y , "tree", this.itemsGroup, "axeHit").setScale(0.25);
         this.resourcesGroup.add(rocks).add(tree);
 
-        this.mercadona = new Mercadona(this, 1500, 200, "mercadona").setScale(0.1);
+        this.mercadona = new Mercadona(this, 2080, 2560 , "mercadona").setScale(0.1);
         this.interactGroup.add(this.mercadona);
 
         let contX = 920;
-        let contY = 900;
+        let contY = 900+OFF_Y;
         let complete = false;
         for (let i = 0; i < 6; i++) {
             let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setScale(0.2).setDepth(OBJ_DEPTH);
@@ -230,9 +232,9 @@ export default class Animation extends Phaser.Scene {
         this.cam.followPl();
         
         //Creación de objetos
-        this.itemsGroup.add(new Item(this, 1000, 1000, "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(0.15));
-        this.itemsGroup.add(new Item(this, 1055, 1055, "torch", "torch", ITEM_ENCYCLOPEDIA));
-        this.itemsGroup.add(new Item(this, 800, 800, "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        this.itemsGroup.add(new Item(this, 1055, 1055+ OFF_Y , "torch", "torch", ITEM_ENCYCLOPEDIA));
+        this.itemsGroup.add(new Item(this, 800, 800+ OFF_Y , "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(0.15));
 
         // esto es para cratear una sala y probar brochachos
         for (let i = 0; i < 100; i++)  {
