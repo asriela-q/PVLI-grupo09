@@ -2,6 +2,12 @@ import RECIPES_LIST from "../objectsAndInventory/recipes.js";
 import ROOMS_LIST from "../building/rooms.js";
 import COOKING_LIST from "../objectsAndInventory/cooking.js";
 
+const FONT = "pixelFont"; // letra
+
+const SQUARE_SCALE = 2.3;
+const SQUARE_DISTANCE = 110;
+const VISIBLE_HEIGHT = 570;
+
 export default class Animation extends Phaser.Scene {
 
     constructor() {
@@ -80,44 +86,41 @@ export default class Animation extends Phaser.Scene {
                 // se renderiza el cuadrado de la receta
                 if (recipe.craftable) {
                     var green = this.add.image(20, cont, "green").setOrigin(0, 0).setInteractive();
-                    green.setScale(2.3);
+                    green.setScale(SQUARE_SCALE);
                     green.on("pointerdown", ()=>this.craftRecipe(recipe, false));
                     this.recipesContainer.add(green);
                 }
                 else {
                     var square = this.add.image(20, cont, "square").setOrigin(0, 0);
-                    square.setScale(2.3);
+                    square.setScale(SQUARE_SCALE);
                     this.recipesContainer.add(square);
                 }
-
-
-                // se renderiza la imagen del objeto de la receta
-                let object = this.add.image(25, cont + 5, recipe.object).setOrigin(0, 0);
-                object.setScale(0.1);
-
-                // se renderizan los objetos necesarios para la receta
-                // nota: esto esta floperisimo pero genuinamente no se como hacerlo de otra manera pq con un array no me lee el dato no se por que
-                console.log(recipe.numIngredients);
-                console.log(recipe.ing1);
-                let ingredient1 = this.add.image(125, cont + 5, recipe.ing1).setOrigin(0, 0);
-                ingredient1.setScale(0.1);
-                console.log(recipe.ing2);
-                let ingredient2 = this.add.image(225, cont + 5, recipe.ing2).setOrigin(0, 0);
-                ingredient2.setScale(0.1);
-                // if(recipe.numIngredients > 2) {
-                //     let ingredient3 = this.add.image(325, cont + 5, recipe.ing3).setOrigin(0, 0);
-                //     ingredient3.setScale(0.1);
-                // }
-
-                this.recipesContainer.add([object, ingredient1, ingredient2]);
-                cont = cont + 170;
+                this.renderRecipe(recipe, cont);
+                cont = cont + SQUARE_DISTANCE;
             }
         }
+        this.renderInventory(cont);
+    }
+
+    renderRecipe(recipe, cont) {
+        // se renderiza la imagen del objeto de la receta
+        let object = this.add.image(25, cont + 5, recipe.object).setOrigin(0, 0);
+        object.setScale(0.1);
+        // se renderizan los objetos necesarios para la receta
+        // nota: esto esta floperisimo pero genuinamente no se como hacerlo de otra manera pq con un array no me lee el dato no se por que
+        let ingredient1 = this.add.image(125, cont + 5, recipe.ing1).setOrigin(0, 0);
+        ingredient1.setScale(0.1);
+        let num1 = this.add.text(195, cont + 75, recipe.quant1, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
+        let ingredient2 = this.add.image(225, cont + 5, recipe.ing2).setOrigin(0, 0);
+        ingredient2.setScale(0.1);
+        let num2 = this.add.text(295, cont + 75, recipe.quant2, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
+        this.recipesContainer.add([object, ingredient1, ingredient2, num1, num2]);
+    }
+
+    renderInventory(cont) {
         if (this.invContainer) this.invContainer.destroy();
         this.invContainer = this.inventory.renderCraft(this, 325, 25);
-        
-        const visibleHeight = 570;
-        this.maxScroll = Math.max(0, cont - visibleHeight);
+        this.maxScroll = Math.max(0, cont - VISIBLE_HEIGHT);
     }
 
     checkAvaibleCrafts() {
@@ -150,44 +153,20 @@ export default class Animation extends Phaser.Scene {
                 // se renderiza el cuadrado de la receta
                 if (room.craftable) {
                     var green = this.add.image(20, cont, "green").setOrigin(0, 0).setInteractive();
-                    green.setScale(2.3);
+                    green.setScale(SQUARE_SCALE);
                     green.on("pointerdown", ()=>this.craftRecipe(room, true, buildSpace));
                     this.recipesContainer.add(green);
                 }
                 else {
                     var square = this.add.image(20, cont, "square").setOrigin(0, 0);
-                    square.setScale(2.3);
+                    square.setScale(SQUARE_SCALE);
                     this.recipesContainer.add(square);
                 }
-
-
-                // se renderiza la imagen del objeto de la receta
-                let object = this.add.image(25, cont + 5, room.room).setOrigin(0, 0);
-                object.setScale(0.1);
-
-                // se renderizan los objetos necesarios para la receta
-                // nota: esto esta floperisimo pero genuinamente no se como hacerlo de otra manera pq con un array no me lee el dato no se por que
-                console.log(room.numIngredients);
-                console.log(room.ing1);
-                let ingredient1 = this.add.image(125, cont + 5, room.ing1).setOrigin(0, 0);
-                ingredient1.setScale(0.1);
-                console.log(room.ing2);
-                let ingredient2 = this.add.image(225, cont + 5, room.ing2).setOrigin(0, 0);
-                ingredient2.setScale(0.1);
-                // if(room.numIngredients > 2) {
-                //     let ingredient3 = this.add.image(325, cont + 5, room.ing3).setOrigin(0, 0);
-                //     ingredient3.setScale(0.1);
-                // }
-
-                this.recipesContainer.add([object, ingredient1, ingredient2]);
-                cont = cont + 110;
+                this.renderRecipe(room, cont);
+                cont = cont + SQUARE_DISTANCE;
             }
         }
-        if (this.invContainer) this.invContainer.destroy();
-        this.invContainer = this.inventory.renderCraft(this, 325, 25);
-
-        const visibleHeight = 570;
-        this.maxScroll = Math.max(0, cont - visibleHeight);
+        this.renderInventory(cont);
     }
 
     checkAvaibleRooms() {
@@ -218,43 +197,21 @@ export default class Animation extends Phaser.Scene {
                 // se renderiza el cuadrado de la receta
                 if (recipe.craftable) {
                     var green = this.add.image(20, cont, "green").setOrigin(0, 0).setInteractive();
-                    green.setScale(2.3);
+                    green.setScale(SQUARE_SCALE);
                     green.on("pointerdown", ()=>this.craftRecipe(recipe, false));
                     this.recipesContainer.add(green);
                 }
                 else {
                     var square = this.add.image(20, cont, "square").setOrigin(0, 0);
-                    square.setScale(2.3);
+                    square.setScale(SQUARE_SCALE);
                     this.recipesContainer.add(square);
                 }
 
-                // se renderiza la imagen del objeto de la receta
-                let object = this.add.image(25, cont + 5, recipe.object).setOrigin(0, 0);
-                object.setScale(0.1);
-
-                // se renderizan los objetos necesarios para la receta
-                // nota: esto esta floperisimo pero genuinamente no se como hacerlo de otra manera pq con un array no me lee el dato no se por que
-                console.log(recipe.numIngredients);
-                console.log(recipe.ing1);
-                let ingredient1 = this.add.image(125, cont + 5, recipe.ing1).setOrigin(0, 0);
-                ingredient1.setScale(0.1);
-                console.log(recipe.ing2);
-                let ingredient2 = this.add.image(225, cont + 5, recipe.ing2).setOrigin(0, 0);
-                ingredient2.setScale(0.1);
-                // if(recipe.numIngredients > 2) {
-                //     let ingredient3 = this.add.image(325, cont + 5, recipe.ing3).setOrigin(0, 0);
-                //     ingredient3.setScale(0.1);
-                // }
-
-                this.recipesContainer.add([object, ingredient1, ingredient2]);
-                cont = cont + 170;
+                this.renderRecipe(recipe, cont);
+                cont = cont + SQUARE_DISTANCE;
             }
         }
-        if (this.invContainer) this.invContainer.destroy();
-        this.invContainer = this.inventory.renderCraft(this, 325, 25);
-
-        const visibleHeight = 570;
-        this.maxScroll = Math.max(0, cont - visibleHeight);
+        this.renderInventory(cont);
     }
 
     checkAvaibleCookingRecipes() {
@@ -292,13 +249,13 @@ export default class Animation extends Phaser.Scene {
         if (this.inventory.checkInventory(ing1) >= quant1 &&
                this.inventory.checkInventory(ing2) >= quant2) {
                 var green = this.add.image(20, 20, "green").setOrigin(0, 0).setInteractive();
-                green.setScale(2.3);
+                green.setScale(SQUARE_SCALE);
                 green.on("pointerdown", ()=>this.lvlUpRoom(room));
                 this.recipesContainer.add(green);
             }
             else {
                 var square = this.add.image(20, 20, "square").setOrigin(0, 0);
-                square.setScale(2.3);
+                square.setScale(SQUARE_SCALE);
                 this.recipesContainer.add(square);
             } 
 
@@ -314,8 +271,7 @@ export default class Animation extends Phaser.Scene {
         if (this.invContainer) this.invContainer.destroy();
         this.invContainer = this.inventory.renderCraft(this, 325, 25);
 
-        const visibleHeight = 570;
-        this.maxScroll = Math.max(0, 20 - visibleHeight);
+        this.maxScroll = Math.max(0, 20 - VISIBLE_HEIGHT);
     }
 
     craftRecipe(recipe, isRoom, buildSpace) {

@@ -1,6 +1,6 @@
 var ROOMS_LIST = [
     {  
-        room: 'workshop',  // nombre de la sala
+        object: 'workshop',  // nombre de la sala
         number: 0,  // número de sala en la lista de salas (solo sirve para la lógica del juego)
         unlocked: true,  // si se ha desbloqueado la receta
         activeLevel: 0,  // nivel actual de la sala (0 = sin construir, 1 = nivel 1, 2 = nivel 2)
@@ -20,7 +20,7 @@ var ROOMS_LIST = [
         quant2lvl3 : 1
     },
     {  
-        room: 'kitchen',
+        object: 'kitchen',
         number: 1,
         unlocked: true,
         activeLevel: 0,
@@ -40,7 +40,7 @@ var ROOMS_LIST = [
         quant2lvl3 : 1
     },
     {  
-        room: 'bedroom',
+        object: 'bedroom',
         number: 2,  
         unlocked: true,
         activeLevel: 0,
@@ -60,7 +60,7 @@ var ROOMS_LIST = [
         quant2lvl3 : 1
     },
     {  
-        room: 'bathroom',
+        object: 'bathroom',
         number: 3,
         unlocked: true,
         activeLevel: 0,
@@ -80,7 +80,7 @@ var ROOMS_LIST = [
         quant2lvl3 : 1
     },
     {  
-        room: 'storage_room',
+        object: 'storage_room',
         number: 4, 
         unlocked: true,
         activeLevel: 0, 
@@ -100,7 +100,7 @@ var ROOMS_LIST = [
         quant2lvl3 : 10
     },
     {  
-        room: 'armory',
+        object: 'armory',
         number: 5,
         unlocked: true,
         activeLevel: 0, 

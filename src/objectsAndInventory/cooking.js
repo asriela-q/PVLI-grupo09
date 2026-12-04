@@ -1,6 +1,6 @@
 var COOKING_LIST = [
     {  
-        dish: 'caramelized_apple',  // nombre del plato
+        object: 'caramelized_apple',  // nombre del plato
         number: 0,  // número de receta en la lista de recetas (solo sirve para la lógica del juego)
         unlocked: true,  // si se ha desbloqueado la receta
         craftable: false,  // si se puede craftear actualmente con los items del inventario
@@ -11,7 +11,7 @@ var COOKING_LIST = [
         quant2: 2  // cantidad del item 2 rquerida
     },
     {  
-        dish: 'bistec',
+        object: 'bistec',
         number: 1,
         unlocked: true,
         craftable: false,
@@ -22,7 +22,7 @@ var COOKING_LIST = [
         quant2: 2
     },
     {  
-        dish: 'pineapple_juice',
+        object: 'pineapple_juice',
         number: 2,
         unlocked: true,
         craftable: false,
@@ -33,7 +33,7 @@ var COOKING_LIST = [
         quant2: 1
     },
     {  
-        dish: 'whole_wheat_bread',
+        object: 'whole_wheat_bread',
         number: 3,
         unlocked: false,
         craftable: false,
@@ -44,7 +44,7 @@ var COOKING_LIST = [
         quant2: 1
     },
     {  
-        dish: 'escalope',
+        object: 'escalope',
         number: 4,
         unlocked: false,
         craftable: false,
@@ -55,7 +55,7 @@ var COOKING_LIST = [
         quant2: 1
     },
     {  
-        dish: 'sandwich',
+        object: 'sandwich',
         number: 5,
         unlocked: false,
         craftable: false,
@@ -66,7 +66,7 @@ var COOKING_LIST = [
         quant2: 2
     },
     {  
-        dish: 'macedonia',
+        object: 'macedonia',
         number: 6,
         unlocked: false,
         craftable: false,
@@ -77,7 +77,7 @@ var COOKING_LIST = [
         quant2: 3
     },
     {  
-        dish: 'energy_bar',
+        object: 'energy_bar',
         number: 7,
         unlocked: false,
         craftable: false,
@@ -88,7 +88,7 @@ var COOKING_LIST = [
         quant2: 4
     },
     {  
-        dish: 'vegan_sandwich',
+        object: 'vegan_sandwich',
         number: 8,
         unlocked: false,
         craftable: false,
