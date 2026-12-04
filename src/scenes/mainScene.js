@@ -94,7 +94,8 @@ export default class Animation extends Phaser.Scene {
 
         this.spawn = new Phaser.Math.Vector2(this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 +OFF_Y); //coordenadas de la base (sitio de spawn)
         // creacion de elementos del juego:
-        this.player = new Psy(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 + OFF_Y, "psy", this.psyInventory).setScale(0.3);
+        console.log(this.scene.key);
+        this.player = new Psy(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 + OFF_Y, "psy", this.psyInventory, this.scene.key).setScale(0.3);
 
         this.luzAntorcha = this.add.container(this.player.x, this.player.y);
         this.luzAntorcha.setDepth(150);
@@ -370,7 +371,7 @@ export default class Animation extends Phaser.Scene {
             if (this.player.deathStone != undefined) this.player.deathStone.destroy();
             
             // creamos y llenamos la deathStone del jugador
-            this.player.deathStone = new DeathStone(this, this.player.x, this.player.y, "deathStone", this.psyInventory).setScale(0.3);
+            this.player.deathStone = new DeathStone(this, this.player.x, this.player.y, "deathStone", this.psyInventory).setScale(0.3).setDepth(OBJ_DEPTH + 100);
             this.interactGroup.add(this.player.deathStone);
             this.player.deathStone.fillDeath();
 

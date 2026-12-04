@@ -119,19 +119,19 @@ export default class Inventory {
         return cont;
     }
 
-    render(scene, x, y, player) {
+    render(scene, x, y, player, key) {
         //Guardar datos iniciales
         this.currentScene = scene;
         this.currentX = x;
         this.currentY = y;
         this.player = player;
+        this.key = key;
 
         if (!this.container) {
-            this.container = scene.add.container(x, y);
+            this.container = scene.add.container(x, y).setDepth(1000);
             this.container.setVisible(this.isVisible);
-            this.container.setDepth(1000);
         }
-        this.renderInventory(scene, this.container, player, 1);
+        this.renderInventory(scene, this.container, player, 1, this.key);
     }
 
     renderCraft(scene, x, y) {
@@ -208,16 +208,15 @@ export default class Inventory {
         }
     }
 
-    showInventory() {
+    showInventory(scene, x, y, player, key) {
         this.isVisible = !this.isVisible;
-        if (this.container) {
-            this.container.setVisible(this.isVisible);
-            
-            // Si el jugador lo abre, volvemos a generar el render con los items actuales (actualizar básicamente)
-            if (this.isVisible && this.currentScene) {
-                this.render(this.currentScene, this.currentX, this.currentY, this.player);
-            }
+       if (this.container) {
+            this.container.destroy();
+            this.container = scene.add.container(x, y).setDepth(1000);
+            console.log("niggy");
         }
+        this.render(scene, x, y, player, key);
+        this.container.setVisible(this.isVisible);
     }
 
     /*

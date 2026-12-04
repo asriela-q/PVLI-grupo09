@@ -24,13 +24,14 @@ const BARRA_Y = 20;
 
 export default class Psy extends Phaser.GameObjects.Container {
 
-    constructor(scene, x, y, texture, inventory){
+    constructor(scene, x, y, texture, inventory, key){
         super(scene, x, y, []);
         //Al ser un contenedor hay que añadir el sprite por separado
         this.sprite = this.scene.add.sprite(0, 0, texture);
-
+        // this.scene = scene;
         this.add(this.sprite);
         this.inventory = inventory;
+        this.key = key;
 
         this.equipedItem = this.scene.add.sprite(20, 0, undefined); 
         this.equipedItem.setOrigin(0.5, 0.5).setScale(0.5, 0.5); //Pivote del arma con respecto al jugador
@@ -259,7 +260,10 @@ export default class Psy extends Phaser.GameObjects.Container {
         this.staminaManager(dt);
         this.animationManager();
         this.inventory.updatePosition(this.x + 20, this.y);
-        if(Phaser.Input.Keyboard.JustDown(this.openInventory)) this.inventory.showInventory();
+        if(Phaser.Input.Keyboard.JustDown(this.openInventory)) {
+            console.log(this.key);
+            this.inventory.showInventory(this.scene, this.x + 20, this.y, this, this.key);
+        }
         if(Phaser.Input.Keyboard.JustDown(this.saveKey)) this.scene.saveGame();
         if(Phaser.Input.Keyboard.JustDown(this.statKey)) this.scene.stats.openPanel(); 
         

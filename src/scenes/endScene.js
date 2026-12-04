@@ -9,7 +9,7 @@ export default class credits extends Phaser.Scene {
 
         this.panel = this.add.container(0, 0);
 
-        const fondoTransparente = this.add.rectangle(0, 0, panelWidth, height, 0x000000, 0.75).setOrigin(0, 0).setAlpha(0.5).setDepth(-1);
+        this.add.rectangle(0, 0, panelWidth, height, 0x000000, 0.75).setOrigin(0, 0).setAlpha(0.5).setDepth(-1);
         const bg = this.add.rectangle(panelWidth / 2, height / 2, panelWidth / 1.5, height / 1.5, 0x000000, 0.75);
         this.panel.add(bg);
 
