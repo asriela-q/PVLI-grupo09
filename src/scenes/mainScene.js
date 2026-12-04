@@ -28,6 +28,12 @@ const OBJ_DEPTH = 20;
 
 const OFF_Y = 1536;
 
+const VENOM_DAMAGE = 3;
+const DURATION = 2500;
+const RYTHM = 700;
+
+const SINK = 7;
+
 export default class Animation extends Phaser.Scene {
 
     constructor() {
@@ -48,6 +54,8 @@ export default class Animation extends Phaser.Scene {
     // create - método de las escenas que se llama una vez la escena está instanciada
     create () {
         this.createCiudad();
+        this.nextVenomHit = 0;
+        this.timePoisoned = 0;
         this.input.mouse.disableContextMenu(); //Para quitar lo que sale por defecto al hacer click derecho
 
         //Música
@@ -203,8 +211,19 @@ export default class Animation extends Phaser.Scene {
             allowGravity: false,
         });
         let rocks = new stoneBlock(this, 600, 600+ OFF_Y , "stoneBlock", this.itemsGroup, "pickHit").setScale(0.25);
-        let tree = new Tree(this, 600, 800+ OFF_Y , "tree", this.itemsGroup, "axeHit").setScale(0.25);
-        this.resourcesGroup.add(rocks).add(tree);
+        //let tree = new Tree(this, 600, 800+ OFF_Y , "tree", this.itemsGroup, "axeHit").setScale(0.25);
+        this.resourcesGroup.add(rocks);
+
+        //Crea arboles que se pueden tallar a partir de los de tiled
+        this.arbolesTiled.forEach(sprite => {
+            const tree = new Tree(this, sprite.x, sprite.y, sprite.texture.key, this.itemsGroup);
+            this.resourcesGroup.add(tree);
+            tree.body.setSize(50, 30, false).setOffset(0, 86); // zona del tronco 
+            tree.body.setImmovable(true);    
+            tree.setFrame(sprite.frame.name).setDepth(sprite.depth);                  // que el jugador no lo empuje
+            this.physics.add.collider(this.player, tree); 
+            sprite.destroy();
+        });
 
         this.mercadona = new Mercadona(this, 2080, 2560 , "mercadona").setScale(0.1);
         this.interactGroup.add(this.mercadona);
@@ -228,7 +247,7 @@ export default class Animation extends Phaser.Scene {
         
         let w = this.mapaCiudad.widthInPixels;
         let h = this.mapaCiudad.heightInPixels;
-        //llamada a la función que organiza todo de la cámara
+        //llamada a la función que orgaiza todo de la cámara
         this.cam = new Camera(this, this.player, 1, 1, this.mapaCiudad.widthInPixels, this.mapaCiudad.heightInPixels);        
         this.cam.followPl();
         
@@ -239,24 +258,24 @@ export default class Animation extends Phaser.Scene {
 
         // esto es para cratear una sala y probar brochachos
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1100, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 800, 1100+ OFF_Y, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 900, 1150, "fabric", "fabric", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "fabric", "fabric", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150, "stone", "stone", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "stone", "stone", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150, "brick", "brick", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "brick", "brick", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 600, 1100, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
-        this.itemsGroup.add(new Item(this, 50, 1000, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
-        this.itemsGroup.add(new Item(this, 130, 1150, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(0.10));
-        this.itemsGroup.add(new Item(this, 800, 1100, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(0.2));
-        this.itemsGroup.add(new Item(this, 0, 1150, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(0.10));
+        this.itemsGroup.add(new Item(this, 50, 1000+ OFF_Y, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
+        this.itemsGroup.add(new Item(this, 130, 1150+ OFF_Y, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(0.10));
+        this.itemsGroup.add(new Item(this, 800, 1100 + OFF_Y, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(0.2));
+        this.itemsGroup.add(new Item(this, 0, 1150 + OFF_Y, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(0.10));
 
         //Mira si el jugador ha colisionado con un objeto
         this.physics.add.overlap(this.player, this.itemsGroup, this.player.collectItem, null, this.player); //Null: callback 
@@ -301,11 +320,15 @@ export default class Animation extends Phaser.Scene {
         map.addTilesetImage('Water_TileSet', 'agua'),
         map.addTilesetImage('Cascada', 'cascada'),
         map.addTilesetImage('Montana', 'montana'),
+        map.addTilesetImage('Objetos_Veneno', 'Venom'),
+        map.addTilesetImage('Veneno_TileSet', 'VenomTile'),
+        map.addTilesetImage('Background_Muted_TileSet', 'MutedTile'),
         ];
 
         this.sueloLayer = map.createLayer('Terreno/Suelo', tilesets);
         this.montanaLayer = map.createLayer('Terreno/Montana', tilesets);
         this.aguaLayer = map.createLayer('Terreno/Agua', tilesets);
+        this.venenoLayer = map.createLayer('Terreno/Veneno', tilesets);
         this.cascadaLayer = map.createLayer('Terreno/Cascada', tilesets);
         this.bordesLayer = map.createLayer('Terreno/Suelo_bordes', tilesets);
         this.callesLayer = map.createLayer('Terreno/Calles', tilesets);
@@ -323,6 +346,7 @@ export default class Animation extends Phaser.Scene {
         this.tejadosLayer.setCollisionByProperty({ colision: true });
         this.vallasLayer.setCollisionByProperty({ colision: true });
         this.aguaLayer.setCollisionByProperty({ colision: true });
+        this.venenoLayer.setCollisionByProperty({ colision: true });
 
         map.addTilesetImage('Objetos_Ciudad', 'objetos');
 
@@ -330,11 +354,16 @@ export default class Animation extends Phaser.Scene {
         map.createFromObjects('Decoracion_suelo', {});
         map.createFromObjects('Fachadas', {});
         const objetos = map.createFromObjects('Objetos', {});
+
         objetos.forEach(object => object.setDepth(10 + object.y / 10000));
+        //guarda los objetos de la capa arboles
+        this.arbolesTiled = objetos.filter(object => object.name === 'arbol');
+
 
         // colisiones de Tiled
         this.colisiones = this.physics.add.staticGroup();
         map.getObjectLayer('Colisiones').objects.forEach(collision => {
+            if (collision.name === 'arbol') return; // ignorar el collider del arbol
             this.colisiones.add(this.add.rectangle(collision.x + collision.width / 2, collision.y + collision.height / 2, collision.width, collision.height));
         });
         this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
@@ -355,6 +384,17 @@ export default class Animation extends Phaser.Scene {
                 frame.tile.index = frame.frames[frame.paso];
             });
         }});
+
+
+        //animacion burbuja
+         this.anims.create({ key: 'burbuja', frames: this.anims.generateFrameNumbers('burbuja'), frameRate: 7, repeat: -1, repeatDelay: 1500 });
+        const primerVeneno = map.getTileset('Veneno_TileSet').firstgid;
+        this.venenoLayer.forEachTile(tile => {
+            if (tile.index === primerVeneno + 68 || tile.index === primerVeneno + 69) {
+                this.add.sprite(tile.getCenterX(), tile.getCenterY(), 'burbuja').setDepth(1)
+                .play({ key: 'burbuja', delay: Phaser.Math.Between(0, 1500) });
+            }
+        });
     }
 
 
@@ -365,6 +405,8 @@ export default class Animation extends Phaser.Scene {
             this.flecha.angle += 0.2;
         }
         this.stats.preUpdate(t,dt);
+        
+        this.VenomDamage(t,dt);
 
         if (this.player.isDead()){
             // si ya existía una death stone, la borramos del mapa
@@ -390,6 +432,37 @@ export default class Animation extends Phaser.Scene {
             this.luzAntorcha.setVisible(false);
         }
     }
+
+    //no va
+    VenomDamage(t, dt)
+    {
+        if(!this.venenoLayer)return;
+        const x = this.player.body.center.x;
+        const y = this.player.body.bottom -2; 
+        const tile= this.venenoLayer.getTileAtWorldXY(x,y);
+        const InVenom = !!tile;
+        if(tile)
+        {
+            this.timePoisoned = t + DURATION;
+        }
+
+        if( t < (this.timePoisoned ) &&  t >= this.nextVenomHit )
+        {
+            this.nextVenomHit = t +RYTHM;
+            this.player.takeDamage(VENOM_DAMAGE);
+        }
+
+        // if (InVenom)
+        // {
+        //     const spriteUp =this.player - this.player.displayOriginY *this.player.scaleY; // borde arriba sprite
+        //     const spriteHeight = (this.player.body.bottom - SINK - spriteUp) / this.player.scaleY;// alto que se ve 
+        //     this.player.setCrop(0, 0, this.player.frame.width, spriteHeight);
+        // // } else if (this.player.isCropped) {
+        // //     this.player.setCrop();                          // fuera del veneno: sprite entero
+        // // }
+        // }
+    }   
+    
 
     /*
     Método que cambia la pantalla de color según el tiempo, de momento está en pocos segundos para que sea fácil de ver y probar

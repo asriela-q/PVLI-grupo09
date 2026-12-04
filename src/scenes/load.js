@@ -264,9 +264,11 @@ export default class Load extends Phaser.Scene {
         this.load.image("agua",    "assets/mapa/tilesets/Water_TileSet.png");
         this.load.image("cascada", "assets/mapa/tilesets/Cascada.png");
         this.load.image("montana", "assets/mapa/tilesets/Montana.png");
-        
+        this.load.image("VenomTile", "assets/mapa/tilesets/Veneno_TileSet.png");
+        this.load.image("MutedTile", "assets/mapa/tilesets/Background_Muted_TileSet.png");
+        this.load.spritesheet('burbuja', 'assets/mapa/tilesets/Burbuja.png', { frameWidth: 32, frameHeight: 32 });
         this.load.spritesheet("objetos",  "assets/mapa/tilesets/Objetos_Ciudad.png" , { frameWidth: 192, frameHeight: 116 });
-    
+        this.load.spritesheet('Venom', 'assets/mapa/tilesets/Objetos_Veneno.png', { frameWidth: 64, frameHeight: 64 });
         this.load.tilemapTiledJSON('ciudad', 'assets/mapa/ciudad_destruida.json');    }
 
     create() {
