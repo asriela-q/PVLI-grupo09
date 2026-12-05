@@ -48,6 +48,9 @@ export default class Inventory {
         return false; //No se pudo añadir el objeto de ninguna manera, el inventario está lleno
     }
 
+    /*
+    Método que debilita una herramienta cuando se usa
+    */
     decreaseDurability(slotIndex){
         const slot = this.slots[slotIndex];
         if (!slot || slot.durability === undefined) return false; //Si devuelve false es que la herramienta no debe destruirse
@@ -60,6 +63,9 @@ export default class Inventory {
         return false;
     }
 
+    /*
+    Método que, si la higiene del jugador está en 0, comienza a llenar el inventario de pulgas
+    */
     blockInventory()
     {
         //recorre slots y mira si hay objeto o no, si no lo hay, se marca ese slot como libre,añadiendolo al array
@@ -71,9 +77,11 @@ export default class Inventory {
         //coge una posicion random que este libre y lo bloquea
         const rng = freeSlot[Math.floor(Math.random()*freeSlot.length)];
         this.blockedSlots[rng] = true;
-        
     }
 
+    /*
+    Si había pulgas, este método las quita cuando el jugador aumenta su higiene
+    */
     unblockInventory()
     {
         for(let i = 0; i < this.blockedSlots.length; i++)
@@ -93,6 +101,9 @@ export default class Inventory {
         }
     }
 
+    /*
+    Método usado en el almacén para quitar objetos del inventario
+    */
     removeItem(itemId) {
         let removed= true;
         const index= this.slots.findIndex(slot => slot!==null && slot.id===itemId);
@@ -103,7 +114,7 @@ export default class Inventory {
             }
         }
         else {
-            removed= false;
+            removed = false;
         }
         return removed;
     }
@@ -119,6 +130,7 @@ export default class Inventory {
         return cont;
     }
 
+    //Inicializa y dibuja el inventario principal del jugador durante la partida
     render(scene, x, y, player, key) {
         //Guardar datos iniciales
         this.currentScene = scene;
@@ -134,6 +146,9 @@ export default class Inventory {
         this.renderInventory(scene, this.container, player, 1, this.key);
     }
 
+    /*
+    Método que enseña en inventario en las interfaces de crafteo
+    */
     renderCraft(scene, x, y) {
         const container = scene.add.container(x, y);
         container.setDepth(1000);
@@ -141,6 +156,9 @@ export default class Inventory {
         return container;
     }
 
+    /*
+    Método que construye la cuadrícula del inventario y maneja los clics a los objeyos que se encuentran en él
+    */
     renderInventory(scene, container, player, scale) {
         //Sirve para que se actualice mientras se renderiza el inventario
         container.removeAll(true);
@@ -176,18 +194,18 @@ export default class Inventory {
                 itemIcono.on("pointerdown", () => {
                     const itemInfo = this.ITEM_ENCYCLOPEDIA[item.id];
 
-                    if (itemInfo.type === "food") {
+                    if (itemInfo.type === "food") { //Si el objeto es comida se consume 
                     const puntosComida = itemInfo.foodPoints; 
                     scene.stats.increaseHunger(puntosComida); 
                     //Quitamos 1 del alimento comido y se actualiza el inventario
                     this.removeItemBySlot(i, 1);
                     this.renderInventory(scene, container, player);
                     } else if (player) {
-                        player.equipItemFromInventory(item.id, i);
+                        player.equipItemFromInventory(item.id, i); //Equipar un objeto
                     }
                     
                 });
-
+                //Texto que indica la cantidad de los objetos 
                 if (item.quantity >= 1) {
                     const textoCantidad = scene.add.text(
                         posX + slotSize - 2, 
@@ -208,6 +226,7 @@ export default class Inventory {
         }
     }
 
+    //Abre y cierra el inventario cuando el jugador pulsa la tecla E
     showInventory(scene, x, y, player, key) {
         this.isVisible = !this.isVisible;
        if (this.container) {
@@ -290,6 +309,7 @@ export default class Inventory {
         return true;
     }
 
+    //Método contrario a addItemFromInventory, añade un objeto/stack que estaba en el cofre del almacén
     addItemFromChest(chestItem){    
         const itemInfo = this.ITEM_ENCYCLOPEDIA[chestItem.id];
         if (!itemInfo) return 0;

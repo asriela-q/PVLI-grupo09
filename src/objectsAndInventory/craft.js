@@ -22,8 +22,12 @@ export default class Craft extends Phaser.GameObjects.Sprite {
         this.scene.scene.launch("CraftUI", { inventory: this.inventory, craft: 0 });
     }
 
+    /*
+    Método que, según el nivel del taller, desbloquea una serie de recetas. Cada receta tiene asociado un número, de ahí los 
+    números de los bucles for
+    */
     unlockRecipes() {
-        const room = ROOMS_LIST.find(r => r.room === 'workshop');
+        const room = ROOMS_LIST.find(r => r.object === 'workshop');
         if (room.activeLevel > this.currentLvl) {
             if (room.activeLevel === 2) {
                 for (let i = 7; i < 16; i++) {

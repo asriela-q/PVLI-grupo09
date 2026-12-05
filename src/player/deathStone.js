@@ -9,7 +9,7 @@ export default class DeathStone extends Phaser.GameObjects.Sprite {
         this.scene.physics.add.existing(this, true);
     }
 
-    // metodo q se llama al pulsar la tecla F
+    // metodo que se llama al pulsar la tecla F
     interact(){
         this.retrieveItems();
         // if(this.onDeathItems.length===0)this.destroy();

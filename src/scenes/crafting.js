@@ -232,7 +232,11 @@ export default class Animation extends Phaser.Scene {
         bg.setScale(0.5);
         console.log(roomId);
         var ing1; var ing2; var quant1; var quant2;
-        const room = ROOMS_LIST.find(r => r.room === roomId);
+        const room = ROOMS_LIST.find(r => r.object === roomId);
+        if (!room || room.activeLevel >= 3) {
+            this.closeUI();
+            return;
+        }
         if (room.activeLevel === 1) {
             ing1 = room.ing1lvl2;
             ing2 = room.ing2lvl2;
@@ -259,7 +263,7 @@ export default class Animation extends Phaser.Scene {
                 this.recipesContainer.add(square);
             } 
 
-        let object = this.add.image(25, 25, room.room).setOrigin(0, 0);
+        let object = this.add.image(25, 25, room.object).setOrigin(0, 0);
         object.setScale(0.1);
         let ingredient1 = this.add.image(125, 25, ing1).setOrigin(0, 0);
         ingredient1.setScale(0.1);

@@ -1,3 +1,8 @@
+/*
+Script que contiene toda la información de las salas (nombre, si está o no desbloqueada, su estado de construcción, y los materiales para 
+subirlas de nivel)
+*/
+
 var ROOMS_LIST = [
     {  
         object: 'workshop',  // nombre de la sala

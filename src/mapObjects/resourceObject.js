@@ -17,6 +17,10 @@ export default class resourceObject extends Phaser.GameObjects.Sprite {
         this.hits = hits;
     }
 
+    /*
+    Método que comprueba si han golpeado el objeto y, si tiene la herramienta adecuada y le da las veces suficientes te da la
+    materia prima que tiene ese objeto (árboles-madera, escombros-ladrillos, ...) 
+    */
     hit(toolType) {
         if (toolType !== this.requiredTool || this.hits <= 0 || !this.active) return;
         const toolSounds = {
@@ -34,23 +38,27 @@ export default class resourceObject extends Phaser.GameObjects.Sprite {
             this.body.enable = false;
         }
 
+        //Esto es para que no puedas dar más de un golpe en cada frame, por un momento mínimo se desactiva el cuerpo físico
         if (this.hits > 0) {
             this.scene.time.delayedCall(200, () => {
                 if (this.body) this.body.enable = true;
             });
         }
         else {
-            this.dropItem();
+            this.dropItem(); //Cuando ya no quedan más golpes suelta los objetos
         }
 
         return true;
     }
 
+    /*
+    Método que suelta los objetos en cantidades y posiciones aleatorias
+    */
     dropItem() {
         let ITEM_ENCYCLOPEDIA = this.scene.cache.json.get("infoItems");
 
         let cantidadDrops = Phaser.Math.Between(1, 3);
-        if (this.scene.doubleDropChance > 0 && Math.random() < this.scene.doubleDropChance) {
+        if (this.scene.doubleDropChance > 0 && Math.random() < this.scene.doubleDropChance) { //Si es por la mañana hay una probabilidad de que el objeto te dé el doble
             cantidadDrops *= 2;
         }
 
@@ -70,6 +78,7 @@ export default class resourceObject extends Phaser.GameObjects.Sprite {
         }
     }
 
+    //Método para que vuelvan a aparecer los objetos en el mapa
     respawn(){
         this.hits = this.maxHits;
         this.setActive(true).setVisible(true);

@@ -10,6 +10,9 @@ export default class storageChest extends Phaser.GameObjects.Sprite {
         this.scene.physics.add.existing(this);
     }
 
+    /*
+    Método al que se llama cuando se interactúa con el cofre, busca el cofre, su nivel y el inventario
+    */
     interact() {
         this.scene.scene.pause("main");
         this.scene.sound.play('openChest', { volume: 0.5 });
@@ -20,7 +23,7 @@ export default class storageChest extends Phaser.GameObjects.Sprite {
         }
 
         this.scene.scene.launch("openChest", { 
-            inventory: this.inventory, 
+            inventory: this.inventory, //Saca la escena del cofre con el inventario actual y como se dejó el cofre cuando se abrió por última vez
             chest: this.storageChest,
         });
     }
