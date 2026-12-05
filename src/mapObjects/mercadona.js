@@ -59,6 +59,9 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
         return true; // si sale del for, add != 100 por lo q devolvemos true
     }
 
+    /* 
+    Método que actualiza los productos de la tienda, controla que no salga el mismo dos veces
+    */
     refreshProducts() {
         this.yaHaComprado = false;
         this.productosAExhibir = [];
@@ -73,6 +76,9 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
         }
     }
 
+    /*
+    Interfaz de la tienda
+    */
     showUI() {
         this.isSelectingItem = true;
         this.container.removeAll(true);

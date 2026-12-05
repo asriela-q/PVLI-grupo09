@@ -63,7 +63,7 @@ export default class Anvil extends Phaser.GameObjects.Sprite {
         return 'ok'; // puedes comprarlo no problem
     }
 
-    // metodo q gestiona la compra de las upgrades
+    // metodo que gestiona la compra de las upgrades
     buyUpgrade(id) {
         const condition = this.checkUpgrade(id); // miramos a ver si podemos comprar la upgrade seleccionada
         if (condition !== 'ok') return condition;

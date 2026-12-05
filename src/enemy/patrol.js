@@ -37,15 +37,18 @@ export default class Patrol {
         this.enemy.scene.physics.moveToObject(this.enemy, this.patrolPoints[this.index],this.enemy.patrolVelocity);
     }
 
-   preUpdate(t, dt){
+    /*
+    Cambia el estado del enemigo en función de la distancia que se encuentre del jugador
+    */
+    preUpdate(t, dt){
         const player = this.enemy.player;
         const distanceToPlayer = Phaser.Math.Distance.Between(this.enemy.x, this.enemy.y, player.x, player.y);
         if(this.state === EnemyState.PATROL && distanceToPlayer <= this.detectDistance)
         {
             this.enemy.scene.sound.play('enemyChase', { volume: 0.6 });
-            this.state=EnemyState.CHASE;
+            this.state = EnemyState.CHASE;
             
-        }else if (this.state === 'CHASE' && distanceToPlayer > this.leaveDistance) {
+        } else if (this.state === 'CHASE' && distanceToPlayer > this.leaveDistance) {
 
             this.state = EnemyState.PATROL;
         }
@@ -55,7 +58,5 @@ export default class Patrol {
         } else {
             this.chasePlayer(player);
         }
-
     }
-
 }

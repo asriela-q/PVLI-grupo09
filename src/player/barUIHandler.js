@@ -18,11 +18,8 @@ export default class StatsBar extends Phaser.GameObjects.Rectangle{
     updateBar(current, max)
     {
         let size = Math.max(0, current / max);
-         //const size = Phaser.Math.Clamp(current / max, 0, 1);
-        if(!this.vertical)
-        this.setSize(this.originalWidth * size, this.height);
-        else 
-        this.setSize(this.originalWidth, this.originalHeight* size);
-        
+        //const size = Phaser.Math.Clamp(current / max, 0, 1);
+        if(!this.vertical) this.setSize(this.originalWidth * size, this.height);
+        else this.setSize(this.originalWidth, this.originalHeight * size);
     }
 }

@@ -1,3 +1,7 @@
+/*
+Script que contiene todos los objetos que se pueden construir en el taller
+*/
+
 var RECIPES_LIST = [
     //Recetas nivel 1:
     {  

@@ -85,6 +85,9 @@ export default class Chest extends Phaser.GameObjects.Sprite {
         return true; // si sale del for, add != 100 por lo q devolvemos true
     }
 
+    /*
+    Método para que los cofres vuelvan a activarse tras un tiempo (ver cicloDia en mainScene)
+    */
     respawn(){
         this.setActive(true).setVisible(true);
         if (this.body) {

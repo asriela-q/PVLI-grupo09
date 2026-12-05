@@ -7,12 +7,12 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
 constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown = 1000, player,range)
 {
     super(scene, x, y, texture);
-     this.scene.add.existing(this);
-     this.scene.physics.add.existing(this);
-     this.body.setAllowGravity(false);
+    this.scene.add.existing(this);
+    this.scene.physics.add.existing(this);
+    this.body.setAllowGravity(false);
 
     this.patrolVelocity = vel; //velocidad del enemigo
-    this.chaseVelocity = chaseVel;
+    this.chaseVelocity = chaseVel; //velocidad al perseguir
     this.damage = damage; //daño que hará el enemigo
     this.defense = defense; //defensa del enemigo
     this.currentLife = life; //vida del enemigo
@@ -175,7 +175,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
 
     }
 
-    // metodo auxiliar para spawnear los items y una cantidad rtandom
+    // metodo auxiliar para spawnear los items y una cantidad random
     itemSpawner(data){
         if (!this.ITEM_ENCYCLOPEDIA[data]) return false;
         let nItems = 1; // valor para los items q son armas/armaduras/key items cualquier cosa menos un resource vamos
@@ -189,6 +189,9 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
         return true;
     }
 
+    /*
+    Método para que los enemigos vuelvan a activarse tras un tiempo (ver cicloDia en mainScene)
+    */
     respawn(){
         this.setActive(true).setVisible(true);
         if (this.body) {
@@ -197,7 +200,5 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
         this.currentLife = this.maxLife;
         
         this.lifeBar = new StatsBar(this.scene, this.x, this.y, 100, 25, 0x56F85400).setDepth(200); //barra de vida
-
     }
-
 }

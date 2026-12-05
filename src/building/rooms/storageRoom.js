@@ -7,11 +7,12 @@ export default class storageRoom extends Inventory {
         this.level = 1;
     }
 
+    //Mueve un objeto del inventario al cofre
     addItemFromInventory(inventorySlotIndex, inv){
-        const invItem = inv.slots[inventorySlotIndex];
+        const invItem = inv.slots[inventorySlotIndex]; 
         const itemInfo = this.ITEM_ENCYCLOPEDIA[invItem.id];
-        const maxStack = itemInfo.stackable ? (itemInfo.maxStack || 30) : 1;
-        let remaining = invItem.quantity;
+        const maxStack = itemInfo.stackable ? (itemInfo.maxStack || 30) : 1; //Si el objeto se puede apilar se guardará de distinta manera a si no lo es
+        let remaining = invItem.quantity; //Esto es por si un stack se ha llenado que calcule el sobrante y ésto lo coloque en otro slot del cofre
 
         // El item es apilable
         if (itemInfo.stackable) {
@@ -19,9 +20,9 @@ export default class storageRoom extends Inventory {
                 const slot = this.slots[i];
 
                 if (slot !== null && !this.blockedSlots[i] && slot.id === invItem.id && slot.quantity < maxStack) {
-                    const spaceAvailable = maxStack - slot.quantity;
+                    const spaceAvailable = maxStack - slot.quantity; //Cálculo de los objetos que se pueden poner en el slot 
                     const amountToAdd = Math.min(remaining, spaceAvailable);
-
+                    //Se calcula que objetos han cabido y cuáles no
                     slot.quantity += amountToAdd;
                     remaining -= amountToAdd;
                 }
@@ -29,10 +30,10 @@ export default class storageRoom extends Inventory {
         }
 
         let hasSpace = true;
-        while (remaining > 0 && hasSpace) {
+        while (remaining > 0 && hasSpace) { //Si han sobrado objetos del stack y el cofre sigue teniendo espacio
             const emptySlot = this.findEmptySlot();
-            if (emptySlot === -1) {
-                hasSpace = false;
+            if (emptySlot === -1) { //-1: no ha encontrado ningún hueco vacío, no puede guardar más objetos
+                hasSpace = false; 
             } else {
                 const amountToAdd = Math.min(remaining, maxStack);
                 const newItem = { id: invItem.id, quantity: amountToAdd };
@@ -40,20 +41,21 @@ export default class storageRoom extends Inventory {
                     newItem.durability = invItem.durability;
                 }
 
-                this.slots[emptySlot] = newItem;
+                this.slots[emptySlot] = newItem; //Se guardan los objetos en el cofre
                 remaining -= amountToAdd;
             }
         }
 
         const totalTransferred = invItem.quantity - remaining;
         if (totalTransferred > 0) {
-            inv.removeItemBySlot(inventorySlotIndex, totalTransferred);
+            inv.removeItemBySlot(inventorySlotIndex, totalTransferred); //Se retiran los objetos del inventario
             return true;
         }
 
         return false;
     }
 
+    //Método que mueve un objeto/stack del cofre al inventario
     removeItemFromChest(chestSlotIndex, inv) {
         const chestItem = this.slots[chestSlotIndex];
         if (!chestItem) return false;
@@ -78,6 +80,7 @@ export default class storageRoom extends Inventory {
             this.maxSlots = newSlotsCount;
         }
     }
+    
     //Asocia cada tamaño del array al nivel
     upgradeChest() {
         this.level += 1;

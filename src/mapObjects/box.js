@@ -11,9 +11,7 @@ export default class Box extends Phaser.GameObjects.Sprite {
         if (this.scene.usosCajaHoy < this.scene.maxUsosCaja) {
             this.scene.usosCajaHoy++;
             this.stats.increaseSleep(30); 
-            console.log("Has descansado en la caja");
         } else {
-            console.log("Ya no puedes usar más la caja hoy");
             if (this.text) {
                 this.text.destroy();
             }
@@ -42,6 +40,5 @@ export default class Box extends Phaser.GameObjects.Sprite {
                 }
             });
         }
-        
     }
 }

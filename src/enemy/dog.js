@@ -17,7 +17,6 @@ export default class Dog extends Enemy {
         const life = 150;
         const cooldown = 1500;
 
-
         super(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown, player,attackRange);
  
         // Comportamiento
@@ -45,7 +44,6 @@ export default class Dog extends Enemy {
         // });
     }
 
-    
     preUpdate(t, dt)
     {
         super.preUpdate(t, dt);
@@ -77,5 +75,4 @@ export default class Dog extends Enemy {
             this.anims.timeScale = this.status.state === 'CHASE' ? 1.7 : 1;
         }
     }
-
 }

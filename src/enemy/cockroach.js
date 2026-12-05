@@ -12,7 +12,6 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
         const cooldown = 1500;
         const attackRange = 30;
 
-
         super(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown, player, attackRange);
  
         // Comportamiento
@@ -36,6 +35,7 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
         //     if (anim.key.startsWith('roachA')) this.endAttack();
         // });
     }
+
     preUpdate(t, dt)
     {
         super.preUpdate(t, dt);
@@ -44,13 +44,12 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
  
         let x = this.body.velocity.x;
         let y = this.body.velocity.y;
-        const stop = Math.abs(x) < 1 && Math.abs(y) < 1;
+        const stop = Math.abs(x) < 1 && Math.abs(y) < 1; 
 
         // si está parado, la dirección es hacia el jugador
         if (stop) {
             x = this.player.x - this.x;
             y = this.player.y - this.y;
-
         }
 
         let dir;
@@ -68,5 +67,4 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
             this.anims.timeScale = this.status.state === 'CHASE' ? 1.7 : 1;
         }
     }
-
 }

@@ -1,3 +1,7 @@
+/*
+Recetas de que se pueden hacer en el crafteo de comida (solo disponible si se construye la cocina)
+*/
+
 var COOKING_LIST = [
     {  
         object: 'caramelized_apple',  // nombre del plato

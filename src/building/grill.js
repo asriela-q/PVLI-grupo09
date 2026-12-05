@@ -15,14 +15,21 @@ export default class Grill extends Phaser.GameObjects.Sprite {
         this.activateCooking();
     }
 
+    /*
+    Se activa el menú de cocinar
+    */
     activateCooking() {
         this.unlockRecipes();
         this.scene.scene.pause("main");
         this.scene.scene.launch("CraftUI", { inventory: this.inventory, craft: 2 });
     }
 
+    /*
+    Método que, según el nivel de la cocina, desbloquea una serie de recetas. Cada receta tiene asociado un número, de ahí los 
+    números de los bucles for
+    */
     unlockRecipes() {
-        const room = ROOMS_LIST.find(r => r.room === 'kitchen');
+        const room = ROOMS_LIST.find(r => r.object === 'kitchen');
         if (room.activeLevel > this.currentLvl) {
             if (room.activeLevel === 2) {
                 for (let i = 3; i < 6; i++) {

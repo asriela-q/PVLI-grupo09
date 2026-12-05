@@ -35,6 +35,7 @@ export default class Ghost extends Enemy {
         // if (anim.key.startsWith('ghostA')) this.endAttack();
         // });
     }
+
     preUpdate(t, dt)
     {
         super.preUpdate(t, dt);
@@ -65,7 +66,5 @@ export default class Ghost extends Enemy {
             this.play('ghost' + dir, true);
             this.anims.timeScale = this.status.state === 'CHASE' ? 1.7 : 1;
         }
-        
     }
-
 }
