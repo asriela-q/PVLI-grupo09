@@ -2,7 +2,7 @@
 
 import StatBar from "./barUIHandler.js"
 import Camera from "./camera.js"
-import{RUN_SPEED, baseDefense} from "./playerManager.js"
+import{WALK_SPEED, RUN_SPEED, baseDefense} from "./playerManager.js"
 
 const hunger = 100;
 const hygiene = 100;
@@ -21,7 +21,7 @@ const timer = 2000;
 
 export default class statHandler
 {
-    constructor(scene,player){
+    constructor(scene, player){
         this.Player = player;
 
         this.hunger = hunger;
@@ -34,6 +34,7 @@ export default class statHandler
         this.defense = this.Player.playerDefense;
         this.cam = Camera;
         this.scene = scene;
+        this.walkSpeed = WALK_SPEED;
         this.runSpeed = RUN_SPEED;
 
         this.wait = timer; //tiempo que espera entre cada pulga
@@ -75,7 +76,8 @@ export default class statHandler
         //si llega a 0 cambia vel de correr
         if (this.sleepyness <= 0)
         {
-            this.Player.runSpeed = 400;
+            this.Player.speed = 125;
+            this.Player.runSpeed = 300;
         }
         else this.Player.runSpeed = this.runSpeed;
         
@@ -141,6 +143,7 @@ export default class statHandler
             }
         }
         this.scene.sound.play('hygieneSound', { volume: 0.5 });
+        this.Player.flashTint(0x5b94e0, 1500, 1500);
     }
 
     increaseHunger(amount) {
@@ -151,5 +154,12 @@ export default class statHandler
     increaseHygiene(amount) {
         this.hygiene = Math.min(this.maxHygiene, this.hygiene + amount);
         this.scene.sound.play('hygieneSound', { volume: 0.5 });
+
+        this.Player.flashTint(0x5b94e0, 1000, 1500);
+    }
+
+    increaseSleep(amount) {
+        this.sleepyness = Math.min(this.maxSleepyness, this.sleepyness + amount);
+        this.scene.sound.play('sleepSound', { volume: 0.5 });
     }
 }

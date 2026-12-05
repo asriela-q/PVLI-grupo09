@@ -22,6 +22,7 @@ import Anvil from "../building/anvil.js";
 import Bed from "../building/bed.js";
 import Grill from "../building/grill.js";
 import Cockroach from "../enemy/cockroach.js";
+import Box from "../mapObjects/box.js"
 
 const ROOM_DEPTH = 10;
 const OBJ_DEPTH = 20;
@@ -85,7 +86,7 @@ export default class Animation extends Phaser.Scene {
         let ITEM_ENCYCLOPEDIA = this.cache.json.get("infoItems");
         this.psyInventory.ITEM_ENCYCLOPEDIA = ITEM_ENCYCLOPEDIA;
 
-        let hudContenedor = this.add.container(40, 40).setScale(0.4); // contenedor anclado a la esquina superior de la camara
+        let hudContenedor = this.add.container(40, 40).setScale(0.4); //contenedor anclado a la esquina superior de la camara
         hudContenedor.setScrollFactor(0);
         hudContenedor.setDepth(100000);
 
@@ -117,6 +118,8 @@ export default class Animation extends Phaser.Scene {
 
         this.usosLagoHoy = 0;
         this.maxUsosLago = 6;
+        this.usosCajaHoy = 0;
+        this.maxUsosCaja = 10;
 
         const interactuarConLago = () => {
         const objetoEquipado = this.player.equippedItem;
@@ -169,8 +172,8 @@ export default class Animation extends Phaser.Scene {
 
         this.physics.add.collider(this.player, this.colisiones);
         
-        //quitar
         this.stats = new statHandler(this,this.player);
+        this.box = new Box(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 + OFF_Y, "box", this.stats).setScale(0.5);
 
         //Grupo de Phaser para gestionar las físicas de todos los objetos al mismo tiempo
         this.itemsGroup = this.physics.add.group({
@@ -187,6 +190,12 @@ export default class Animation extends Phaser.Scene {
         this.enemiesGroup = this.physics.add.group({
             allowGravity: false,
         });
+        this.physics.add.collider(this.enemiesGroup, this.murosLayer);
+        this.physics.add.collider(this.enemiesGroup, this.vallasLayer);
+        this.physics.add.collider(this.enemiesGroup, this.tejadosLayer);
+        this.physics.add.collider(this.enemiesGroup, this.basuraLayer);
+        this.physics.add.collider(this.enemiesGroup, this.aguaLayer);
+        this.physics.add.collider(this.enemiesGroup, this.colisiones);
         //let enemy = new Dog(this, this.sys.game.canvas.width * 0.8, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
         let enemy2 = new Ghost(this, this.sys.game.canvas.width, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
         let enemy4 = new Cockroach(this, this.sys.game.canvas.width* 0.8, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
@@ -202,10 +211,11 @@ export default class Animation extends Phaser.Scene {
 
         this.interactGroup.add(chest1);
         puntosOrilla.forEach(punto => {
-        const zona = this.add.zone(punto.x, punto.y, 50, 50);
-        zona.interact = interactuarConLago;
-        this.interactGroup.add(zona);
+            const zona = this.add.zone(punto.x, punto.y, 50, 50);
+            zona.interact = interactuarConLago;
+            this.interactGroup.add(zona);
         });
+        this.interactGroup.add(this.box);
 
         this.resourcesGroup = this.physics.add.group({
             allowGravity: false,
@@ -220,19 +230,21 @@ export default class Animation extends Phaser.Scene {
             this.resourcesGroup.add(tree);
             tree.body.setSize(50, 30, false).setOffset(0, 86); // zona del tronco 
             tree.body.setImmovable(true);    
-            tree.setFrame(sprite.frame.name).setDepth(sprite.depth);                  // que el jugador no lo empuje
+            tree.setFrame(sprite.frame.name).setDepth(sprite.depth); // que el jugador no lo empuje
             this.physics.add.collider(this.player, tree); 
             sprite.destroy();
         });
 
+        //MERCADONA
         this.mercadona = new Mercadona(this, 2080, 2560 , "mercadona").setScale(0.1);
         this.interactGroup.add(this.mercadona);
 
+        //ZONAS PARA CONSTRUIR LAS SALAS
         let contX = 920;
-        let contY = 900+OFF_Y;
+        let contY = 900 + OFF_Y;
         let complete = false;
         for (let i = 0; i < 6; i++) {
-            let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setScale(0.2).setDepth(OBJ_DEPTH);
+            let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setDepth(OBJ_DEPTH);
             blankSpace.on("pointerdown", () => blankSpace.activateCrafting());
             if (contX > 1200 && !complete) { 
                 contY += 200;
@@ -436,7 +448,7 @@ export default class Animation extends Phaser.Scene {
     //no va
     VenomDamage(t, dt)
     {
-        if(!this.venenoLayer)return;
+        if (!this.venenoLayer) return;
         const x = this.player.body.center.x;
         const y = this.player.body.bottom -2; 
         const tile= this.venenoLayer.getTileAtWorldXY(x,y);
@@ -450,6 +462,7 @@ export default class Animation extends Phaser.Scene {
         {
             this.nextVenomHit = t +RYTHM;
             this.player.takeDamage(VENOM_DAMAGE);
+            this.player.flashTint(0x44cc44, 300, 400);
         }
 
         // if (InVenom)
@@ -533,6 +546,7 @@ export default class Animation extends Phaser.Scene {
                     onComplete: () => {
                         this.dayCounter++;
                         this.usosLagoHoy = 0;
+                        this.usosCajaHoy = 0;
                         if (this.dayCounter % 3 === 0) {
                             this.mercadona.refreshProducts();
                             this.actualizarRecursos();
@@ -554,7 +568,7 @@ export default class Animation extends Phaser.Scene {
         if (fantasma.body) {
             fantasma.body.enable = visibles;
         }
-        if(fantasma.lifeBar) {
+        if (fantasma.lifeBar) {
             fantasma.lifeBar.setVisible(visibles);
         }
         });
@@ -598,11 +612,40 @@ export default class Animation extends Phaser.Scene {
             }
         };
         saveProgress(estado);
+
+        if (this.saveText) {
+            this.saveText.destroy();
+        }
+
+        this.saveText = this.add.text(this.cameras.main.centerX, 100, "Partida guardada", 
+            {
+                fontFamily: "pixelFont",
+                fontSize: "24px",
+                color: "#ffffff",
+                stroke: "#000000",
+                strokeThickness: 4
+            }
+        ).setOrigin(0.5).setScrollFactor(0).setDepth(100000);
+
+        //Animación para que suba ligeramente, se desvanezca y se destruya
+        this.tweens.add({
+            targets: this.saveText,
+            y: 80,          
+            alpha: 0, // Se vuelve transparente
+            delay: 1000, // Espera 1.2 segundos totalmente visible
+            duration: 800, // Tarda 0.8 segundos en desaparecer
+            onComplete: () => {
+                if (this.saveText) {
+                    this.saveText.destroy();
+                    this.saveText = null;
+                }
+            }
+        });
     }
 
     // crea las habitaciones (se llama desde el buildspace justo antes de que se destruya)
     createRoom(room, posX, posY) {
-        const roomToCraft = ROOMS_LIST.find(r => r.room === room);
+        const roomToCraft = ROOMS_LIST.find(r => r.object === room);
         roomToCraft.activeLevel = 1;
         if (room === "kitchen") {
             let kitchen = new Room(this, posX, posY, "kitchen", this.psyInventory, "kitchen").setScale(0.3).setDepth(ROOM_DEPTH);
@@ -611,6 +654,10 @@ export default class Animation extends Phaser.Scene {
             this.interactGroup.add(grill);
         }
         else if (room === "bedroom") {
+            if (this.box) {
+                this.box.destroy(); 
+                this.box = null;
+            }
             let bedroom = new Room(this, posX, posY, "bedroom", this.psyInventory, "bedroom").setScale(0.3).setDepth(ROOM_DEPTH);
             this.interactGroup.add(bedroom);
             let bed = new Bed(this, posX + 25, posY - 20, "bed", this.stats).setScale(0.3).setDepth(OBJ_DEPTH);

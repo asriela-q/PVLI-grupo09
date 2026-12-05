@@ -7,7 +7,7 @@ import StatsBar from "./barUIHandler.js";
 import Camera from "./camera.js";
 // constantes de velocidad:
 export const RUN_SPEED = 400; // velocidad al correr
-const WALK_SPEED = 200; // velocidad al caminar
+export const WALK_SPEED = 200; // velocidad al caminar
 
 const INTERACT_RANGE = 160; // rango para interactuar con objetos
 
@@ -65,7 +65,7 @@ export default class Psy extends Phaser.GameObjects.Container {
         this.saveKey = this.scene.input.keyboard.addKey('G');
         this.statKey = this.scene.input.keyboard.addKey('TAB');
 
-        this.scene.input.on("pointerdown", (pointer)=>{
+        this.scene.input.on("pointerdown", (pointer) => {
             if(pointer.leftButtonDown() && !inventory.isVisible) {
                 if (this.equippedItem && (this.equippedItem.type === "pick" || this.equippedItem.type === "axe" || this.equippedItem.type === "shovel")) {
                     this.performAction(); 
@@ -103,9 +103,9 @@ export default class Psy extends Phaser.GameObjects.Container {
         // inventario y UI
         this.inventory.render(this.scene, x + 20, y, this);
         this.lifeBar = new StatsBar(this.scene, BARRA_X, BARRA_Y, 150, 25, 0xc14f4f).setScrollFactor(0).setDepth(200); //barra de vida
-        scene.add.image(BARRA_X-35 , BARRA_Y-5, "vida").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(0.25);
+        scene.add.image(BARRA_X - 35 , BARRA_Y - 5, "vida").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(0.25);
         this.staminaBar = new StatsBar(this.scene, BARRA_X, BARRA_Y * 2.5, 150, 25, 0xe5c57e).setScrollFactor(0).setDepth(200); // barra de estamina
-        scene.add.image(BARRA_X-35, BARRA_Y*2.5-5, "stamina").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(0.25);
+        scene.add.image(BARRA_X - 35, BARRA_Y * 2.5 - 5, "stamina").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(0.25);
 
         // estadísticas del player
         this.playerAttack = baseAttack;
@@ -118,12 +118,6 @@ export default class Psy extends Phaser.GameObjects.Container {
         // variables de acción
         this.facingDirection = "right"; //Dirección del último movimiento;
         this.isPerformingAction = false;
-
-        // DEBUG BORRAR LUEGO
-        /*this.rangeCircle = this.scene.add.circle(0, 0, INTERACT_RANGE); // x, y, radio
-        this.rangeCircle.setStrokeStyle(2, 0xff0000); // borde rojo de 2 px
-        this.add(this.rangeCircle); // lo metemos en el contenedor para que siga al jugador
-        */
 
         this.deathStone = undefined; // lápida del jugador
         this.auraOrbs = 0; // orbes recogidos por el jugador
@@ -261,7 +255,6 @@ export default class Psy extends Phaser.GameObjects.Container {
         this.animationManager();
         this.inventory.updatePosition(this.x + 20, this.y);
         if(Phaser.Input.Keyboard.JustDown(this.openInventory)) {
-            console.log(this.key);
             this.inventory.showInventory(this.scene, this.x + 20, this.y, this, this.key);
         }
         if(Phaser.Input.Keyboard.JustDown(this.saveKey)) this.scene.saveGame();
@@ -333,7 +326,9 @@ export default class Psy extends Phaser.GameObjects.Container {
         totalDamage = Math.max(1, totalDamage); //Esto es para que si por lo que sea sale que el daño es negativo hacer 1 de daño
         this.currentLife -= totalDamage;
         this.damageArmor();
-        this.scene.sound.play('hurtPsy', { volume: 0.5 });
+        this.scene.sound.play('hurtPsy', { volume: 0.3 });
+        this.flashTint(0xff3333, 100, 200);
+
         if(this.currentLife <= 0)
         {
             this.currentLife = 0; //Se evita que tomen valores negativos
@@ -530,5 +525,32 @@ export default class Psy extends Phaser.GameObjects.Container {
                 this.inventory.render(this.scene, this.inventory.currentX, this.inventory.currentY, this);
             }
         }
+    }
+
+    flashTint(hexColor, holdTime, fadeTime) {
+    // Si ya hay un efecto de tinte en curso, lo detenemos para priorizar el nuevo
+    if (this.tintTween) {
+        this.tintTween.stop();
+    }
+
+    const startColor = Phaser.Display.Color.ValueToColor(hexColor);
+    const endColor = Phaser.Display.Color.ValueToColor(0xffffff);
+
+    this.sprite.setTint(startColor.color);
+
+    this.tintTween = this.scene.tweens.addCounter({
+        from: 0,
+        to: 100,
+        delay: holdTime,
+        duration: fadeTime,
+        onUpdate: (tween) => {
+            const val = tween.getValue();
+            const current = Phaser.Display.Color.Interpolate.ColorWithColor(startColor, endColor, 100, val);
+            this.sprite.setTint(Phaser.Display.Color.GetColor(current.r, current.g, current.b));
+        },
+        onComplete: () => {
+            this.sprite.clearTint();
+        }
+    });
     }
 }

@@ -75,7 +75,8 @@ export default class Load extends Phaser.Scene {
 
         // elementos del juego
         this.load.image("craft", "./assets/images/placeholders/craft.jpg");
-        this.load.image("room_template", "./assets/images/placeholders/room_template.jpg");
+        //this.load.image("room_template", "./assets/images/placeholders/room_template.jpg");
+        this.load.image("room_template", "./assets/images/sprites/map_objects/room_template.png");
         this.load.image("chest", "./assets/images/placeholders/chest.png");
         this.load.image("mercadona", "./assets/images/placeholders/mercadona.jpg")
         this.load.image("storageChest", "./assets/images/placeholders/storageChestClosed.jpg");
@@ -83,7 +84,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("bed", "./assets/images/placeholders/bed.jpg");
         this.load.image("anvil", "./assets/images/sprites/materials/anvil.png");
         this.load.spritesheet("cofre",  "assets/images/sprites/map_objects/cofreSprite.png" , { frameWidth: 64, frameHeight: 64 });
-        this.load.image("grill", "./assets/images/placeholders/grill.png")
+        this.load.image("grill", "./assets/images/placeholders/grill.png");
+        this.load.image("box", "./assets/images/sprites/map_objects/box.png");
 
         // interfaz de crafting (tanto objetos como salas)
         this.load.image("craftbg", "./assets/images/placeholders/craftbg.jpg");
@@ -103,7 +105,6 @@ export default class Load extends Phaser.Scene {
         this.load.image("stone", "./assets/images/sprites/materials/stone.png");
         this.load.image("seeds", "./assets/images/sprites/materials/seeds.png");
         this.load.image("straw", "./assets/images/sprites/materials/straw.png");
-
         this.load.image("an_skin", "./assets/images/sprites/materials/skin.png");
         this.load.image("fang", "./assets/images/sprites/materials/fang.png");
         this.load.image("meat", "./assets/images/sprites/food/meat.png");

@@ -49,9 +49,10 @@ export default class stats extends Phaser.Scene {
             `Life: ${Math.max(0, (player.currentLife))} / ${player.maxLife}`,
             `Attack: ${player.playerAttack + player.bonusAttack}`,
             `Defense: ${player.playerDefense + player.bonusDefense}`,
+            `Speed: ${player.speed}`,
             `Aura Orbs: x${player.auraOrbs}`,
         ], {
-            fontFamily: FONT, fontSize: "16px", color: "#5a3636", align: "center", lineSpacing: 2
+            fontFamily: FONT, fontSize: "13px", color: "#5a3636", align: "center", lineSpacing: 2
 
         }).setOrigin(0.5, 0);
         this.panel.add(extra);

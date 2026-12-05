@@ -286,7 +286,7 @@ export default class Animation extends Phaser.Scene {
             }
             if (isRoom) {
                 this.sound.play('buildingRoom', { volume: 0.5 });
-                buildSpace.delete(recipe.room);
+                buildSpace.delete(recipe.object);
                 this.closeUI();
             }
             else {

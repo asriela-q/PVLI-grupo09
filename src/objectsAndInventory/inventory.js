@@ -64,7 +64,7 @@ export default class Inventory {
     {
         //recorre slots y mira si hay objeto o no, si no lo hay, se marca ese slot como libre,añadiendolo al array
         const freeSlot =[];
-        for(let i = 0;i<this.slots.length;i++)
+        for(let i = 0; i < this.slots.length; i++)
         {
              if(this.slots[i] === null&&!this.blockedSlots[i])freeSlot.push(i);
         }
@@ -76,7 +76,7 @@ export default class Inventory {
 
     unblockInventory()
     {
-        for(let i = 0;i<this.blockedSlots.length;i++)
+        for(let i = 0; i < this.blockedSlots.length; i++)
         {
             if(this.blockedSlots[i])this.blockedSlots[i] = false;
         }
@@ -213,7 +213,6 @@ export default class Inventory {
        if (this.container) {
             this.container.destroy();
             this.container = scene.add.container(x, y).setDepth(1000);
-            console.log("niggy");
         }
         this.render(scene, x, y, player, key);
         this.container.setVisible(this.isVisible);
