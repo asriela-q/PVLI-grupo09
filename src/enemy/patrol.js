@@ -42,14 +42,12 @@ export default class Patrol {
         const distanceToPlayer = Phaser.Math.Distance.Between(this.enemy.x, this.enemy.y, player.x, player.y);
         if(this.state === EnemyState.PATROL && distanceToPlayer <= this.detectDistance)
         {
-            console.log("persigue psy");
             this.enemy.scene.sound.play('enemyChase', { volume: 0.6 });
             this.state=EnemyState.CHASE;
             
         }else if (this.state === 'CHASE' && distanceToPlayer > this.leaveDistance) {
 
             this.state = EnemyState.PATROL;
-            console.log("deja d perseguir a psy");
         }
 
         if (this.state === EnemyState.PATROL) {

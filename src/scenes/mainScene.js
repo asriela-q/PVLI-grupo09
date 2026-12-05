@@ -11,6 +11,7 @@ import buildSpace from "../building/buildSpace.js";
 import Mercadona from "../mapObjects/mercadona.js";
 import statHandler from "../player/statHandler.js";
 import stoneBlock from "../mapObjects/stoneBlock.js";
+import clayBlock from "../mapObjects/clayBlock.js";
 import Tree from "../mapObjects/tree.js";
 import ROOMS_LIST from "../building/rooms.js";
 import Bath from "../building/rooms/bath.js";
@@ -90,13 +91,13 @@ export default class Animation extends Phaser.Scene {
         hudContenedor.setScrollFactor(0);
         hudContenedor.setDepth(100000);
 
-        let rueda = this.add.image(0, 0, "dayWheel").setOrigin(0.5, 0.5).setScale(0.15); // rueda para el ciclo de dia
+        let rueda = this.add.image(20, 20, "dayWheel").setOrigin(0.5, 0.5).setScale(0.9); // rueda para el ciclo de dia
         hudContenedor.add(rueda);
 
-        this.flecha = this.add.image(0, 0, "arrow").setOrigin(0.5, 0.5).setScale(0.25); // creacion de la flecha
+        this.flecha = this.add.image(0, 0, "arrow").setOrigin(0.5, 1).setScale(0.5); // creacion de la flecha
         
-        this.flecha.x = 0;
-        this.flecha.y = 0;
+        this.flecha.x = rueda.x;
+        this.flecha.y = rueda.y;
 
         hudContenedor.add(this.flecha);
         this.flecha.setAngle(-135);
@@ -232,6 +233,7 @@ export default class Animation extends Phaser.Scene {
         this.enemiesGroup.add(enemy2);
         this.enemiesGroup.add(enemy4);
 
+
         // grupo con todos los objetos interactuables del juego
         this.interactGroup = this.physics.add.group({
             allowGravity: false,
@@ -242,6 +244,7 @@ export default class Animation extends Phaser.Scene {
             const zona = this.add.zone(punto.x, punto.y, 50, 50);
             zona.interact = interactuarConLago;
             this.interactGroup.add(zona);
+
         });
         this.interactGroup.add(this.box);
 
@@ -249,6 +252,8 @@ export default class Animation extends Phaser.Scene {
             allowGravity: false,
         });
         let rocks = new stoneBlock(this, 600, 600+ OFF_Y , "stoneBlock", this.itemsGroup, "pickHit").setScale(0.25);
+        let clay = new clayBlock(this, 600, 600+ OFF_Y , "clayBlock", this.itemsGroup, "pickHit").setScale(0.25);
+
         //let tree = new Tree(this, 600, 800+ OFF_Y , "tree", this.itemsGroup, "axeHit").setScale(0.25);
         this.resourcesGroup.add(rocks);
 
@@ -258,7 +263,7 @@ export default class Animation extends Phaser.Scene {
             this.resourcesGroup.add(tree);
             tree.body.setSize(50, 30, false).setOffset(0, 86); // zona del tronco 
             tree.body.setImmovable(true);    
-            tree.setFrame(sprite.frame.name).setDepth(sprite.depth); // que el jugador no lo empuje
+            tree.setFrame(sprite.frame.name).setDepth(sprite.depth); 
             this.physics.add.collider(this.player, tree); 
             sprite.destroy();
         });
@@ -272,7 +277,8 @@ export default class Animation extends Phaser.Scene {
         let contY = 900 + OFF_Y;
         let complete = false;
         for (let i = 0; i < 6; i++) {
-            let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setDepth(OBJ_DEPTH);
+//             let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setDepth(OBJ_DEPTH);
+            let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setScale(0.4).setDepth(OBJ_DEPTH);
             blankSpace.on("pointerdown", () => blankSpace.activateCrafting());
             if (contX > 1200 && !complete) { 
                 contY += 200;
@@ -499,7 +505,7 @@ export default class Animation extends Phaser.Scene {
         //     const spriteHeight = (this.player.body.bottom - SINK - spriteUp) / this.player.scaleY;// alto que se ve 
         //     this.player.setCrop(0, 0, this.player.frame.width, spriteHeight);
         // // } else if (this.player.isCropped) {
-        // //     this.player.setCrop();                          // fuera del veneno: sprite entero
+        // //     this.player.setCrop();
         // // }
         // }
     }   

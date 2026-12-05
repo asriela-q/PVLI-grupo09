@@ -2,11 +2,11 @@
 
 import StatBar from "./barUIHandler.js"
 import Camera from "./camera.js"
-import{WALK_SPEED, RUN_SPEED, baseDefense} from "./playerManager.js"
+import{WALK_SPEED, RUN_SPEED} from "./playerManager.js"
 
-const hunger = 100;
-const hygiene = 100;
-const sleepyness = 100;
+const HUNGER = 100;
+const HYGIENE = 100;
+const SLEEPYNESS = 100;
 
 const BAR_Y = 350;   // parte de abajo de las barras
 const BAR_W = 20;
@@ -24,13 +24,13 @@ export default class statHandler
     constructor(scene, player){
         this.Player = player;
 
-        this.hunger = hunger;
-        this.hygiene = hygiene
-        this.sleepyness = sleepyness;
+        this.hunger = HUNGER;
+        this.hygiene = HYGIENE
+        this.sleepyness = SLEEPYNESS;
 
-        this.maxHunger = hunger;
-        this.maxHygiene = hygiene;
-        this.maxSleepyness = sleepyness;
+        this.maxHunger = HUNGER;
+        this.maxHygiene = HYGIENE;
+        this.maxSleepyness = SLEEPYNESS;
         this.defense = this.Player.playerDefense;
         this.cam = Camera;
         this.scene = scene;
@@ -43,11 +43,11 @@ export default class statHandler
         this.hungerBar = new StatBar(this.scene, 780, BAR_Y, BAR_W, BAR_H, 0xE67E22, true).setScrollFactor(0).setDepth(200); //barra de hunger
         scene.add.image(780 + BAR_W / 2, BAR_Y+5, "hunger").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2.15);
 
-        this.hygienetBar = new StatBar(this.scene, 760, BAR_Y, BAR_W, BAR_H, 0x5b94e0, true).setScrollFactor(0).setDepth(200); //barra de higiene
-        scene.add.image(760 + BAR_W / 2, BAR_Y+5, "higiene").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2.15);
+        this.hygienetBar = new StatBar(this.scene, 755, BAR_Y, BAR_W, BAR_H, 0x5b94e0, true).setScrollFactor(0).setDepth(200); //barra de higiene
+        scene.add.image(755 + BAR_W / 2, BAR_Y+5, "hygiene").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2.15);
 
-        this.sleepynessBar = new StatBar(this.scene, 740, BAR_Y, BAR_W, BAR_H, 0x908f9a, true).setScrollFactor(0).setDepth(200); //barra de sueño
-        scene.add.image(740 + BAR_W / 2, BAR_Y+5, "sueño").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2.15);
+        this.sleepynessBar = new StatBar(this.scene, 730, BAR_Y, BAR_W, BAR_H, 0x908f9a, true).setScrollFactor(0).setDepth(200); //barra de sueño
+        scene.add.image(730 + BAR_W / 2, BAR_Y+5, "sleep").setOrigin(0.5, 1).setScrollFactor(0).setDepth(1000).setScale(2.15);
 
     }
         
@@ -102,9 +102,9 @@ export default class statHandler
         if (this.Player.isDead())
         {
             this.timer = 0;
-            this.hunger = hunger;
-            this.hygiene = hygiene
-            this.sleepyness = sleepyness;
+            this.hunger = HUNGER;
+            this.hygiene = HYGIENE
+            this.sleepyness = SLEEPYNESS;
             //this.Inventory.unblockInventory();
         }
     }
@@ -118,13 +118,13 @@ export default class statHandler
     resetSleepyness(currentLvl) {
         if (this.sleepyness < 50) {
             if (currentLvl === 1) {
-                this.sleepyness = sleepyness - 20;
+                this.sleepyness = SLEEPYNESS - 20;
             }
             else if (currentLvl === 2) {
-                this.sleepyness = sleepyness - 10;
+                this.sleepyness = SLEEPYNESS - 10;
             }
             else if (currentLvl === 3) {
-                this.sleepyness = sleepyness;
+                this.sleepyness = SLEEPYNESS;
             }
         }
         this.scene.sound.play('sleepSound', { volume: 0.5 });
@@ -133,13 +133,13 @@ export default class statHandler
     increaseHygiene(currentLvl) {
         if (this.hygiene < 50) {
             if (currentLvl === 1) {
-                this.hygiene = hygiene - 20;
+                this.hygiene = HYGIENE - 20;
             }
             else if (currentLvl === 2) {
-                this.hygiene = hygiene - 10;
+                this.hygiene = HYGIENE - 10;
             }
             else if (currentLvl === 3) {
-                this.hygiene = hygiene;
+                this.hygiene = HYGIENE;
             }
         }
         this.scene.sound.play('hygieneSound', { volume: 0.5 });

@@ -27,10 +27,10 @@ export default class stats extends Phaser.Scene {
         
         this.panel = this.add.container(width / 2 + 70, 30).setAlpha(0);
 
-        const bg = this.add.image(0,-40, 'bgStat').setOrigin(0, 0).setDisplaySize(panelWidth, height+ 100);
+        const bg =  this.add.image(0, -40, "menuBg", 1).setOrigin(0, 0).setDisplaySize(panelWidth, height+ 50);
         this.panel.add(bg);
  
-        const title = this.add.text(panelWidth / 2, 60, "STATS", {
+        const title = this.add.text(panelWidth / 2, 70, "STATS", {
             fontFamily: FONT, fontSize: "28px", color: "#ffffff", fontStyle: "bold"
 
         }).setOrigin(0.5, 0);
@@ -39,9 +39,9 @@ export default class stats extends Phaser.Scene {
         const stats = this.stats;
         
         //creacion de las columnas de estadisticas de supervivencia
-        this.createStatColumn(panelWidth * 0.25, "sueño", 0x908f9a, stats.sleepyness, stats.maxSleepyness);
+        this.createStatColumn(panelWidth * 0.25, "sleep", 0x908f9a, stats.sleepyness, stats.maxSleepyness);
         this.createStatColumn(panelWidth * 0.50, "hunger", 0xE67E22, stats.hunger, stats.maxHunger);
-        this.createStatColumn(panelWidth * 0.75, "higiene", 0x5b94e0, stats.hygiene, stats.maxHygiene);
+        this.createStatColumn(panelWidth * 0.75, "hygiene", 0x5b94e0, stats.hygiene, stats.maxHygiene);
        
         //estadisticas
         const player = this.player;
@@ -92,7 +92,9 @@ export default class stats extends Phaser.Scene {
  
     update() {
         if (Phaser.Input.Keyboard.JustDown(this.closeTab) || Phaser.Input.Keyboard.JustDown(this.closeQ))
-            this.closeUI();
+        {
+        this.closeUI();
+        }
     }
  
     closeUI() {
