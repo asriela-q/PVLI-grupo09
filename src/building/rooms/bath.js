@@ -10,6 +10,9 @@ export default class Bathroom extends Phaser.GameObjects.Sprite {
         this.scene.physics.add.existing(this, true);
     }
 
+    /*
+    Método al que se llama si se presiona F, busca el baño y su nivel para aumentar la higiene en función de éste último
+    */
     interact(){
         const room = ROOMS_LIST.find(r => r.room === 'bathroom');
         this.stats.increaseHygiene(room.activeLevel);

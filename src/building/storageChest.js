@@ -23,6 +23,5 @@ export default class storageChest extends Phaser.GameObjects.Sprite {
             inventory: this.inventory, 
             chest: this.storageChest,
         });
-        
     }
 }

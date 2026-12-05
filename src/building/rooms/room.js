@@ -1,3 +1,7 @@
+/*
+Clase genérica para, una vez que se constuye una sala (cualquiera) pueda subirse de nivel
+*/
+
 export default class Room extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, texture, inventory, roomId) {
         super(scene, x, y, texture);

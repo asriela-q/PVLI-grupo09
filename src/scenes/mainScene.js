@@ -140,6 +140,34 @@ export default class Animation extends Phaser.Scene {
             console.log("te has bañado en el lago");
         } else {
             console.log("ya no te puedes bañar más hoy");
+            if (this.text) {
+                this.text.destroy();
+            }
+
+            this.text = this.add.text(this.cameras.main.centerX, 80, "Wait until tomorrow to have a bath again", 
+            {
+                fontFamily: "pixelFont",
+                fontSize: "24px",
+                color: "#ffffff",
+                stroke: "#000000",
+                strokeThickness: 4
+            }
+            ).setOrigin(0.5).setScrollFactor(0).setDepth(100000);
+
+            //Animación para que suba ligeramente, se desvanezca y se destruya
+            this.tweens.add({
+                targets: this.text,
+                y: 80,          
+                alpha: 0, // Se vuelve transparente
+                delay: 1000, // Espera 1.2 segundos totalmente visible
+                duration: 800, // Tarda 0.8 segundos en desaparecer
+                onComplete: () => {
+                    if (this.text) {
+                        this.text.destroy();
+                        this.text = null;
+                    }
+                }
+            });
         }
         };
 
@@ -617,7 +645,7 @@ export default class Animation extends Phaser.Scene {
             this.saveText.destroy();
         }
 
-        this.saveText = this.add.text(this.cameras.main.centerX, 100, "Partida guardada", 
+        this.saveText = this.add.text(this.cameras.main.centerX, 100, "Saved game", 
             {
                 fontFamily: "pixelFont",
                 fontSize: "24px",
