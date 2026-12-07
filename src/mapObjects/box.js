@@ -28,7 +28,7 @@ export default class Box extends Phaser.GameObjects.Sprite {
 
             this.scene.tweens.add({
                 targets: this.text,
-                y: 80,          
+                y: 60,          
                 alpha: 0, // Se vuelve transparente
                 delay: 1000, 
                 duration: 800, 

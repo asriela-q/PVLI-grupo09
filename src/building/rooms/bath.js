@@ -22,6 +22,8 @@ export default class Bath extends Phaser.GameObjects.Sprite {
 
     // cuando psy se baña se cambia la textura de la bañera a una llena de agua y al pasar 4 secs se cambia de vuelta
     bathing() {
+        if (this.player.isBathing) return;
+        this.player.isBathing = true;
         this.setTexture("bath_full");
         var playerX = this.player.x;
         var playerY = this.player.y;
@@ -30,6 +32,7 @@ export default class Bath extends Phaser.GameObjects.Sprite {
             console.log("Pasaron 4 segundos");
             this.player.movePsy(playerX, playerY);
             this.setTexture("bath");
+            this.player.isBathing = false;
         }
     );
     }

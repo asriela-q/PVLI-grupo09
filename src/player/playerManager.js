@@ -124,6 +124,7 @@ export default class Psy extends Phaser.GameObjects.Container {
 
         this.deathStone = undefined; // lápida del jugador
         this.auraOrbs = 0; // orbes recogidos por el jugador
+        this.isBathing = false;
         
         //this.body.setImmovable(true); //para que no pueda ser empujado 
         this.cam = Camera;
@@ -131,6 +132,14 @@ export default class Psy extends Phaser.GameObjects.Container {
 
     // método que gestiona las acciones del jugador mediante el input del usuario
     inputHandler(){
+        if (this.isBathing) {
+            this.body.setVelocity(0, 0);
+            this.moveDir.set(0, 0);
+            if (this.walkSound && this.walkSound.isPlaying) {
+                this.walkSound.stop();
+            }
+            return;
+        }
         const inventoryOpen = this.inventory.isVisible; // detecta si el inventario se abre o no
         this.moveDir.set(0, 0); // hacemos reset del vector a 0,0
 
