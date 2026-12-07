@@ -26,7 +26,7 @@ import Cockroach from "../enemy/cockroach.js";
 import Box from "../mapObjects/box.js"
 
 const ROOM_DEPTH = 10;
-const OBJ_DEPTH = 20;
+const OBJ_DEPTH = 10.1;
 const ROOM_SCALE = 1.5;
 
 const OFF_Y = 1536;
@@ -158,10 +158,10 @@ export default class Animation extends Phaser.Scene {
             //Animación para que suba ligeramente, se desvanezca y se destruya
             this.tweens.add({
                 targets: this.text,
-                y: 80,          
-                alpha: 0, // Se vuelve transparente
-                delay: 1000, // Espera 1.2 segundos totalmente visible
-                duration: 800, // Tarda 0.8 segundos en desaparecer
+                y: 60,          
+                alpha: 0, 
+                delay: 1000, 
+                duration: 800, 
                 onComplete: () => {
                     if (this.text) {
                         this.text.destroy();
@@ -731,7 +731,7 @@ export default class Animation extends Phaser.Scene {
         else if (room === "workshop") {
             const workshop = new Room(this, posX, posY, "workshop", this.psyInventory, "workshop").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
             this.interactGroup.add(workshop);
-            let craftingTable = new Craft(this, posX + 25, posY - 20, "craft", this.psyInventory).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
+            let craftingTable = new Craft(this, posX + 25, posY - 20, "craft", this.psyInventory).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH).setScale(0.15);
             craftingTable.on("pointerdown", () => craftingTable.activateCrafting());
             this.interactGroup.add(craftingTable);
         }

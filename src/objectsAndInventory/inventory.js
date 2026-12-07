@@ -351,4 +351,15 @@ export default class Inventory {
         return chestItem.quantity - remaining;
     }
 
+    hasSpaceFor(itemId) {
+        if (!this.ITEM_ENCYCLOPEDIA) return false;
+
+        const iteminfo = this.ITEM_ENCYCLOPEDIA[itemId];
+        const hasExistingStack = this.slots.some(
+            slot => slot !== null && slot.id === itemId && iteminfo && iteminfo.stackable && slot.quantity < iteminfo.maxStack
+        );
+        if (hasExistingStack) return true;
+        return this.findEmptySlot() !== -1;
+    }
+
 }

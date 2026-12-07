@@ -60,7 +60,7 @@ export default class Animation extends Phaser.Scene {
             this.renderCraftableCookingRecipes();
         }
         else {
-            this.upgradeRoom(data.roomId, data.room);
+            this.upgradeRoom(data.roomId);
         }
     }
 
@@ -190,7 +190,7 @@ export default class Animation extends Phaser.Scene {
 
         let cont = 20;  // ESTO ESTA SIN CAMBIAR
         console.log(Object.keys(COOKING_LIST).length);
-        for(let i = 0; i < Object.keys(COOKING_LIST).length; i++) {
+        for (let i = 0; i < Object.keys(COOKING_LIST).length; i++) {
             const recipe = COOKING_LIST.find(r => r.number === i);
             console.log(recipe);
             if(recipe.unlocked) {
@@ -227,7 +227,7 @@ export default class Animation extends Phaser.Scene {
         }
     }
 
-    upgradeRoom(roomId, currentRoom) {
+    upgradeRoom(roomId) {
         let bg = this.add.image(0, 0, "lvlupbg").setOrigin(0,0);
         bg.setScale(0.5);
         console.log(roomId);
@@ -254,7 +254,7 @@ export default class Animation extends Phaser.Scene {
                this.inventory.checkInventory(ing2) >= quant2) {
                 var green = this.add.image(20, 20, "green").setOrigin(0, 0).setInteractive();
                 green.setScale(SQUARE_SCALE);
-                green.on("pointerdown", ()=>this.lvlUpRoom(room, currentRoom));
+                green.on("pointerdown", ()=>this.lvlUpRoom(room));
                 this.recipesContainer.add(green);
             }
             else {
@@ -279,6 +279,18 @@ export default class Animation extends Phaser.Scene {
     }
 
     craftRecipe(recipe, isRoom, buildSpace) {
+        if (!isRoom) {
+            //Se calcula si se liberará algún slot al gastar los ingredientes
+            const freeSlot1 = this.inventory.checkInventory(recipe.ing1) === recipe.quant1;
+            const freeSlot2 = this.inventory.checkInventory(recipe.ing2) === recipe.quant2;
+            const hasSpace = this.inventory.hasSpaceFor(recipe.object) || freeSlot1 || freeSlot2;
+            if (!hasSpace) {
+                this.showFullInventoryMessage();
+                console.log("Inventario lleno, no se puede craftear");
+                return; //Salimos sin gastar materiales 
+            }
+        }
+
         if (recipe.craftable) {
             for(let i = 0; i < recipe.quant1; i++) {
                 this.inventory.removeItem(recipe.ing1);
@@ -300,32 +312,48 @@ export default class Animation extends Phaser.Scene {
         }    
     }
 
-    lvlUpRoom(room, currentRoom) {
+    lvlUpRoom(room) {
         room.activeLevel++;
-        let quant1, quant2;
-        if (room.activeLevel === 2) {
-            quant1 = room.quant1lvl2;
-            quant2 = room.quant2lvl2;
-        }
-        else if (room.activeLevel === 3) {
-            quant1 = room.quant1lvl3;
-            quant2 = room.quant2lvl3;
-        }
-        
-        for(let i = 0; i < quant1; i++) {
-            this.inventory.removeItem(room["ing1lvl" + room.activeLevel]);
-        }
-        for(let i = 0; i < quant2; i++) {
-            this.inventory.removeItem(room["ing2lvl" + room.activeLevel]);
-        }
-        currentRoom.changeTexture(room.object + "lvl" + room.activeLevel);
-
         this.sound.play('buildingRoom', { volume: 0.5 });
         this.closeUI();
+        if (ROOMS_LIST.every(r => r.activeLevel >= 3)) {
+            console.log("Todas las salas han alcanzado el nivel máximo");
+            this.scene.pause();
+            this.scene.launch('end');
+        }
+
     }
 
     closeUI() {
         this.scene.resume("main");
         this.scene.stop();
+    }
+
+    showFullInventoryMessage() {
+        if (this.fullInvText) {
+            this.fullInvText.destroy();
+        }
+
+        this.fullInvText = this.add.text(this.cameras.main.centerX, 80, "Inventory is full", {
+            fontFamily: FONT,
+            fontSize: "24px",
+            color: "#ffffff",
+            stroke: "#000000",
+            strokeThickness: 4
+        }).setOrigin(0.5).setDepth(100000);
+
+        this.tweens.add({
+            targets: this.fullInvText,
+            y: 60,
+            alpha: 0,
+            delay: 1000,
+            duration: 800,
+            onComplete: () => {
+                if (this.fullInvText) {
+                    this.fullInvText.destroy();
+                    this.fullInvText = null;
+                }
+            }
+        });
     }
 }
