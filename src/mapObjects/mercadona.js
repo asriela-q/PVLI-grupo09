@@ -1,3 +1,9 @@
+const FONT = 'PixelFont';
+const FONT_SIZE = '22px';
+
+// cololres
+const C3 = '#7a4f3a';
+
 export default class Mercadona extends Phaser.GameObjects.Sprite{
     constructor(scene, x, y, texture) {
         super(scene, x, y, texture);
@@ -92,16 +98,21 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
         let diasRestantes = 3 - (this.scene.dayCounter % 3);
         
         const xPos = (this.scene.sys.game.config.width - 800) / 2;
-        const yPos = (this.scene.sys.game.config.height - 500) / 2;
+        //const yPos = (this.scene.sys.game.config.height - 500) / 2;
 
-        const bg = this.scene.add.rectangle(xPos, yPos, 800, 500, 0x000000, 1).setOrigin(0).setAlpha(0.5).setScrollFactor(0);
+        const { width, height } = this.scene.scale;
+        //const panelWidth = width;
+
+        //this.panel = this.scene.add.container(0, 0);
+
+        const bg = this.scene.add.image(width / 2, height / 2, "menuBg", 1).setOrigin(0.5, 0.5).setScale(5, 2).setScrollFactor(0);
         this.container.add(bg);
 
         let textoContador = this.scene.add.text(
-            xPos + 400, 
-            yPos + 40, 
+            width / 2, 
+            height / 2.75, 
             `Next products will come in ${diasRestantes} ${diasRestantes === 1 ? 'day' : 'days'}`, 
-            { font: "35px Arial", fill: "#ffffff" }
+            { fontFamily: FONT, fontSize: FONT_SIZE, color: C3, align: "center" }
         ).setOrigin(0.5).setScrollFactor(0);
         this.container.add(textoContador);
        
@@ -109,10 +120,12 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
         {
             let itemId = this.productosAExhibir[i];
             let productoX = xPos + 250 + (i * 300);
-            let productoY = yPos + 200;
+            let productoY = height / 1.75;
 
             if (this.ITEM_ENCYCLOPEDIA && this.ITEM_ENCYCLOPEDIA[itemId]) {
-                let itemImage = this.scene.add.image(productoX, productoY, this.ITEM_ENCYCLOPEDIA[itemId].texture).setScale(0.25).setScrollFactor(0);
+                this.container.add( // lo pongo antes pa q se pongan los items x encima del recuadro pq nose como coño hacerlo d otra forma
+                    this.scene.add.image(productoX, productoY, "mSquare", 5).setScrollFactor(0).setScale(2.25));
+                let itemImage = this.scene.add.image(productoX, productoY, this.ITEM_ENCYCLOPEDIA[itemId].texture).setScale(0.5).setScrollFactor(0).setDepth(-5);
                 this.container.add(itemImage);
                 itemImage.setInteractive();
                 this.interactiveProducts.push(itemImage);
@@ -122,6 +135,8 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
                         console.log("Producto comprado");
                     }
                 });
+
+
             }
         }
 

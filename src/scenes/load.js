@@ -164,8 +164,15 @@ export default class Load extends Phaser.Scene {
         this.load.image("sleep", "./assets/images/sprites/UI/sleep.png");
         this.load.image("fullscreen", "./assets/images/placeholders/fullscreen.jpg");
         this.load.image("sliderBt", "./assets/images/sprites/UI/sliderButton.png");
+        //
 
         // elementos de UI
+        this.load.spritesheet("mSquare", "./assets/images/sprites/UI/mercadonaSquares.png", {
+            frameWidth: 48,
+            frameHeight: 48
+        });
+
+
         this.load.spritesheet("menuButton", "./assets/images/sprites/UI/playButton.png", { 
             frameWidth: 96, 
             frameHeight: 32 

@@ -102,12 +102,12 @@ export default class Psy extends Phaser.GameObjects.Container {
 
         // inventario y UI
         this.inventory.render(this.scene, x + 20, y, this);
-        this.lifeBar = new StatsBar(this.scene, BARRA_X, BARRA_Y, 150, 25, 0xc14f4f).setScrollFactor(0).setDepth(200); //barra de vida
+        this.lifeBar = new StatsBar(this.scene, BARRA_X, BARRA_Y, 152, 25, 0xc14f4f).setScrollFactor(0).setDepth(200); //barra de vida
 //         scene.add.image(BARRA_X - 35 , BARRA_Y - 5, "vida").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(0.25);
 //         this.staminaBar = new StatsBar(this.scene, BARRA_X, BARRA_Y * 2.5, 150, 25, 0xe5c57e).setScrollFactor(0).setDepth(200); // barra de estamina
 //         scene.add.image(BARRA_X - 35, BARRA_Y * 2.5 - 5, "stamina").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(0.25);
         scene.add.image(BARRA_X-35 , BARRA_Y-5, "life").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(1.55);
-        this.staminaBar = new StatsBar(this.scene, BARRA_X, BARRA_Y * 2.7, 150, 25, 0xe5c57e).setScrollFactor(0).setDepth(200); // barra de estamina
+        this.staminaBar = new StatsBar(this.scene, BARRA_X, BARRA_Y * 2.7, 152, 25, 0xe5c57e).setScrollFactor(0).setDepth(200); // barra de estamina
         scene.add.image(BARRA_X-35, BARRA_Y*2.7-5, "stamina").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(1.55);
 
         // estadísticas del player
