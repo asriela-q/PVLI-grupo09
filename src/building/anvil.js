@@ -1,12 +1,12 @@
 import ARMORY_COLUMNS, { ARMORY_MAX_LEVEL } from "./armoryUpgradeInfo.js";
 import ROOMS_LIST from "./rooms.js";
 
+
 export default class Anvil extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, texture, player, stats) {
         super(scene, x, y, texture);
         this.player = player;
-        this.stats = stats;
-        this.level = 1;
+        this.stats = stats;        
 
         if (!this.player.armoryTiers) {
             this.player.armoryTiers = { attack: 0, attackSpeed: 0, defense: 0, hp: 0, stamina: 0, staminaRecovery: 0 };
@@ -18,17 +18,8 @@ export default class Anvil extends Phaser.GameObjects.Sprite {
 
     // al interactuar sale como si fuese un skill tree con las distintas mejoras q se pueden realizar, el nivel de las mejoras está ligado al nivel de la armería
     interact() {
-        const room = ROOMS_LIST.find(r => r.room === 'armory');
-
-        if (room && room.activeLevel > this.level && this.level < ARMORY_MAX_LEVEL) {
-            this.upgradeArmory();
-        }
         this.scene.scene.pause("main");
         this.scene.scene.launch("ArmoryUI", { armory: this });
-    }
-
-    upgradeArmory() {
-        if (this.level < ARMORY_MAX_LEVEL) this.level += 1;
     }
 
     // metodo para buscar una mejora por el id
@@ -55,10 +46,11 @@ export default class Anvil extends Phaser.GameObjects.Sprite {
     checkUpgrade(id) {
         const upgrade = this.findUpgrade(id);
         const tier = this.getTier(id);
-
+        const room = ROOMS_LIST.find(r => r.object === 'armory');
+        console.log(room);
         // aqui comprobamos los distintos posibles casos de si se compra la upgrade o no
         if (tier >= upgrade.values.length) return 'max'; // si ha llegado al maximo, return max
-        if (tier + 1 > this.level) return 'locked'; // si la armeria tiene menor niverl q la upgrade q queremos comprar, no le dejamos
+        if (tier + 1 > room.activeLevel) return 'locked'; // si la armeria tiene menor niverl q la upgrade q queremos comprar, no le dejamos
         if (this.player.auraOrbs < upgrade.costs[tier]) return 'noOrbs'; // si eres pobre no compras por idiota
         return 'ok'; // puedes comprarlo no problem
     }

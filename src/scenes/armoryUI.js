@@ -1,4 +1,5 @@
 import ARMORY_COLUMNS, { ARMORY_MAX_LEVEL } from "../building/armoryUpgradeInfo.js";
+import ROOMS_LIST from "../building/rooms.js";
 
 // posiciones de los elementos del UI
 const COL_X = [20, 280, 540]; // posiciones de las colunmnas de los tipos distintos de upgrades q hay
@@ -48,7 +49,7 @@ export default class ArmoryUI extends Phaser.Scene {
 
         // titulo
         this.add.text(400, 22, "ARMORY", { fontFamily: FONT, fontSize: "28px", color: "#000000" }).setOrigin(0.5, 0);
-        this.levelText = this.add.text(780, 28, "", { fontFamily: FONT, fontSize: "16px", color: "#555555" }).setOrigin(1, 0);
+        //this.levelText = this.add.text(780, 28, "", { fontFamily: FONT, fontSize: "16px", color: "#555555" }).setOrigin(1, 0);
 
         ARMORY_COLUMNS.forEach((column, i) => { // lo q hace .forEach es lit un for each d toda la vida pero x alguna razon en phaser se pde hacer asi (gracias api de phaser)
             this.add.text(COL_X[i] + 43, 70, column.title, { fontFamily: FONT, fontSize: "22px", color: "#000000" });
@@ -63,7 +64,7 @@ export default class ArmoryUI extends Phaser.Scene {
         // mis cheats loquillos, L es para subir d nivel la sala y la O te da orbes
         if (DEBUG) {
             //this.add.text(20, 585, "[DEBUG] L: upgrade room lvl  |  O: +100 orbs", { fontFamily: "Arial", fontSize: "11px", color: "#999999" }).setOrigin(0, 0.5);
-            this.input.keyboard.on("keydown-L", () => { this.armory.upgradeArmory(); this.refreshUI(); });
+            //this.input.keyboard.on("keydown-L", () => { this.armory.upgradeArmory(); this.refreshUI(); });
             this.input.keyboard.on("keydown-O", () => { this.player.auraOrbs += 100; this.refreshUI(); });
         }
 
@@ -83,7 +84,7 @@ export default class ArmoryUI extends Phaser.Scene {
         if (this.cardsContainer) this.cardsContainer.destroy();
         this.cardsContainer = this.add.container(0, 0);
 
-        this.levelText.setText(`Room lvl: ${this.armory.level} / ${ARMORY_MAX_LEVEL}`);
+        //this.levelText.setText(`Room lvl: ${this.armory.level} / ${ARMORY_MAX_LEVEL}`);
         this.orbText.setText(`Aura orbs: ${this.player.auraOrbs}`);
 
         // bucle anidado para recorrer todas las upgrades
@@ -100,6 +101,8 @@ export default class ArmoryUI extends Phaser.Scene {
         const tier = armory.getTier(up.id);
         const maxTier = up.values.length;
         const state = armory.checkUpgrade(up.id);
+        const room = ROOMS_LIST.find(r => r.object === 'armory');
+
 
         const card = this.add.container(x, y);
 
@@ -142,7 +145,7 @@ export default class ArmoryUI extends Phaser.Scene {
         // cuadraditos que muestran el progreso de cada mejora, green = comprada, blanca = se pde comprar y gris = no se pde
         for (let i = 0; i < maxTier; i++) {
             const owned = i < tier; // bool q controla si tenemos o no la upgrade
-            const locked = i + 1 > armory.level; // comprueba si la mejora esta bloqueada o no
+            const locked = i + 1 > room.activeLevel; // comprueba si la mejora esta bloqueada o no
             // cuadrados con el progreso
             const uRect = this.add.rectangle(12 + i * 30, 146, 24, 12, owned ? GREEN : 0xffffff).setOrigin(0, 0).setStrokeStyle(2, owned ? GREEN : locked ? GREY : 0x000000);
             if (!owned && locked) uRect.setFillStyle(0xe6e6e6);
