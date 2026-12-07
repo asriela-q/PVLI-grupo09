@@ -318,6 +318,13 @@ export default class Animation extends Phaser.Scene {
         for (let i = 0; i < 100; i++)  {
             this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
+        for (let i = 0; i < 100; i++)  {
+            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "iron", "iron", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        }
+        for (let i = 0; i < 2; i++)  {
+            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "water_bucket", "water_bucket", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        }
+        this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "pan", "pan", ITEM_ENCYCLOPEDIA).setScale(0.15));
         this.itemsGroup.add(new Item(this, 50, 1000+ OFF_Y, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 130, 1150+ OFF_Y, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(0.10));
         this.itemsGroup.add(new Item(this, 800, 1100 + OFF_Y, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(0.2));

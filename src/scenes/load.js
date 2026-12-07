@@ -85,7 +85,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("bed", "./assets/images/placeholders/bed.jpg");
         this.load.image("anvil", "./assets/images/sprites/materials/anvil.png");
         this.load.spritesheet("cofre",  "assets/images/sprites/map_objects/cofreSprite.png" , { frameWidth: 64, frameHeight: 64 });
-        this.load.image("grill", "./assets/images/placeholders/grill.png");
+        this.load.image("grill", "./assets/images/sprites/map_objects/grill.png");
         this.load.image("box", "./assets/images/sprites/map_objects/box.png");
 
         // interfaz de crafting (tanto objetos como salas)
@@ -144,7 +144,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("bistec", "./assets/images/sprites/food/bistec.png");
 
         // habitaciones
-        this.load.image("kitchen", "./assets/images/placeholders/kitchen.jpg");
+        this.load.image("kitchen", "./assets/images/sprites/map_objects/kitchen.png");
+        this.load.image("kitchenlvl2", "./assets/images/sprites/map_objects/kitchenlvl2.png");
+        this.load.image("kitchenlvl3", "./assets/images/sprites/map_objects/kitchenlvl3.png");
         this.load.image("bedroom", "./assets/images/placeholders/bedroom.jpg");
         this.load.image("workshop", "./assets/images/placeholders/workshop.png");
         this.load.image("bathroom", "./assets/images/placeholders/bathroom.jpg");

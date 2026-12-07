@@ -13,7 +13,7 @@ export default class Bed extends Phaser.GameObjects.Sprite {
     Método al que se llama si se presiona F, busca el baño y su nivel para aumentar el sueño en función de éste último
     */
     interact(){
-        const room = ROOMS_LIST.find(r => r.room === 'bedroom');
+        const room = ROOMS_LIST.find(r => r.object === 'bedroom');
         this.stats.resetSleepyness(room.activeLevel);
     }
 }

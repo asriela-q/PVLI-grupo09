@@ -18,6 +18,10 @@ export default class Room extends Phaser.GameObjects.Sprite {
 
     activateLevelingUp() {
         this.scene.scene.pause("main");
-        this.scene.scene.launch("CraftUI", { inventory: this.inventory, craft: 3, roomId: this.roomId });
+        this.scene.scene.launch("CraftUI", { inventory: this.inventory, craft: 3, roomId: this.roomId, room: this });
     }
+
+    changeTexture(texture) {
+        this.setTexture(texture);
+    } 
 }
