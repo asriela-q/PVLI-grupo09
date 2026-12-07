@@ -347,8 +347,8 @@ export default class Animation extends Phaser.Scene {
                 this.player.currentStamina = save.player.stamina;
                 this.psyInventory.slots = save.inventory.slots;
                 this.psyInventory.blockedSlots = save.inventory.blockedSlots;
-            }
-        }
+            } 
+        } else this.psyInventory.slots.fill(null);
 
         this.capaLuz = this.add.rectangle( 0, 0, w * 5, h * 5, 0xffffff).setAlpha(0).setOrigin(0, 0);
         this.capaLuz.setScrollFactor(0);
