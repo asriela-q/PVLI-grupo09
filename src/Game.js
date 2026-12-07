@@ -12,6 +12,7 @@ import storageChest from './scenes/openChest.js';
 import pauseMenu from './scenes/pauseMenu.js';
 import controls from './scenes/controls.js';
 import ArmoryUI from './scenes/armoryUI.js';
+import End from './scenes/endScene.js';
 
 let config = {
 	type: Phaser.AUTO,
@@ -43,7 +44,7 @@ let config = {
 	},
 
 	// ponemos las escenas utilizando el manager de Phaser
-	scene: [load, mainMenu, game, CraftUI, credits, stats, storageChest, pauseMenu, controls, ArmoryUI]
+	scene: [load, mainMenu, game, CraftUI, credits, stats, storageChest, pauseMenu, controls, ArmoryUI, End]
 };
 
 new Phaser.Game(config);

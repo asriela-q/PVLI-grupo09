@@ -256,6 +256,7 @@ export default class Animation extends Phaser.Scene {
 
         //let tree = new Tree(this, 600, 800+ OFF_Y , "tree", this.itemsGroup, "axeHit").setScale(0.25);
         this.resourcesGroup.add(rocks);
+        this.resourcesGroup.add(clay);
 
         //Crea arboles que se pueden tallar a partir de los de tiled
         this.arbolesTiled.forEach(sprite => {
@@ -486,6 +487,13 @@ export default class Animation extends Phaser.Scene {
             this.luzAntorcha.setPosition(this.player.x, this.player.y);
         } else {
             this.luzAntorcha.setVisible(false);
+        }
+
+        // miramos a ver si todas las rooms son nivel 3
+        if (ROOMS_LIST.every(r => r.activeLevel >= 3)) {
+            console.log("Todas las salas han alcanzado el nivel máximo");
+            this.scene.launch('end');
+            this.scene.pause();
         }
     }
 
