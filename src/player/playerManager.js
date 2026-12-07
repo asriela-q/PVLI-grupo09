@@ -556,4 +556,9 @@ export default class Psy extends Phaser.GameObjects.Container {
         }
     });
     }
+
+    movePsy(posX, posY) {
+        this.x = posX;
+        this.y = posY;
+    }
 }

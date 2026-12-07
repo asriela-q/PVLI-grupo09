@@ -327,7 +327,6 @@ export default class Animation extends Phaser.Scene {
             this.scene.pause();
             this.scene.launch('end');
         }
-
     }
 
     closeUI() {
