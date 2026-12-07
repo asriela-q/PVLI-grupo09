@@ -322,11 +322,6 @@ export default class Animation extends Phaser.Scene {
 
         this.sound.play('buildingRoom', { volume: 0.5 });
         this.closeUI();
-        if (ROOMS_LIST.every(r => r.activeLevel >= 3)) {
-            console.log("Todas las salas han alcanzado el nivel máximo");
-            this.scene.pause();
-            this.scene.launch('end');
-        }
     }
 
     closeUI() {
