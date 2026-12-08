@@ -1,6 +1,8 @@
 {
-    "common": { "probability": 80, "items": ["apple", "cereal", "seeds"]
+    "common": { "probability": 70, "items": ["apple", "cereal", "seeds"]
     },
-    "uncommon": { "probability": 20, "items": ["meat", "pineapple"]
+    "uncommon": { "probability": 20, "items": ["meat", "pineapple", "candy"]
+    },
+    "rare": { "probability": 10, "items": ["pepper", "bread"]
     }
 }

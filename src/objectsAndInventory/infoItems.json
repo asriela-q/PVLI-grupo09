@@ -96,6 +96,14 @@
         "bonusDefense": 25,
         "maxDurability": 215
     },
+    "ice_armor" : {
+        "name": "Ice armor",
+        "texture": "ice_armor",
+        "stackable": false,
+        "type": "armor",
+        "bonusDefense": 40,
+        "maxDurability": 100
+    },
     "cockroach_armor" : {
         "name": "Cockroach armor",
         "texture": "cockroach_armor",

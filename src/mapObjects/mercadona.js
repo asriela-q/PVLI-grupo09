@@ -41,7 +41,7 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
     getRandomItems() {
         const rng = Math.random() * 100; // num entre 0 y 100 (no incluye el 100)
         let chance = 0;
-        const itemRanks = [this.productInfo.common, this.productInfo.uncommon];
+        const itemRanks = [this.productInfo.common, this.productInfo.uncommon, this.productInfo.rare];
 
         //Si las probabilidades no suman 100, devuelve null (están mal puestas)
         if (this.outOfRange(itemRanks)) {
@@ -140,6 +140,14 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
             }
         }
 
+        this.textoAviso = this.scene.add.text(
+            width / 2, 
+            height / 1.35, 
+            "", 
+            { fontFamily: FONT, fontSize: FONT_SIZE, color: '#ffffff', stroke: "#000000", align: "center" }
+        ).setOrigin(0.5).setScrollFactor(0);
+        this.container.add(this.textoAviso);
+
         this.container.setVisible(true);
         this.scene.physics.world.pause();
     }
@@ -169,6 +177,9 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
             }
             else {
                 this.textoAviso.setText("Your inventory is full");
+                this.scene.time.delayedCall(2000, () => {
+                if (this.textoAviso) this.textoAviso.setText("");
+                });
             }
         }
     }

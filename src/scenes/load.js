@@ -68,7 +68,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("controlsButton", "./assets/images/placeholders/controlsButton.jpg");
         this.load.image("dayWheel", "./assets/images/sprites/UI/wheel.png");
         this.load.image("arrow", "./assets/images/sprites/UI/arrow.png");
-        this.load.image("deathStone", "./assets/images/placeholders/deathStone.jpg");
+        //this.load.image("deathStone", "./assets/images/placeholders/deathStone.jpg");
+        this.load.image("deathStone", "./assets/images/sprites/map_objects/deathStone.png");
         this.load.image("bgPause", "./assets/images/placeholders/bg.jpg");
         this.load.image("bgStat", "./assets/images/sprites/UI/bg.png");
         this.load.image("buttonPause", "./assets/images/placeholders/button.jpg");
@@ -92,6 +93,7 @@ export default class Load extends Phaser.Scene {
         // interfaz de crafting (tanto objetos como salas)
         this.load.image("craftbg", "./assets/images/placeholders/craftbg.jpg");
         this.load.image("roombg", "./assets/images/placeholders/roombg.jpg");
+        //this.load.image("roombg", "./assets/images/sprites/UI/backgrounds/roombg.jpg");
         this.load.image("cookingbg", "./assets/images/placeholders/cookingbg.jpg");
         this.load.image("lvlupbg", "./assets/images/placeholders/lvlupbg.jpg");
         this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");

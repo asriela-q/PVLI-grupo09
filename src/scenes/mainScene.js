@@ -101,7 +101,7 @@ export default class Animation extends Phaser.Scene {
         this.flecha.y = rueda.y;
 
         hudContenedor.add(this.flecha);
-        this.flecha.setAngle(-135);
+        this.flecha.setAngle(-60);
 
         this.spawn = new Phaser.Math.Vector2(this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 +OFF_Y); //coordenadas de la base (sitio de spawn)
         // creacion de elementos del juego:
@@ -459,7 +459,7 @@ export default class Animation extends Phaser.Scene {
         this.player.setDepth(10 + this.player.y / 10000);
 
         if(!this.freezeScene && this.flecha) {
-            this.flecha.angle += 0.2;
+            this.flecha.angle += 0.0005 * dt;
         }
         this.stats.preUpdate(t,dt);
         
@@ -470,14 +470,11 @@ export default class Animation extends Phaser.Scene {
             if (this.player.deathStone != undefined) this.player.deathStone.destroy();
             
             // creamos y llenamos la deathStone del jugador
-            this.player.deathStone = new DeathStone(this, this.player.x, this.player.y, "deathStone", this.psyInventory).setScale(0.3).setDepth(OBJ_DEPTH + 100);
+            this.player.deathStone = new DeathStone(this, this.player.x, this.player.y, "deathStone", this.psyInventory).setScale(0.15).setDepth(OBJ_DEPTH + 100);
             this.interactGroup.add(this.player.deathStone);
             this.player.deathStone.fillDeath();
 
             this.psyInventory.slots.fill(null); //vaciamos el inventario
-
-            // TODO: que aqui aparezca un gui o algo de q se murio el psy :3
-            // ...
 
             this.player.revive(this.spawn.x, this.spawn.y); // revivimos al jugador
         }

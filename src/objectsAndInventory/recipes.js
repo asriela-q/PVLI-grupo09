@@ -136,9 +136,29 @@ var RECIPES_LIST = [
         quant1: 10
     },
     {
+        //->Armadura de hierro: 10 de hierro
+        object: 'metal_armor',
+        number: 11,
+        unlocked: false,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'iron',
+        quant1: 10
+    },
+    {
+        //->Armadura de hielo: 10 de hielo
+        object: 'metal_armor',
+        number: 12,
+        unlocked: false,
+        craftable: false,
+        numIngredients: 2,
+        ing1: 'ice',
+        quant1: 10
+    },
+    {
         //->Pico de hierro: 4 madera, 3 hierro.
         object: 'iron_pick',
-        number: 11,
+        number: 13,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -150,7 +170,7 @@ var RECIPES_LIST = [
     {
         //->Hacha de hierro: 4 madera, 6 hierro.
         object: 'iron_axe',
-        number: 12,
+        number: 14,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -162,7 +182,7 @@ var RECIPES_LIST = [
     {
         //->Pala de hierro: 4 madera, 4 hierro.
         object: 'iron_shovel',
-        number: 13,
+        number: 15,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -174,7 +194,7 @@ var RECIPES_LIST = [
     {
         //->Cerámica: 5 de arcilla.
         object: 'ceramic',
-        number: 14,
+        number: 16,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -186,7 +206,7 @@ var RECIPES_LIST = [
     {
         //->Tela: 4 algodón, 6 de paja.
         object: 'fabric',
-        number: 15,
+        number: 17,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -199,7 +219,7 @@ var RECIPES_LIST = [
     {
         //->Almohada: 10 de tela, 15 algodón.
         object: 'pillow',
-        number: 16,
+        number: 18,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -211,7 +231,7 @@ var RECIPES_LIST = [
     {
         //->Sartén: 5 piedra, 5 hierro.
         object: 'pan',
-        number: 17,
+        number: 19,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -223,7 +243,7 @@ var RECIPES_LIST = [
     {
         //->Bañera: 15 cerámica.
         object: 'bath',
-        number: 18,
+        number: 20,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -233,7 +253,7 @@ var RECIPES_LIST = [
     {
         //->Yunque: 15 metal.
         object: 'anvil',
-        number: 19,
+        number: 21,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
