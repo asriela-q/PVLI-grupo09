@@ -70,7 +70,7 @@ export default class Animation extends Phaser.Scene {
             this.musicaFondo.play();
         }
 
-        const fullscreenButton = this.add.image(1000, 700, 'fullscreen', 0).setOrigin(0, 0).setInteractive().setScale(0.15).setDepth(9999).setScrollFactor(0);
+        const fullscreenButton = this.add.image(800, 700, 'fullscreen', 0).setOrigin(0, 0).setInteractive().setScale(0.15).setDepth(9999).setScrollFactor(0);
         fullscreenButton.on('pointerdown', () => {
             if (this.scale.isFullscreen) {
                 this.scale.stopFullscreen();
@@ -130,7 +130,6 @@ export default class Animation extends Phaser.Scene {
             this.psyInventory.slots[objetoEquipado.slotIndex] = { id: "water_bucket", amount: 1 }; 
             this.player.equippedItem = null;
             this.player.updateEquipedItem();
-            console.log("agua recogida");
             return; //para que no se bañe también al recoger agua
         }
 
@@ -138,9 +137,7 @@ export default class Animation extends Phaser.Scene {
         if (this.usosLagoHoy < this.maxUsosLago) {
             this.usosLagoHoy++;
             this.stats.increaseHygiene(40); 
-            console.log("te has bañado en el lago");
         } else {
-            console.log("ya no te puedes bañar más hoy");
             if (this.text) {
                 this.text.destroy();
             }

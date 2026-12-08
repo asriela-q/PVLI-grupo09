@@ -72,7 +72,7 @@ export default class Animation extends Phaser.Scene {
         this.checkAvaibleCrafts();
 
         let bg = this.add.image(0, 0, "craftbg").setOrigin(0,0);
-        bg.setScale(1);
+        bg.setDisplaySize(800, 600);
 
         this.recipesContainer = this.add.container(0, 0);
         this.recipesContainer.setMask(this.recipesMask);
@@ -142,7 +142,7 @@ export default class Animation extends Phaser.Scene {
         this.checkAvaibleRooms();
 
         let bg = this.add.image(0, 0, "roombg").setOrigin(0,0);
-        bg.setScale(1.2);
+        bg.setDisplaySize(800, 600);
 
         let cont = 20;
         console.log(Object.keys(ROOMS_LIST).length);
@@ -186,7 +186,7 @@ export default class Animation extends Phaser.Scene {
         this.checkAvaibleCookingRecipes();
 
         let bg = this.add.image(0, 0, "cookingbg").setOrigin(0,0);
-        bg.setScale(1.2);
+        bg.setDisplaySize(800, 600);
 
         let cont = 20;  // ESTO ESTA SIN CAMBIAR
         console.log(Object.keys(COOKING_LIST).length);
@@ -229,7 +229,7 @@ export default class Animation extends Phaser.Scene {
 
     upgradeRoom(roomId) {
         let bg = this.add.image(0, 0, "lvlupbg").setOrigin(0,0);
-        bg.setScale(0.5);
+        bg.setDisplaySize(800, 600);
         console.log(roomId);
         var ing1; var ing2; var quant1; var quant2;
         const room = ROOMS_LIST.find(r => r.object === roomId);

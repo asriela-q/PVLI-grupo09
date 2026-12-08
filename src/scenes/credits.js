@@ -7,7 +7,7 @@ export default class credits extends Phaser.Scene {
         const { width, height } = this.scale;
 
         let creditsbg = this.add.image(0, 0, "creditsbg").setOrigin(0,0);
-        creditsbg.setScale(1);
+        creditsbg.setDisplaySize(800, 600);
 
         const text = [
             'PSY: PURRS & CRAFT',
@@ -32,7 +32,7 @@ export default class credits extends Phaser.Scene {
         const format = this.add.text(width / 2, height + 50, text.join('\n'), {
             fontFamily: 'Arial',
             fontSize: '28px',
-            color: '#000000',
+            color: '#ffffff',
             align: 'center',
             lineSpacing: 12
         }).setOrigin(0.5, 0);
@@ -54,7 +54,7 @@ export default class credits extends Phaser.Scene {
         this.add.text(width - 10, height - 10, 'Q to leave', {
             fontFamily: 'Arial',
             fontSize: '14px',
-            color: '#000000'
+            color: '#ffffff'
         }).setOrigin(1, 1);
 
         const fullscreenButton = this.add.image(730, 500, 'fullscreen', 0).setOrigin(0, 0).setInteractive().setScale(0.1);

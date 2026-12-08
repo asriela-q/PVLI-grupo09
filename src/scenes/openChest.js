@@ -22,7 +22,7 @@ export default class openChest extends Phaser.Scene {
         this.close = this.input.keyboard.addKey("Q");
 
         let bg = this.add.image(0, 0, "storageRoomBg").setOrigin(0, 0);
-        bg.setScale(1.5);
+        bg.setDisplaySize(800, 600);
 
         // titulo
         this.add.text(400, 22, "CHEST", { fontFamily: FONT, fontSize: "28px", color: "#000000" }).setOrigin(0.5, 0);

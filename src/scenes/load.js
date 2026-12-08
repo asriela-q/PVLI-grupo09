@@ -57,9 +57,10 @@ export default class Load extends Phaser.Scene {
         
         // TODAS LAS IMAGENES A CARGAR
         // backgrounds
-        this.load.image("bg", "./assets/images/placeholders/bg.jpg");
-        this.load.image("bggame", "./assets/images/placeholders/bggame.jpg");
-        this.load.image("creditsbg", "./assets/images/placeholders/creditsbg.jpg");
+        //this.load.image("bg", "./assets/images/placeholders/bg.jpg");
+        this.load.image("bg", "./assets/images/sprites/UI/bg.jpg");
+        //this.load.image("creditsbg", "./assets/images/placeholders/creditsbg.jpg");
+        this.load.image("creditsbg", "./assets/images/sprites/UI/creditsbg.jpg");
 
         // interfaz
         this.load.image("button", "./assets/images/placeholders/button.png");
@@ -77,7 +78,6 @@ export default class Load extends Phaser.Scene {
         // elementos del juego
         this.load.image("craft", "./assets/images/placeholders/craft.jpg");
         //this.load.image("room_template", "./assets/images/placeholders/room_template.jpg");
-        //this.load.image("room_template", "./assets/images/sprites/map_objects/room_template.png");
         this.load.image("room_template", "./assets/images/sprites/UI/craft.png");
         this.load.image("chest", "./assets/images/placeholders/chest.png");
         this.load.image("mercadona", "./assets/images/placeholders/mercadona.jpg")
@@ -92,14 +92,18 @@ export default class Load extends Phaser.Scene {
 
         // interfaz de crafting (tanto objetos como salas)
         this.load.image("craftbg", "./assets/images/placeholders/craftbg.jpg");
-        this.load.image("roombg", "./assets/images/placeholders/roombg.jpg");
-        //this.load.image("roombg", "./assets/images/sprites/UI/backgrounds/roombg.jpg");
-        this.load.image("cookingbg", "./assets/images/placeholders/cookingbg.jpg");
-        this.load.image("lvlupbg", "./assets/images/placeholders/lvlupbg.jpg");
+        //this.load.image("roombg", "./assets/images/placeholders/roombg.jpg");
+        this.load.image("roombg", "./assets/images/sprites/UI/roombg.jpg");
+        //this.load.image("cookingbg", "./assets/images/placeholders/cookingbg.jpg");
+        this.load.image("cookingbg", "./assets/images/sprites/UI/cookingBg.jpg");
+        //this.load.image("lvlupbg", "./assets/images/placeholders/lvlupbg.jpg");
+        this.load.image("lvlupbg", "./assets/images/sprites/UI/lvlupbg.jpg");
         this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");
         this.load.image("green", "./assets/images/sprites/UI/craftUI/green.png");
-        this.load.image("storageRoomBg", "./assets/images/placeholders/storageRoomBg.jpg");
-        this.load.image("armoryCraftBg", "/assets/images/placeholders/armoryCraftfondo.jpg");
+        //this.load.image("storageRoomBg", "./assets/images/placeholders/storageRoomBg.jpg");
+        this.load.image("storageRoomBg", "./assets/images/sprites/UI/storageRoomBg.jpg");
+        //this.load.image("armoryCraftBg", "/assets/images/placeholders/armoryCraftfondo.jpg");
+        this.load.image("armoryCraftBg", "/assets/images/sprites/UI/armoryCraftfondo.jpg");
 
         // objetos
         this.load.image("coal", "./assets/images/sprites/materials/coal.png");
@@ -121,7 +125,6 @@ export default class Load extends Phaser.Scene {
         this.load.image("tree", "./assets/images/placeholders/tree.png");
         this.load.image("tick", "./assets/images/sprites/tick.png");
         this.load.image("auraOrb", "./assets/images/placeholders/auraOrb.png");
-
         this.load.image("clayBlock", "./assets/images/sprites/map_objects/clayBlock.png");
 
 

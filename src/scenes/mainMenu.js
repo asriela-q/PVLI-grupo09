@@ -53,7 +53,7 @@ export default class MainMenu extends Phaser.Scene {
         this.add.text(cx, 190, 'PURRS AND CRAFTS', { fontFamily: FONT, fontSize: FONT_SIZE, color: C1 }).setOrigin(0.5).setShadow(3, 3, C2, 0, false, true);
 
         // imagen de fondo
-        this.add.image(0, 0, "bg").setOrigin(0.25, 0).setScale(0.4).setDepth(-500);
+        this.add.image(0, 0, "bg").setOrigin(0, 0).setDisplaySize(800, 600).setDepth(-500);
 
         // botones del menu
         this.createButton(cx, 300, 'NEW GAME', () => {

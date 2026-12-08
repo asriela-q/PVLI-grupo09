@@ -45,7 +45,7 @@ export default class ArmoryUI extends Phaser.Scene {
         this.close = this.input.keyboard.addKey("Q"); // añadimos la tecla para salir de la escena
 
         // fondo
-        this.add.image(0, 0, "armoryCraftBg").setOrigin(0, 0).setScale(2.5);
+        this.add.image(0, 0, "armoryCraftBg").setOrigin(0, 0).setDisplaySize(800, 600);
 
         // titulo
         this.add.text(400, 22, "ARMORY", { fontFamily: FONT, fontSize: "28px", color: "#000000" }).setOrigin(0.5, 0);
