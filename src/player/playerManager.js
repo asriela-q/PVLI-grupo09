@@ -308,12 +308,13 @@ export default class Psy extends Phaser.GameObjects.Container {
             // calculamos la distancia entre el jugador y el objeto
             const objectDist = Phaser.Math.Distance.Between(this.x, this.y, objects[i].x, objects[i].y);
 
-            if(!objects[i].depth) console.log("no funciona");
-
             if (objectDist < minDist && objects[i].depth > newDepth){ 
-                newDepth = objects[i].depth;
                 intObject = objects[i];
                 minDist = objectDist;
+
+                if (i != 0 && objects[i-1].depth < objects[i].depth) {
+                    newDepth = objects[i].depth;
+                }
             }
         }
 
