@@ -91,7 +91,7 @@ export default class Load extends Phaser.Scene {
         // elementos del juego
         this.load.image("craft", "./assets/images/sprites/map_objects/craft.png");
         this.load.image("room_template", "./assets/images/sprites/UI/craft.png");
-        this.load.image("chest", "./assets/images/placeholders/chest.png");
+        this.load.spritesheet("chests", "./assets/images/sprites/map_objects/chests.png" , { frameWidth: 32, frameHeight: 32 });
         this.load.image("mercadona", "./assets/images/placeholders/mercadona.jpg")
         this.load.image("storageChest", "./assets/images/sprites/map_objects/storage_chest.png");
         this.load.image("bath", "./assets/images/sprites/map_objects/bath.png");

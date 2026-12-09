@@ -214,7 +214,7 @@ export default class Animation extends Phaser.Scene {
         this.surpriseChestsGroup = this.physics.add.group({
             allowGravity: false,
         });
-        let chest1 = new Chest(this, 500, 400 + OFF_Y , "chest", 'WOODEN', this.itemsGroup).setScale(0.25).setDepth(OBJ_DEPTH);
+        let chest1 = new Chest(this, 520, 400 + OFF_Y , "chests", 'WOODEN', this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH);
         this.surpriseChestsGroup.add(chest1);
         
         //Grupo de Phaser para gestionar las físicas de los enemigos
