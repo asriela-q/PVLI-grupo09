@@ -65,8 +65,8 @@ export default class resourceObject extends Phaser.GameObjects.Sprite {
 
         for (let i = 0; i < cantidadDrops; i++) {
             //Esto es para que las piedras no aparezcan todas juntas cuando se dropean
-            let offsetX = Phaser.Math.Between(-100, 100);
-            let offsetY = Phaser.Math.Between(-100, 100);
+            let offsetX = Phaser.Math.Between(-50, 50);
+            let offsetY = Phaser.Math.Between(-50, 50);
 
             let droppedItem = new Item(this.scene, this.x + offsetX, this.y + offsetY, this.itemDropId, this.itemDropId, ITEM_ENCYCLOPEDIA).setScale(0.75);
 
