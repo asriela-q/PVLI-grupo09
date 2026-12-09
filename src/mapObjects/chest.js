@@ -1,15 +1,6 @@
 import Item from "../objectsAndInventory/items.js";
 
 export default class Chest extends Phaser.GameObjects.Sprite {
-
-    // un "enum" con los distintos tiers posibles
-    /* usarlo en otro sitio, aqui no
-    CHEST_TIERS = {
-        WOODEN: 'WOODEN', // tier mas baja
-        IRON: 'IRON', // tier media
-        AURA: 'AURA' // tier mas alta
-    };*/
-
     constructor(scene, x, y, texture, tier, itemGroup){
         super(scene, x, y, texture);
         this.scene.add.existing(this); 

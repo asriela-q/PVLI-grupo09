@@ -10,7 +10,7 @@ export default class credits extends Phaser.Scene {
         creditsbg.setDisplaySize(800, 600);
 
         const text = [
-            'PSY: PURRS & CRAFT',
+            'PSY: PURRS & CRAFTS',
             '',
             'A game developed by Uroboros Studios',
             '',

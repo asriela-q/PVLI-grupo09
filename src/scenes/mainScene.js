@@ -105,7 +105,6 @@ export default class Animation extends Phaser.Scene {
 
         this.spawn = new Phaser.Math.Vector2(this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 +OFF_Y); //coordenadas de la base (sitio de spawn)
         // creacion de elementos del juego:
-        console.log(this.scene.key);
         this.player = new Psy(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 + OFF_Y, "psy", this.psyInventory, this.scene.key).setScale(0.3).setDepth(10);
         this.luzAntorcha = this.add.container(this.player.x, this.player.y);
         this.luzAntorcha.setDepth(150);
@@ -485,7 +484,6 @@ export default class Animation extends Phaser.Scene {
 
         // miramos a ver si todas las rooms son nivel 3
         if (ROOMS_LIST.every(r => r.activeLevel >= 3)) {
-            console.log("Todas las salas han alcanzado el nivel máximo");
             this.scene.launch('end');
             this.scene.pause();
         }

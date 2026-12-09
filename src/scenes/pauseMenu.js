@@ -17,6 +17,7 @@ export default class Animation extends Phaser.Scene {
     }
 
     create() {
+        this.sound.stopByKey('playerWalkSound');
         this.closeMenu = this.input.keyboard.addKey('SPACE');
 
         const { width, height } = this.scale;

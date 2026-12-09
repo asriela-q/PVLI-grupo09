@@ -16,7 +16,6 @@ export default class End extends Phaser.Scene {
     }
 
     create() {
-        console.log("soy gorda");
         const { width, height } = this.scale;
         const panelWidth = width;
 
@@ -101,5 +100,4 @@ export default class End extends Phaser.Scene {
             }
         });
     }
-
 }

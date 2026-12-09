@@ -158,7 +158,6 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
     // método para la gestión de dropear items
     dropItems(){
         const enemyData = this.itemDrops[this.key];
-        console.log(this.key);
         let dataArray = Object.keys(enemyData); // array para poder utilizar la propiedad length pq los json son una mierda y me sale undefined nmo puedo mas, lo q hace el keys es coger los nombres de los objetos dentro del enemigo (los nombres de los items)
 
         let rng = Math.random() * 100;

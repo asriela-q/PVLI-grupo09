@@ -328,7 +328,6 @@ export default class Psy extends Phaser.GameObjects.Container {
     }
 
     addOrbs(num){
-        console.log(num);
         this.auraOrbs += num;
     }
 
@@ -345,10 +344,8 @@ export default class Psy extends Phaser.GameObjects.Container {
         {
             this.currentLife = 0; //Se evita que tomen valores negativos
             this.inventory.unblockInventory();
-            //Si hay que hacer alguna animación/comportamiento de muerte o algo se pone aquí
         }
         this.lifeBar.updateBar(this.currentLife, this.maxLife);
-      
     }
 
     /*
@@ -394,7 +391,7 @@ export default class Psy extends Phaser.GameObjects.Container {
             if(this.scene.enemiesGroup) {
                 this.scene.physics.add.overlap(attackCollider, this.scene.enemiesGroup, (hitbox, enemy)=>{
                     if(enemy.takeDamage) {
-                        let totalAttack = this.playerAttack + this.bonusAttack; //TODO: variar el bonus attack en función de qué arma esté equipada
+                        let totalAttack = this.playerAttack + this.bonusAttack; 
                         enemy.takeDamage(totalAttack);
                         if (!haGolpeado && this.equippedItem) {
                             haGolpeado = true; 
@@ -490,6 +487,7 @@ export default class Psy extends Phaser.GameObjects.Container {
                     slotIndex : slotIndex
                 }
                 this.bonusDefense = itemInfo.bonusDefense;
+                this.scene.sound.play('equipTool', { volume: 0.5 });
             }
             this.updateArmor();
         }
@@ -498,7 +496,6 @@ export default class Psy extends Phaser.GameObjects.Container {
             this.bonusAttack = 0;
         }
     
-        console.log(itemInfo);
         this.updateEquipedItem();
     }
 

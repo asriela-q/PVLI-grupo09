@@ -39,6 +39,7 @@ export default class ArmoryUI extends Phaser.Scene {
     }
 
     create(data) {
+        this.sound.stopByKey('playerWalkSound');
         // variables del constructor, cogen los datos del data q le pasamos
         this.armory = data.armory;
         this.player = data.armory.player;

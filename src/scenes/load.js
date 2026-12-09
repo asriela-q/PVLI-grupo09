@@ -124,9 +124,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("stoneBlock", "./assets/images/sprites/map_objects/stoneBlock.png");
         this.load.image("tree", "./assets/images/placeholders/tree.png");
         this.load.image("tick", "./assets/images/sprites/tick.png");
-        this.load.image("auraOrb", "./assets/images/placeholders/auraOrb.png");
+        //this.load.image("auraOrb", "./assets/images/placeholders/auraOrb.png");
+        this.load.image("auraOrb", "./assets/images/sprites/auraOrb.gif");
         this.load.image("clayBlock", "./assets/images/sprites/map_objects/clayBlock.png");
-
 
         // herramientas
         this.load.image("stone_sword", "./assets/images/sprites/tools/stone_sword.png");

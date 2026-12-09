@@ -7,7 +7,7 @@ const EnemyState = Object.freeze({
 
 });
 export default class Patrol {
-    constructor(enemy, detectDistance=100,leaveDistance=300,patrolPoints=[
+    constructor(enemy, detectDistance = 100, leaveDistance = 300, patrolPoints=[
             { x: 200, y: 300 },
             { x: 500, y: 300 },
             { x: 500, y: 500 },])
@@ -17,7 +17,7 @@ export default class Patrol {
         this.leaveDistance = leaveDistance;
         this.patrolPoints = patrolPoints;
         this.state = EnemyState.PATROL; 
-        this.index=0; //indice para gestionar las posiciones donde debe ir
+        this.index = 0; //indice para gestionar las posiciones donde debe ir
     }
 
     //método que gestiona el movimiento de perseguir el jugador

@@ -6,6 +6,7 @@ export default class openChest extends Phaser.Scene {
     }
 
     create(data) {
+        this.sound.stopByKey('playerWalkSound');
         this.input.mouse.disableContextMenu();
 
         const fullscreenButton = this.add.image(730, 500, 'fullscreen', 0).setOrigin(0, 0).setInteractive().setScale(0.1).setDepth(9999);

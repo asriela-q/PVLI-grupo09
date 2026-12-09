@@ -55,7 +55,6 @@ export default class Inventory {
         const slot = this.slots[slotIndex];
         if (!slot || slot.durability === undefined) return false; //Si devuelve false es que la herramienta no debe destruirse
         slot.durability -= 1;
-        console.log(slot.durability);
         if (slot.durability <= 0) {
             this.slots[slotIndex] = null; //La herramienta se ha destruido    
             return true;

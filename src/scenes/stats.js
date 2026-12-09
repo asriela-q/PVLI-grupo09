@@ -46,7 +46,7 @@ export default class stats extends Phaser.Scene {
         //estadisticas
         const player = this.player;
         const extra = this.add.text(panelWidth / 2, 470, [
-            `Life: ${Math.max(0, (player.currentLife))} / ${player.maxLife}`,
+            `Life: ${Math.max(0, (Math.round(player.currentLife)))} / ${player.maxLife}`,
             `Attack: ${player.playerAttack + player.bonusAttack}`,
             `Defense: ${player.playerDefense + player.bonusDefense}`,
             `Speed: ${player.speed}`,
