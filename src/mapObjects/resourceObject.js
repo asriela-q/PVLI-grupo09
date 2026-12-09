@@ -40,6 +40,7 @@ export default class resourceObject extends Phaser.GameObjects.Sprite {
 
         //Esto es para que no puedas dar más de un golpe en cada frame, por un momento mínimo se desactiva el cuerpo físico
         if (this.hits > 0) {
+            this.hitAnim();
             this.scene.time.delayedCall(200, () => {
                 if (this.body) this.body.enable = true;
             });
@@ -85,5 +86,12 @@ export default class resourceObject extends Phaser.GameObjects.Sprite {
         if (this.body) {
             this.body.enable = true;
         }
+    }
+
+    hitAnim() {
+        this.scene.tweens.killTweensOf(this);
+        const baseX = this.x;
+        // utilizamos lo del yoyo para q cuando termina se repita d manera inversa
+        this.scene.tweens.add({ targets: this, x: baseX + 3, duration: 30, yoyo: true, repeat: 2, onComplete: () => { this.x = baseX; } });
     }
 }
