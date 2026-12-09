@@ -252,51 +252,39 @@ export default class Animation extends Phaser.Scene {
 
         this.resourcesGroup = this.physics.add.group({
             allowGravity: false,
+            immovable: true
         });
       
 
-        //Crea arboles que se pueden tallar a partir de los de tiled
-        this.arbolesTiled.forEach(sprite => {
-            const tree = new Tree(this, sprite.x, sprite.y, sprite.texture.key, this.itemsGroup);
-            this.resourcesGroup.add(tree);
-            tree.body.setSize(50, 30, false).setOffset(0, 86); // zona del tronco 
-            tree.body.setImmovable(true);    
-            tree.setFrame(sprite.frame.name).setDepth(sprite.depth); 
-            this.physics.add.collider(this.player, tree); 
+        const map = this.mapaCiudad;
+
+        // Bloques de recursos
+        const resources = { ironBlock, iceBlock, stoneBlock, clayBlock, hayBlock, cottonFlower };
+        for (const name in resources) {
+            const resource = map.createFromObjects('Recursos', { name: name, classType: resources[name], key: name });
+            this.resourcesGroup.addMultiple(resource);
+        }
+
+        //cambia los sprites de tiled a objetos del mismo tipo con su funcionalidad
+        const convert = (sprites, Clase, ancho, alto) => sprites.forEach(sprite => {
+            const r = new Clase(this, sprite.x, sprite.y, sprite.texture.key); 
+            r.setFrame(sprite.frame.name).setDepth(sprite.depth);
+            this.resourcesGroup.add(r);
+            r.body.setSize(ancho, alto, false).setOffset(0, 86) //pq el spritesheet lo hice demasioado separado
             sprite.destroy();
         });
+        convert(this.arbolesTiled, Tree, 50, 30);
+        convert(this.floresTiled, plants, 30, 30);
 
-        //Bloques de recursos de tiled 
-        const recursos = { ironBlock, iceBlock, stoneBlock, clayBlock, hayBlock, cottonFlower };
-        this.mapaCiudad.getObjectLayer('Recursos').objects.forEach(object => {
-            if (!recursos[object.name]) return;
-            const recurso = new recursos[object.name](this, object.x + object.width / 2, object.y - object.height / 2, object.name, this.itemsGroup);
-            recurso.setDisplaySize(object.width, object.height);
-            this.resourcesGroup.add(recurso);
-            recurso.body.setImmovable(true);
-            recurso.setDepth(10 + recurso.y / 10000);
-            if (object.name !== 'cottonFlower') this.physics.add.collider(this.player, recurso);
+        //Muros rotos
+        map.filterObjects('Colisiones', object => object.name === 'muro_roto').forEach(object => {
+            const muro = new rubbleBlock(this, object.x + object.width / 2, object.y + object.height / 2, '__DEFAULT');
+            muro.setDisplaySize(object.width, object.height);
+            this.resourcesGroup.add(muro);
         });
 
-        //Flores de tiled
-        this.floresTiled.forEach(sprite => {
-            const planta = new plants(this, sprite.x, sprite.y, sprite.texture.key, this.itemsGroup);
-            this.resourcesGroup.add(planta);
-            planta.body.setSize(30, 30, false).setOffset(0, 86); // zona de la flor
-            planta.body.setImmovable(true);
-            planta.setFrame(sprite.frame.name).setDepth(sprite.depth);
-            sprite.destroy();
-        });
-
-        //Muros rotos de tiled
-        this.mapaCiudad.getObjectLayer('Colisiones').objects.filter(object => object.name === 'muro_roto').forEach(object => {
-            const zona = new Phaser.Geom.Rectangle(object.x, object.y, object.width, object.height);
-            const escombro = new rubbleBlock(this, zona.centerX, zona.centerY, '__DEFAULT', this.itemsGroup, null, this.murosLayer, zona);
-            escombro.setDisplaySize(object.width, object.height);
-            this.resourcesGroup.add(escombro);
-            escombro.body.setImmovable(true);
-            this.physics.add.collider(this.player, escombro);
-        });
+        // collider para todos los recursos
+        this.physics.add.collider(this.player, this.resourcesGroup, null, (player, resource) => !resource.traversable);
 
         //MERCADONA
         this.mercadona = new Mercadona(this, 2080, 2560 , "mercadona").setScale(0.1);
@@ -365,7 +353,7 @@ export default class Animation extends Phaser.Scene {
         this.itemsGroup.add(new Item(this, 600, 1100 + OFF_Y, "pan", "pan", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 50, 1000 + OFF_Y, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 130, 1150 + OFF_Y, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        this.itemsGroup.add(new Item(this, 800, 1100 + OFF_Y, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(0.2));
+        this.itemsGroup.add(new Item(this, 800, 1100 + OFF_Y, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 + OFF_Y, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(0.10));
 
         //Mira si el jugador ha colisionado con un objeto
@@ -409,7 +397,6 @@ export default class Animation extends Phaser.Scene {
         map.addTilesetImage('Background_Snow_TileSet', 'bgSnow'),
         map.addTilesetImage('Snow_On-Top_TileSet', 'snowTop'),
         map.addTilesetImage('Water_TileSet', 'agua'),
-        map.addTilesetImage('Cascada', 'cascada'),
         map.addTilesetImage('Montana', 'montana'),
         map.addTilesetImage('Objetos_Veneno', 'Venom'),
         map.addTilesetImage('Veneno_TileSet', 'VenomTile'),
@@ -426,7 +413,6 @@ export default class Animation extends Phaser.Scene {
         this.montanaLayer = map.createLayer('Terreno/Montana', tilesets);
         this.aguaLayer = map.createLayer('Terreno/Agua', tilesets);
         this.venenoLayer = map.createLayer('Terreno/Veneno', tilesets);
-        this.cascadaLayer = map.createLayer('Terreno/Cascada', tilesets);
         this.bordesLayer = map.createLayer('Terreno/Suelo_bordes', tilesets);
         this.callesLayer = map.createLayer('Terreno/Calles', tilesets);
         this.interioresLayer = map.createLayer('Terreno/Interiores', tilesets);
@@ -450,49 +436,34 @@ export default class Animation extends Phaser.Scene {
         // objetos de Tiled
         const decor = map.createFromObjects('Decoracion_suelo', {});
         const decorObjs = map.getObjectLayer('Decoracion_suelo').objects;
-        this.floresTiled = decor.filter((sprite, i) => /^Flowers?_/.test(decorObjs[i].type));
+        this.floresTiled = decor.filter((s, i) => decorObjs[i].type.startsWith('Flower'));
 
         map.createFromObjects('Fachadas', {});
-        const objetos = map.createFromObjects('Objetos', {});
 
+        const objetos = map.createFromObjects('Objetos', {});
         objetos.forEach(object => object.setDepth(10 + object.y / 10000));
-        //guarda los objetos de la capa arboles
         this.arbolesTiled = objetos.filter(object => object.name === 'arbol');
 
-        // colisiones de Tiled
+        // colisiones de Tiled 
         this.colisiones = this.physics.add.staticGroup();
-        map.getObjectLayer('Colisiones').objects.forEach(collision => {
-            if (collision.name === 'arbol') return; // ignorar el collider del arbol
-            if (collision.name === 'muro_roto') return; 
-            this.colisiones.add(this.add.rectangle(collision.x + collision.width / 2, collision.y + collision.height / 2, collision.width, collision.height));
-        });
+        map.filterObjects('Colisiones', object => object.name !== 'arbol' && object.name !== 'muro_roto').forEach(object => this.colisiones.add(this.add.rectangle(object.x + object.width / 2, object.y + object.height / 2, object.width, object.height)));
         this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 
-
-        // animación de la cascada 
-        const ts = map.getTileset('Cascada');
-        const animados = [];
-        this.cascadaLayer.forEachTile(tile => {
-        const datos = ts.tileData[tile.index - ts.firstgid];
-        if (datos && datos.animation) {
-            animados.push({ tile, frames: datos.animation.map(f => f.tileid + ts.firstgid), paso: 0 });
-        }
+        // animación de la cascada
+        this.anims.create({
+            key: 'cascada',
+            frames: this.anims.generateFrameNumbers('cascada'),
+            frameRate: 9,
+            repeat: -1
         });
-        this.time.addEvent({ delay: 110, loop: true, callback: () => {
-            animados.forEach(frame => {
-                frame.paso = (frame.paso + 1) % frame.frames.length;
-                frame.tile.index = frame.frames[frame.paso];
-            });
-        }});
-
+        this.add.sprite(3168, 2592, 'cascada').setOrigin(0, 0).play('cascada');
 
         //animacion burbuja
-         this.anims.create({ key: 'burbuja', frames: this.anims.generateFrameNumbers('burbuja'), frameRate: 7, repeat: -1, repeatDelay: 1500 });
+        this.anims.create({ key: 'burbuja', frames: this.anims.generateFrameNumbers('burbuja'), frameRate: 7, repeat: -1, repeatDelay: 1500 });
         const primerVeneno = map.getTileset('Veneno_TileSet').firstgid;
         this.venenoLayer.forEachTile(tile => {
             if (tile.index === primerVeneno + 68 || tile.index === primerVeneno + 69) {
-                this.add.sprite(tile.getCenterX(), tile.getCenterY(), 'burbuja').setDepth(1)
-                .play({ key: 'burbuja', delay: Phaser.Math.Between(0, 1500) });
+                this.add.sprite(tile.getCenterX(), tile.getCenterY(), 'burbuja').setDepth(1).play({ key: 'burbuja', delay: Phaser.Math.Between(0, 1500) });
             }
         });
     }
@@ -556,15 +527,7 @@ export default class Animation extends Phaser.Scene {
             this.player.flashTint(0x44cc44, 300, 400);
         }
 
-        // if (InVenom)
-        // {
-        //     const spriteUp =this.player - this.player.displayOriginY *this.player.scaleY; // borde arriba sprite
-        //     const spriteHeight = (this.player.body.bottom - SINK - spriteUp) / this.player.scaleY;// alto que se ve 
-        //     this.player.setCrop(0, 0, this.player.frame.width, spriteHeight);
-        // // } else if (this.player.isCropped) {
-        // //     this.player.setCrop();
-        // // }
-        // }
+       
     }   
     
 

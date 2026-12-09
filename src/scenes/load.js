@@ -150,7 +150,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("ice_armor", "./assets/images/sprites/tools/ice_armor.png");
         this.load.image("metal_armor", "./assets/images/sprites/tools/metal_armor.png");
         this.load.image("iron_armor", "./assets/images/sprites/tools/iron_armor.png");
-        
+        this.load.image("cockroach_armor", "./assets/images/sprites/tools/cockroach_armor.png");
+
         // ingredientes (comida)
         this.load.image("apple", "./assets/images/sprites/food/apple.png");
         this.load.image("cereal", "./assets/images/sprites/food/cereal.png");
@@ -316,7 +317,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("snowTop",  "assets/mapa/tilesets/Snow_On-Top_TileSet.png");
         this.load.image("fence", "assets/mapa/tilesets/Iron-Fence_TileSet.png");
         this.load.image("agua", "assets/mapa/tilesets/Water_TileSet.png");
-        this.load.image("cascada", "assets/mapa/tilesets/Cascada.png");
+        this.load.spritesheet('cascada', 'assets/mapa/tilesets/Cascada.png', { frameWidth: 256, frameHeight: 160 });        
         this.load.image("montana", "assets/mapa/tilesets/Montana.png");
         this.load.image("VenomTile", "assets/mapa/tilesets/Veneno_TileSet.png");
         this.load.image("MutedTile", "assets/mapa/tilesets/Background_Muted_TileSet.png");

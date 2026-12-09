@@ -356,7 +356,7 @@ export default class Psy extends Phaser.GameObjects.Container {
     attack(){
         if (this.isPerformingAction) return;
 
-         const alcance = 30;
+        const alcance = 30;
         const ancho = 60;
         const alto = 40;
         let posAttackX = this.x, posAttackY = this.y, colliderHeight = ancho, colliderWidth = alto; 

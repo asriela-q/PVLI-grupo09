@@ -5,10 +5,9 @@ Clase padre que sirve como base para todos los objetos de los cuales conseguir m
 import Item from "../objectsAndInventory/items.js"
 
 export default class resourceObject extends Phaser.GameObjects.Sprite {
-    constructor(scene, x, y, texture, itemGroup, requiredTool, itemDropId, hits = 3){
+    constructor(scene, x, y, texture, itemGroup = scene.itemsGroup, requiredTool, itemDropId, hits = 3){
         super(scene, x, y, texture);
         this.scene.add.existing(this);
-        this.scene.physics.add.existing(this);
 
         this.group = itemGroup;
         this.itemDropId = itemDropId;
