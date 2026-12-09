@@ -173,7 +173,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("storage_room", "./assets/images/sprites/map_objects/storage_room.png");
         this.load.image("storage_roomlvl2", "./assets/images/sprites/map_objects/storage_roomlvl2.png");
         this.load.image("storage_roomlvl3", "./assets/images/sprites/map_objects/storage_roomlvl3.png");
-        this.load.image("armory", "./assets/images/placeholders/armory.jpg");
+        this.load.image("armory", "./assets/images/sprites/map_objects/armory.png");
+        this.load.image("armorylvl2", "./assets/images/sprites/map_objects/armorylvl2.png");
+        this.load.image("armorylvl3", "./assets/images/sprites/map_objects/armorylvl3.png");
 
         //UI
         this.load.image("life", "./assets/images/sprites/UI/life.png");

@@ -7,6 +7,8 @@ const FONT = "pixelFont"; // letra
 const SQUARE_SCALE = 2.3;
 const SQUARE_DISTANCE = 110;
 const VISIBLE_HEIGHT = 570;
+const OBJECT_SCALE = 1.7;
+const ROOM_SCALE = 0.65;
 
 export default class Animation extends Phaser.Scene {
 
@@ -79,10 +81,8 @@ export default class Animation extends Phaser.Scene {
         this.recipesContainer.setMask(this.recipesMask);
 
         let cont = 20;
-        console.log(Object.keys(RECIPES_LIST).length);
         for(let i = 0; i < Object.keys(RECIPES_LIST).length; i++) {
             const recipe = RECIPES_LIST.find(r => r.number === i);
-            console.log(recipe);
             if(recipe.unlocked) {
                 // se renderiza el cuadrado de la receta
                 if (recipe.craftable) {
@@ -103,18 +103,21 @@ export default class Animation extends Phaser.Scene {
         this.renderInventory(cont);
     }
 
-    renderRecipe(recipe, cont) {
+    renderRecipe(recipe, cont, isRoom = false) {
         // se renderiza la imagen del objeto de la receta
-        let object = this.add.image(25, cont + 5, recipe.object).setOrigin(0, 0);
-        object.setScale(0.1);
+        let scale = OBJECT_SCALE;
+        let object = recipe.object;
+        if (isRoom) {
+            scale = ROOM_SCALE;
+            object = recipe.object + "lvl3";
+        }
+        object = this.add.image(25, cont + 5, object).setOrigin(0, 0).setScale(scale);
         // se renderizan los objetos necesarios para la receta
         // nota: esto esta floperisimo pero genuinamente no se como hacerlo de otra manera pq con un array no me lee el dato no se por que
-        let ingredient1 = this.add.image(125, cont + 5, recipe.ing1).setOrigin(0, 0);
-        ingredient1.setScale(0.1);
-        let num1 = this.add.text(195, cont + 75, recipe.quant1, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
-        let ingredient2 = this.add.image(225, cont + 5, recipe.ing2).setOrigin(0, 0);
-        ingredient2.setScale(0.1);
-        let num2 = this.add.text(295, cont + 75, recipe.quant2, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
+        let ingredient1 = this.add.image(125, cont + 5, recipe.ing1).setOrigin(0, 0).setScale(OBJECT_SCALE);
+        let num1 = this.add.text(195, cont + 70, recipe.quant1, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
+        let ingredient2 = this.add.image(200, cont + 5, recipe.ing2).setOrigin(0, 0).setScale(OBJECT_SCALE);
+        let num2 = this.add.text(270, cont + 70, recipe.quant2, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
         this.recipesContainer.add([object, ingredient1, ingredient2, num1, num2]);
     }
 
@@ -125,10 +128,8 @@ export default class Animation extends Phaser.Scene {
     }
 
     checkAvaibleCrafts() {
-        console.log(Object.keys(RECIPES_LIST).length);
         for(let i = 0; i < Object.keys(RECIPES_LIST).length; i++) {
             const recipe = RECIPES_LIST.find(r => r.number === i);
-            console.log(recipe);
             if(this.inventory.checkInventory(recipe.ing1) >= recipe.quant1 &&
                this.inventory.checkInventory(recipe.ing2) >= recipe.quant2) {
                 recipe.craftable = true;
@@ -146,10 +147,8 @@ export default class Animation extends Phaser.Scene {
         bg.setDisplaySize(800, 600);
 
         let cont = 20;
-        console.log(Object.keys(ROOMS_LIST).length);
         for(let i = 0; i < Object.keys(ROOMS_LIST).length; i++) {
             const room = ROOMS_LIST.find(r => r.number === i);
-            console.log(room);
             if(room.unlocked  && room.activeLevel === 0) {
                 // se renderiza el cuadrado de la receta
                 if (room.craftable) {
@@ -163,7 +162,7 @@ export default class Animation extends Phaser.Scene {
                     square.setScale(SQUARE_SCALE);
                     this.recipesContainer.add(square);
                 }
-                this.renderRecipe(room, cont);
+                this.renderRecipe(room, cont, true);
                 cont = cont + SQUARE_DISTANCE;
             }
         }
@@ -190,10 +189,8 @@ export default class Animation extends Phaser.Scene {
         bg.setDisplaySize(800, 600);
 
         let cont = 20;  // ESTO ESTA SIN CAMBIAR
-        console.log(Object.keys(COOKING_LIST).length);
         for (let i = 0; i < Object.keys(COOKING_LIST).length; i++) {
             const recipe = COOKING_LIST.find(r => r.number === i);
-            console.log(recipe);
             if(recipe.unlocked) {
                 // se renderiza el cuadrado de la receta
                 if (recipe.craftable) {
@@ -231,7 +228,6 @@ export default class Animation extends Phaser.Scene {
     upgradeRoom(roomId, currentRoom) {
         let bg = this.add.image(0, 0, "lvlupbg").setOrigin(0,0);
         bg.setDisplaySize(800, 600);
-        console.log(roomId);
         var ing1; var ing2; var quant1; var quant2;
         const room = ROOMS_LIST.find(r => r.object === roomId);
         if (!room || room.activeLevel >= 3) {
@@ -287,7 +283,6 @@ export default class Animation extends Phaser.Scene {
             const hasSpace = this.inventory.hasSpaceFor(recipe.object) || freeSlot1 || freeSlot2;
             if (!hasSpace) {
                 this.showFullInventoryMessage();
-                console.log("Inventario lleno, no se puede craftear");
                 return; //Salimos sin gastar materiales 
             }
         }
@@ -295,11 +290,9 @@ export default class Animation extends Phaser.Scene {
         if (recipe.craftable) {
             for(let i = 0; i < recipe.quant1; i++) {
                 this.inventory.removeItem(recipe.ing1);
-                console.log(recipe.ing1 + "removed");
             }
             for(let i = 0; i < recipe.quant2; i++) {
                 this.inventory.removeItem(recipe.ing2);
-                console.log(recipe.ing2 + "removed");
             }
             if (isRoom) {
                 this.sound.play('buildingRoom', { volume: 0.5 });
@@ -335,8 +328,9 @@ export default class Animation extends Phaser.Scene {
         
         this.sound.play('buildingRoom', { volume: 0.5 });
         this.closeUI();
+
+        // cuando las salas alcancen nivel maximo
         if (ROOMS_LIST.every(r => r.activeLevel >= 3)) {
-            console.log("Todas las salas han alcanzado el nivel máximo");
             this.scene.pause();
             this.scene.launch('end');
         }

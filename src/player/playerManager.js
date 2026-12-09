@@ -9,7 +9,7 @@ import Camera from "./camera.js";
 export const RUN_SPEED = 400; // velocidad al correr
 export const WALK_SPEED = 200; // velocidad al caminar
 
-const INTERACT_RANGE = 160; // rango para interactuar con objetos
+const INTERACT_RANGE = 80; // rango para interactuar con objetos
 
 // constantes de estamina:
 const RECOVERY_CD = 1.5; // segundos de espera antes de recuperar estamina tras dejar de correr
