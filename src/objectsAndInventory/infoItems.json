@@ -333,6 +333,55 @@
         "foodPoints": 50,
         "type": "food" 
     },
+    "energy_bar" : {
+        "name": "energy_bar", 
+        "texture": "energy_bar",
+        "stackable": false, 
+        "foodPoints": 30,
+        "type": "food" 
+    },
+    "vegan_sandwich" : {
+        "name": "vegan_sandwich", 
+        "texture": "vegan_sandwich",
+        "stackable": false, 
+        "foodPoints": 40,
+        "type": "food" 
+    },
+    "macedonia" : {
+        "name": "macedonia", 
+        "texture": "macedonia",
+        "stackable": false, 
+        "foodPoints": 20,
+        "type": "food" 
+    },
+    "escalope" : {
+        "name": "escalope", 
+        "texture": "escalope",
+        "stackable": false, 
+        "foodPoints": 50,
+        "type": "food" 
+    },
+    "whole_wheat_bread" : {
+        "name": "whole_wheat_bread", 
+        "texture": "whole_wheat_bread",
+        "stackable": false, 
+        "foodPoints": 30,
+        "type": "food" 
+    },
+    "pineapple_juice" : {
+        "name": "pineapple_juice", 
+        "texture": "pineapple_juice",
+        "stackable": false, 
+        "foodPoints": 10,
+        "type": "food" 
+    },
+    "sandwich" : {
+        "name": "sandwich", 
+        "texture": "sandwich",
+        "stackable": false, 
+        "foodPoints": 40,
+        "type": "food" 
+    },
     "bathtub" : {
         "name": "Bathtub", 
         "texture": "bathtub",

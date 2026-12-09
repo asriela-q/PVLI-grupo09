@@ -454,6 +454,8 @@ export default class Psy extends Phaser.GameObjects.Container {
     updateEquipedItem() {
         if (this.equippedItem) {
             this.equipedItem.setTexture(this.equippedItem.id);
+            this.equipedItem.displayHeight = 120;
+            this.equipedItem.scaleX = this.equipedItem.scaleY;
             this.equipedItem.setVisible(true);
         } 
         else {

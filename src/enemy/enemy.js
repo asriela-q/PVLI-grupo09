@@ -67,10 +67,10 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
     {
         if (!this.canAttack() || this.attacking) return;
 
+        if (!this.attackAnim) {
         this.player.takeDamage(this.damage);
-
-        // solo hace daño si no tiene animacion
-        if (!this.attackAnim) return;
+        return;
+        }
 
         // dirección hacia el jugador
         const dx = this.player.x - this.x;

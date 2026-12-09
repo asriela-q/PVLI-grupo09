@@ -133,27 +133,34 @@ var RECIPES_LIST = [
         craftable: false,
         numIngredients: 2,
         ing1: 'metal',
-        quant1: 10
+        quant1: 10,
+        ing2: 'animal_skin',
+        quant2: 3,
+
     },
     {
         //->Armadura de hierro: 10 de hierro
-        object: 'metal_armor',
+        object: 'iron_armor',
         number: 11,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
         ing1: 'iron',
-        quant1: 10
+        quant1: 10,
+        ing2: 'animal_skin',
+        quant2: 3
     },
     {
         //->Armadura de hielo: 10 de hielo
-        object: 'metal_armor',
+        object: 'ice_armor',
         number: 12,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
         ing1: 'ice',
-        quant1: 10
+        quant1: 10,
+        ing2: 'animal_skin',
+        quant2: 3
     },
     {
         //->Pico de hierro: 4 madera, 3 hierro.

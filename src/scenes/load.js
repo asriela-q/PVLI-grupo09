@@ -131,6 +131,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("tree", "./assets/images/placeholders/tree.png");
         this.load.image("tick", "./assets/images/sprites/tick.png");
         this.load.image("auraOrb", "./assets/images/sprites/auraOrb.gif");
+        this.load.image("ceramic", "./assets/images/sprites/materials/ceramic.png");
+        this.load.image("pillow", "./assets/images/sprites/materials/pillow.png");
 
         // herramientas
         this.load.image("stone_sword", "./assets/images/sprites/tools/stone_sword.png");
@@ -145,17 +147,30 @@ export default class Load extends Phaser.Scene {
         this.load.image("iron_armor", "./assets/images/sprites/tools/iron_armor.png");
         this.load.image("bucket", "./assets/images/sprites/tools/bucket.png");
         this.load.image("water_bucket", "./assets/images/sprites/tools/waterBucket.png");
-
+        this.load.image("ice_armor", "./assets/images/sprites/tools/ice_armor.png");
+        this.load.image("metal_armor", "./assets/images/sprites/tools/metal_armor.png");
+        this.load.image("iron_armor", "./assets/images/sprites/tools/iron_armor.png");
+        
         // ingredientes (comida)
         this.load.image("apple", "./assets/images/sprites/food/apple.png");
-        this.load.image("cereal", "./assets/images/placeholders/cereal.jpg");
+        this.load.image("cereal", "./assets/images/sprites/food/cereal.png");
         this.load.image("pineapple", "./assets/images/sprites/food/pineapple.png");
         this.load.image("candy", "./assets/images/sprites/food/candy.png");
-        this.load.image("pepper", "./assets/images/placeholders/pepper.jpg");
+        this.load.image("pepper", "./assets/images/sprites/food/pepper.png");
+        this.load.image("bread", "./assets/images/sprites/food/bread.png");
 
         // platos (comida)
         this.load.image("caramelized_apple", "./assets/images/sprites/food/caramelized_apple.png");
         this.load.image("bistec", "./assets/images/sprites/food/bistec.png");
+        this.load.image("bread", "./assets/images/sprites/food/bread.png");
+        this.load.image("energy_bar", "./assets/images/sprites/food/energy_bar.png");
+        this.load.image("escalope", "./assets/images/sprites/food/escalope.png");
+        this.load.image("macedonia", "./assets/images/sprites/food/macedonia.png");
+        this.load.image("pineapple_juice", "./assets/images/sprites/food/pineappleJuice.png");
+        this.load.image("sandwich", "./assets/images/sprites/food/sandwich.png");
+        this.load.image("vegan_sandwich", "./assets/images/sprites/food/vegan_sandwich.png");
+        this.load.image("whole_wheat_bread", "./assets/images/sprites/food/whole_wheat_bread.png");
+
 
         // habitaciones
         this.load.image("kitchen", "./assets/images/sprites/map_objects/kitchen.png");
