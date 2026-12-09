@@ -706,9 +706,9 @@ export default class Animation extends Phaser.Scene {
                 this.box.destroy(); 
                 this.box = null;
             }
-            let bedroom = new Room(this, posX, posY, "bedroom", this.psyInventory, "bedroom").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
+            const bedroom = new Room(this, posX, posY, "bedroom", this.psyInventory, "bedroom").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
             this.interactGroup.add(bedroom);
-            let bed = new Bed(this, posX + 60, posY + 30, "bed", this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
+            const bed = new Bed(this, posX + 60, posY + 30, "bed", this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
             this.interactGroup.add(bed);
         }
         else if (room == "storage_room") {
@@ -727,14 +727,13 @@ export default class Animation extends Phaser.Scene {
         else if (room === "workshop") {
             const workshop = new Room(this, posX, posY, "workshop", this.psyInventory, "workshop").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
             this.interactGroup.add(workshop);
-            let craftingTable = new Craft(this, posX + 25, posY - 20, "craft", this.psyInventory).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH).setScale(0.15);
-            craftingTable.on("pointerdown", () => craftingTable.activateCrafting());
+            const craftingTable = new Craft(this, posX + 25, posY + 25, "craft", this.psyInventory).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
             this.interactGroup.add(craftingTable);
         }
         else if (room === "armory") {
             const armory = new Room(this, posX, posY, "armory", this.psyInventory, "armory").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
             this.interactGroup.add(armory);
-            let anvil = new Anvil(this, posX + 30, posY - 20, "anvil", this.player, this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
+            const anvil = new Anvil(this, posX + 30, posY - 20, "anvil", this.player, this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
             this.interactGroup.add(anvil);
         }
     }

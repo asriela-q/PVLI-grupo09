@@ -73,9 +73,7 @@ export default class Load extends Phaser.Scene {
 
         // TODAS LAS IMAGENES A CARGAR
         // backgrounds
-        //this.load.image("bg", "./assets/images/placeholders/bg.jpg");
         this.load.image("bg", "./assets/images/sprites/UI/bg.jpg");
-        //this.load.image("creditsbg", "./assets/images/placeholders/creditsbg.jpg");
         this.load.image("creditsbg", "./assets/images/sprites/UI/creditsbg.jpg");
 
         // interfaz
@@ -85,15 +83,13 @@ export default class Load extends Phaser.Scene {
         this.load.image("controlsButton", "./assets/images/placeholders/controlsButton.jpg");
         this.load.image("dayWheel", "./assets/images/sprites/UI/wheel.png");
         this.load.image("arrow", "./assets/images/sprites/UI/arrow.png");
-        //this.load.image("deathStone", "./assets/images/placeholders/deathStone.jpg");
         this.load.image("deathStone", "./assets/images/sprites/map_objects/deathStone.png");
         this.load.image("bgPause", "./assets/images/placeholders/bg.jpg");
         this.load.image("bgStat", "./assets/images/sprites/UI/bg.png");
         this.load.image("buttonPause", "./assets/images/placeholders/button.jpg");
 
         // elementos del juego
-        this.load.image("craft", "./assets/images/placeholders/craft.jpg");
-        //this.load.image("room_template", "./assets/images/placeholders/room_template.jpg");
+        this.load.image("craft", "./assets/images/sprites/map_objects/craft.png");
         this.load.image("room_template", "./assets/images/sprites/UI/craft.png");
         this.load.image("chest", "./assets/images/placeholders/chest.png");
         this.load.image("mercadona", "./assets/images/placeholders/mercadona.jpg")
@@ -108,17 +104,12 @@ export default class Load extends Phaser.Scene {
 
         // interfaz de crafting (tanto objetos como salas)
         this.load.image("craftbg", "./assets/images/placeholders/craftbg.jpg");
-        //this.load.image("roombg", "./assets/images/placeholders/roombg.jpg");
         this.load.image("roombg", "./assets/images/sprites/UI/roombg.jpg");
-        //this.load.image("cookingbg", "./assets/images/placeholders/cookingbg.jpg");
         this.load.image("cookingbg", "./assets/images/sprites/UI/cookingBg.jpg");
-        //this.load.image("lvlupbg", "./assets/images/placeholders/lvlupbg.jpg");
         this.load.image("lvlupbg", "./assets/images/sprites/UI/lvlupbg.jpg");
         this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");
         this.load.image("green", "./assets/images/sprites/UI/craftUI/green.png");
-        //this.load.image("storageRoomBg", "./assets/images/placeholders/storageRoomBg.jpg");
         this.load.image("storageRoomBg", "./assets/images/sprites/UI/storageRoomBg.jpg");
-        //this.load.image("armoryCraftBg", "/assets/images/placeholders/armoryCraftfondo.jpg");
         this.load.image("armoryCraftBg", "/assets/images/sprites/UI/armoryCraftfondo.jpg");
 
         // objetos
@@ -140,7 +131,6 @@ export default class Load extends Phaser.Scene {
         this.load.image("stoneBlock", "./assets/images/sprites/map_objects/stoneBlock.png");
         this.load.image("tree", "./assets/images/placeholders/tree.png");
         this.load.image("tick", "./assets/images/sprites/tick.png");
-        //this.load.image("auraOrb", "./assets/images/placeholders/auraOrb.png");
         this.load.image("auraOrb", "./assets/images/sprites/auraOrb.gif");
         this.load.image("clayBlock", "./assets/images/sprites/map_objects/clayBlock.png");
 
@@ -172,7 +162,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("bedroom", "./assets/images/sprites/map_objects/bedroom.png");
         this.load.image("bedroomlvl2", "./assets/images/sprites/map_objects/bedroomlvl2.png");
         this.load.image("bedroomlvl3", "./assets/images/sprites/map_objects/bedroomlvl3.png");
-        this.load.image("workshop", "./assets/images/placeholders/workshop.png");
+        this.load.image("workshop", "./assets/images/sprites/map_objects/workshop.png");
+        this.load.image("workshoplvl2", "./assets/images/sprites/map_objects/workshoplvl2.png");
+        this.load.image("workshoplvl3", "./assets/images/sprites/map_objects/workshoplvl3.png");
         this.load.image("bathroom", "./assets/images/sprites/map_objects/bathroom.png");
         this.load.image("bathroomlvl2", "./assets/images/sprites/map_objects/bathroomlvl2.png");
         this.load.image("bathroomlvl3", "./assets/images/sprites/map_objects/bathroomlvl3.png");
