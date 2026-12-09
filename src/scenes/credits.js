@@ -1,3 +1,6 @@
+const FONT = 'PixelFont';
+const FONT_SIZE = '28px';
+
 export default class credits extends Phaser.Scene {
     constructor() {
         super({key: "credits"});
@@ -30,8 +33,8 @@ export default class credits extends Phaser.Scene {
 
         // formato del texto (yo he puesto un poco lo que me ha parecido pero se puede cambiar)
         const format = this.add.text(width / 2, height + 50, text.join('\n'), {
-            fontFamily: 'Arial',
-            fontSize: '28px',
+            fontFamily: FONT,
+            fontSize: FONT_SIZE,
             color: '#ffffff',
             align: 'center',
             lineSpacing: 12
@@ -52,7 +55,7 @@ export default class credits extends Phaser.Scene {
 
         // esto es el texto de "Q to leave" (cuando pongamos un fondo serio hay que ver que se vea pq con la mierda que he puesto yo no se ve yo memeo)
         this.add.text(width - 10, height - 10, 'Q to leave', {
-            fontFamily: 'Arial',
+            fontFamily: FONT,
             fontSize: '14px',
             color: '#ffffff'
         }).setOrigin(1, 1);

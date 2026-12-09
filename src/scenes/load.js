@@ -4,6 +4,8 @@ export default class Load extends Phaser.Scene {
     }
 
     preload() {
+        this.load.font("pixelFont", "./assets/fonts/pixelFont-7-8x14-sproutLands.ttf"); // cargamos la font 1o para q se cambie en los textos
+
         var progressBar = this.add.graphics();
         var progressBox = this.add.graphics();
         progressBox.fillStyle(0x222222, 0.8);
@@ -16,34 +18,47 @@ export default class Load extends Phaser.Scene {
             y: height / 2 - 50,
             text: 'Loading...',
             style: {
-                font: '20px monospace',
+                font: '18px pixelFont',
                 fill: '#ffffff'
             }
         });
         loadingText.setOrigin(0.5, 0.5);
+        loadingText.setVisible(false);
             
          var percentText = this.make.text({
             x: width / 2,
             y: height / 2 - 5,
             text: '0%',
             style: {
-                font: '18px monospace',
+                font: '18px pixelFont',
                 fill: '#ffffff'
             }
         });
         percentText.setOrigin(0.5, 0.5);
-            
+        percentText.setVisible(false);
+
         var assetText = this.make.text({
             x: width / 2,
             y: height / 2 + 50,
             text: '',
             style: {
-                font: '18px monospace',
+                font: '18px pixelFont',
                 fill: '#ffffff'
             }
         });
         assetText.setOrigin(0.5, 0.5);
-            
+        assetText.setVisible(false);
+    
+        // esto hace q cuando termine de cargarse la font, haga un update al estilo de los textos para q se ponga bien (pq x alguna razon el texto de loading no se cambia bien la font aunque la cargue primero)
+        this.load.once('filecomplete-font-pixelFont', () => {
+            [loadingText, percentText, assetText].forEach(t => t.style.update(true));
+            // volvemos a hacer los textos visibles cargados con la nueva font
+            loadingText.setVisible(true);
+            percentText.setVisible(true);
+            assetText.setVisible(true);
+
+        });
+
         this.load.on('progress', function (value) {
             percentText.setText(parseInt(value * 100) + '%');
             progressBar.clear();
@@ -55,6 +70,7 @@ export default class Load extends Phaser.Scene {
             assetText.setText('Loading asset: ' + file.key);
         });
         
+
         // TODAS LAS IMAGENES A CARGAR
         // backgrounds
         //this.load.image("bg", "./assets/images/placeholders/bg.jpg");
@@ -230,7 +246,7 @@ export default class Load extends Phaser.Scene {
         });
 
         // cargar fonts
-        this.load.font("pixelFont", "./assets/fonts/pixelFont-7-8x14-sproutLands.ttf");
+        //this.load.font("pixelFont", "./assets/fonts/pixelFont-7-8x14-sproutLands.ttf");
 
         //Cargar json
         this.load.json("infoItems", "./src/objectsAndInventory/infoItems.json");
