@@ -232,6 +232,7 @@
         "texture": "cereal",
         "stackable": true, 
         "maxStack": 15, 
+        "foodPoints": 5,
         "type": "food" 
     },
     "pineapple" : {
@@ -322,6 +323,7 @@
         "name": "Bread", 
         "texture": "bread",
         "stackable": false, 
+        "foodPoints": 10,
         "type": "food" 
     },
     "Bistec" : {

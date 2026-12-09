@@ -158,9 +158,10 @@ export default class Inventory {
     /*
     Método que construye la cuadrícula del inventario y maneja los clics a los objeyos que se encuentran en él
     */
-    renderInventory(scene, container, player, scale) {
+    renderInventory(scene, container, player, scale, eatenFood = false) {
         //Sirve para que se actualice mientras se renderiza el inventario
-        container.removeAll(true);
+        if (!eatenFood)
+            container.removeAll(true);
 
         const bg = scene.add.rectangle(0, 0, 425, 425, 0x000000, 1).setOrigin(0).setScale(0.53 * scale);
         container.add(bg);
@@ -194,11 +195,11 @@ export default class Inventory {
                     const itemInfo = this.ITEM_ENCYCLOPEDIA[item.id];
 
                     if (itemInfo.type === "food") { //Si el objeto es comida se consume 
-                    const puntosComida = itemInfo.foodPoints; 
-                    scene.stats.increaseHunger(puntosComida); 
-                    //Quitamos 1 del alimento comido y se actualiza el inventario
-                    this.removeItemBySlot(i, 1);
-                    this.renderInventory(scene, container, player);
+                        const puntosComida = itemInfo.foodPoints; 
+                        scene.stats.increaseHunger(puntosComida); 
+                        //Quitamos 1 del alimento comido y se actualiza el inventario
+                        this.removeItemBySlot(i, 1);
+                        this.renderInventory(scene, container, player, scale, true);
                     } else if (player) {
                         player.equipItemFromInventory(item.id, i); //Equipar un objeto
                     }

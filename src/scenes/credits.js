@@ -78,7 +78,7 @@ export default class credits extends Phaser.Scene {
             color: '#ffffff'
         }).setOrigin(1, 1);
 
-        const fullscreenButton = this.add.image(730, 500, 'fullscreen', 0).setOrigin(0, 0).setInteractive().setScale(0.1);
+        const fullscreenButton = this.add.image(730, 500, 'fullscreen', 0).setOrigin(0, 0).setInteractive();
 
         fullscreenButton.on('pointerdown', () => {
             if (this.scale.isFullscreen) {
