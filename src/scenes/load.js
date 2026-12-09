@@ -100,7 +100,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("storageChest", "./assets/images/placeholders/storageChestClosed.jpg");
         this.load.image("bath", "./assets/images/sprites/map_objects/bath.png");
         this.load.image("bath_full", "./assets/images/sprites/map_objects/bath_full.png");
-        this.load.image("bed", "./assets/images/placeholders/bed.jpg");
+        this.load.image("bed", "./assets/images/sprites/map_objects/bed.png");
         this.load.image("anvil", "./assets/images/sprites/materials/anvil.png");
         this.load.spritesheet("cofre",  "assets/images/sprites/map_objects/cofreSprite.png" , { frameWidth: 64, frameHeight: 64 });
         this.load.image("grill", "./assets/images/sprites/map_objects/grill.png");
@@ -169,7 +169,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("kitchen", "./assets/images/sprites/map_objects/kitchen.png");
         this.load.image("kitchenlvl2", "./assets/images/sprites/map_objects/kitchenlvl2.png");
         this.load.image("kitchenlvl3", "./assets/images/sprites/map_objects/kitchenlvl3.png");
-        this.load.image("bedroom", "./assets/images/placeholders/bedroom.jpg");
+        this.load.image("bedroom", "./assets/images/sprites/map_objects/bedroom.png");
+        this.load.image("bedroomlvl2", "./assets/images/sprites/map_objects/bedroomlvl2.png");
+        this.load.image("bedroomlvl3", "./assets/images/sprites/map_objects/bedroomlvl3.png");
         this.load.image("workshop", "./assets/images/placeholders/workshop.png");
         this.load.image("bathroom", "./assets/images/sprites/map_objects/bathroom.png");
         this.load.image("bathroomlvl2", "./assets/images/sprites/map_objects/bathroomlvl2.png");

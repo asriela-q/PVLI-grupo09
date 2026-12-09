@@ -300,12 +300,16 @@ export default class Animation extends Phaser.Scene {
         this.itemsGroup.add(new Item(this, 800, 800+ OFF_Y , "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(0.15));
 
         // esto es para cratear una sala y probar brochachos
-        for (let i = 0; i < 100; i++)  {
+        for (let i = 0; i < 60; i++)  {
             this.itemsGroup.add(new Item(this, 800, 1100+ OFF_Y, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
-        for (let i = 0; i < 100; i++)  {
+        for (let i = 0; i < 30; i++)  {
             this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "fabric", "fabric", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
+        for (let i = 0; i < 30; i++)  {
+            this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "straw", "straw", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        }
+        this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "pillow", "pillow", ITEM_ENCYCLOPEDIA).setScale(0.15));
         for (let i = 0; i < 60; i++)  {
             this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "stone", "stone", ITEM_ENCYCLOPEDIA).setScale(0.15));
         }
@@ -704,7 +708,7 @@ export default class Animation extends Phaser.Scene {
             }
             let bedroom = new Room(this, posX, posY, "bedroom", this.psyInventory, "bedroom").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
             this.interactGroup.add(bedroom);
-            let bed = new Bed(this, posX + 25, posY - 20, "bed", this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
+            let bed = new Bed(this, posX + 60, posY + 30, "bed", this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
             this.interactGroup.add(bed);
         }
         else if (room == "storage_room") {
