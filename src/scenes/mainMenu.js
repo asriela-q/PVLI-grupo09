@@ -46,7 +46,7 @@ export default class MainMenu extends Phaser.Scene {
     }
 
     buildMenu() {
-        const cx = this.scale.width / 2;
+        const cx = this.scale.width / 4;
 
         this.add.text(cx, 105, 'PSY:', { fontFamily: FONT, fontSize: '108px', color: C1 }).setOrigin(0.5).setShadow(6, 6, C2, 0, false, true);
 
@@ -77,7 +77,7 @@ export default class MainMenu extends Phaser.Scene {
             else this.scale.startFullscreen();
         });
 
-        this.add.text(12, 588, 'UROBOROS STUDIOS', { fontFamily: FONT, fontSize: '18px', color: C2 }).setOrigin(0, 1);
+        this.add.text(this.scale.width - 165, 588, 'UROBOROS STUDIOS', { fontFamily: FONT, fontSize: '18px', color: C2 }).setOrigin(0, 1);
     }
 
     // metodo para crear un boton

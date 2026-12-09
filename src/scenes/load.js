@@ -73,8 +73,8 @@ export default class Load extends Phaser.Scene {
 
         // TODAS LAS IMAGENES A CARGAR
         // backgrounds
-        this.load.image("bg", "./assets/images/sprites/UI/bg.jpg");
-        this.load.image("creditsbg", "./assets/images/sprites/UI/creditsbg.jpg");
+        this.load.image("bg", "./assets/images/sprites/UI/backgrounds/meimei.jpg");
+        this.load.image("creditsbg", "./assets/images/sprites/UI/backgrounds/creditsbg.jpg");
 
         // interfaz
         this.load.image("button", "./assets/images/placeholders/button.png");
@@ -105,7 +105,7 @@ export default class Load extends Phaser.Scene {
         // interfaz de crafting (tanto objetos como salas)
         this.load.image("craftbg", "./assets/images/placeholders/craftbg.jpg");
         this.load.image("roombg", "./assets/images/sprites/UI/roombg.jpg");
-        this.load.image("cookingbg", "./assets/images/sprites/UI/cookingBg.jpg");
+        this.load.image("cookingbg", "./assets/images/sprites/UI/backgrounds/kawaii_cooking.png");
         this.load.image("lvlupbg", "./assets/images/sprites/UI/lvlupbg.jpg");
         this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");
         this.load.image("green", "./assets/images/sprites/UI/craftUI/green.png");

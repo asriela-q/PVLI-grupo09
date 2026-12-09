@@ -185,9 +185,7 @@ export default class Animation extends Phaser.Scene {
     renderCraftableCookingRecipes() {
         this.checkAvaibleCookingRecipes();
 
-        let bg = this.add.image(0, 0, "cookingbg").setOrigin(0,0);
-        bg.setDisplaySize(800, 600);
-
+        let bg = this.add.image(0, 0, "cookingbg").setOrigin(0.0).setDisplaySize(800, 600);
         let cont = 20;  // ESTO ESTA SIN CAMBIAR
         for (let i = 0; i < Object.keys(COOKING_LIST).length; i++) {
             const recipe = COOKING_LIST.find(r => r.number === i);
