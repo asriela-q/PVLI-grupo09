@@ -61,7 +61,7 @@ export default class Animation extends Phaser.Scene {
             this.renderCraftableCookingRecipes();
         }
         else {
-            this.upgradeRoom(data.roomId);
+            this.upgradeRoom(data.roomId, data.room);
         }
     }
 
@@ -228,7 +228,7 @@ export default class Animation extends Phaser.Scene {
         }
     }
 
-    upgradeRoom(roomId) {
+    upgradeRoom(roomId, currentRoom) {
         let bg = this.add.image(0, 0, "lvlupbg").setOrigin(0,0);
         bg.setDisplaySize(800, 600);
         console.log(roomId);
@@ -255,7 +255,7 @@ export default class Animation extends Phaser.Scene {
                this.inventory.checkInventory(ing2) >= quant2) {
                 var green = this.add.image(20, 20, "green").setOrigin(0, 0).setInteractive();
                 green.setScale(SQUARE_SCALE);
-                green.on("pointerdown", ()=>this.lvlUpRoom(room));
+                green.on("pointerdown", ()=>this.lvlUpRoom(room, currentRoom));
                 this.recipesContainer.add(green);
             }
             else {
@@ -313,8 +313,26 @@ export default class Animation extends Phaser.Scene {
         }    
     }
 
-    lvlUpRoom(room) {
+    lvlUpRoom(room, currentRoom) {
         room.activeLevel++;
+        let quant1, quant2;
+        if (room.activeLevel === 2) {
+            quant1 = room.quant1lvl2;
+            quant2 = room.quant2lvl2;
+        }
+        else if (room.activeLevel === 3) {
+            quant1 = room.quant1lvl3;
+            quant2 = room.quant2lvl3;
+        }
+        
+        for(let i = 0; i < quant1; i++) {
+            this.inventory.removeItem(room["ing1lvl" + room.activeLevel]);
+        }
+        for(let i = 0; i < quant2; i++) {
+            this.inventory.removeItem(room["ing2lvl" + room.activeLevel]);
+        }
+        currentRoom.changeTexture(room.object + "lvl" + room.activeLevel);
+        
         this.sound.play('buildingRoom', { volume: 0.5 });
         this.closeUI();
         if (ROOMS_LIST.every(r => r.activeLevel >= 3)) {

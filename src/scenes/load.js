@@ -93,7 +93,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("room_template", "./assets/images/sprites/UI/craft.png");
         this.load.image("chest", "./assets/images/placeholders/chest.png");
         this.load.image("mercadona", "./assets/images/placeholders/mercadona.jpg")
-        this.load.image("storageChest", "./assets/images/placeholders/storageChestClosed.jpg");
+        this.load.image("storageChest", "./assets/images/sprites/map_objects/storage_chest.png");
         this.load.image("bath", "./assets/images/sprites/map_objects/bath.png");
         this.load.image("bath_full", "./assets/images/sprites/map_objects/bath_full.png");
         this.load.image("bed", "./assets/images/sprites/map_objects/bed.png");
@@ -168,7 +168,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("bathroom", "./assets/images/sprites/map_objects/bathroom.png");
         this.load.image("bathroomlvl2", "./assets/images/sprites/map_objects/bathroomlvl2.png");
         this.load.image("bathroomlvl3", "./assets/images/sprites/map_objects/bathroomlvl3.png");
-        this.load.image("storage_room", "./assets/images/placeholders/storage_room.jpg");
+        this.load.image("storage_room", "./assets/images/sprites/map_objects/storage_room.png");
+        this.load.image("storage_roomlvl2", "./assets/images/sprites/map_objects/storage_roomlvl2.png");
+        this.load.image("storage_roomlvl3", "./assets/images/sprites/map_objects/storage_roomlvl3.png");
         this.load.image("armory", "./assets/images/placeholders/armory.jpg");
 
         //UI

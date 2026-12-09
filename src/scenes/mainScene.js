@@ -715,7 +715,7 @@ export default class Animation extends Phaser.Scene {
             let storageRoom = new Room(this, posX, posY, "storage_room", this.psyInventory, "storage_room").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
             this.interactGroup.add(storageRoom);
             this.chestStorage = new StorageRoom(8, this.psyInventory.ITEM_ENCYCLOPEDIA);
-            const storagChest = new StorageChest(this, posX + 25, posY - 20, "storageChest", this.psyInventory, this.chestStorage).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
+            const storagChest = new StorageChest(this, posX + 45, posY - 35, "storageChest", this.psyInventory, this.chestStorage).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
             this.interactGroup.add(storagChest);
         }
         else if (room == "bathroom") {
@@ -727,13 +727,13 @@ export default class Animation extends Phaser.Scene {
         else if (room === "workshop") {
             const workshop = new Room(this, posX, posY, "workshop", this.psyInventory, "workshop").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
             this.interactGroup.add(workshop);
-            const craftingTable = new Craft(this, posX + 25, posY + 25, "craft", this.psyInventory).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
+            const craftingTable = new Craft(this, posX + 25, posY + 30, "craft", this.psyInventory).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
             this.interactGroup.add(craftingTable);
         }
         else if (room === "armory") {
-            const armory = new Room(this, posX, posY, "armory", this.psyInventory, "armory").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH);
+            const armory = new Room(this, posX, posY, "armory", this.psyInventory, "armory").setScale(0.15).setDepth(ROOM_DEPTH);
             this.interactGroup.add(armory);
-            const anvil = new Anvil(this, posX + 30, posY - 20, "anvil", this.player, this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH);
+            const anvil = new Anvil(this, posX + 30, posY - 20, "anvil", this.player, this.stats).setScale(0.15).setDepth(OBJ_DEPTH);
             this.interactGroup.add(anvil);
         }
     }
