@@ -141,8 +141,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("stone_axe", "./assets/images/sprites/tools/stone_axe.png");
         this.load.image("iron_axe", "./assets/images/sprites/tools/iron_axe.png");
         this.load.image("stone_shovel", "./assets/images/sprites/tools/stone_shovel.png");
-        this.load.image("iron_shovel", "./assets/images/placeholders/iron_shovel.png");
-        this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png.png");
+        this.load.image("iron_shovel", "./assets/images/sprites/tools/iron_shovel.png");
+        this.load.image("iron_armor", "./assets/images/sprites/tools/iron_armor.png");
         this.load.image("bucket", "./assets/images/sprites/tools/bucket.png");
         this.load.image("water_bucket", "./assets/images/sprites/tools/waterBucket.png");
 
