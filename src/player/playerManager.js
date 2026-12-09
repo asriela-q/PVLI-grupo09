@@ -313,7 +313,6 @@ export default class Psy extends Phaser.GameObjects.Container {
             if (objectDist < minDist && objects[i].depth > newDepth){ 
                 newDepth = objects[i].depth;
                 intObject = objects[i];
-                minDist = objectDist; // cambiamos la distancia mínima
             }
         }
 
