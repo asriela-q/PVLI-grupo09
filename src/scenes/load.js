@@ -119,8 +119,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("iron", "./assets/images/sprites/materials/iron.png");
         this.load.image("stone", "./assets/images/sprites/materials/stone.png");
         this.load.image("seeds", "./assets/images/sprites/materials/seeds.png");
-        this.load.image("hayBlock", "./assets/images/sprites/map_objects/straw.png");
-        this.load.image("hay", "./assets/images/sprites/materials/hay.png");
+        this.load.image("straw", "./assets/images/sprites/materials/hay.png");
+        this.load.image("ice", "./assets/images/sprites/materials/ice.png");
         this.load.image("an_skin", "./assets/images/sprites/materials/skin.png");
         this.load.image("fang", "./assets/images/sprites/materials/fang.png");
         this.load.image("meat", "./assets/images/sprites/food/meat.png");
@@ -128,19 +128,21 @@ export default class Load extends Phaser.Scene {
         this.load.image("clay", "./assets/images/sprites/materials/clay.png");
         this.load.image("cotton", "./assets/images/sprites/materials/cotton.png");
         this.load.image("fabric", "./assets/images/sprites/materials/cloth.png");
-        this.load.image("stoneBlock", "./assets/images/sprites/map_objects/stoneBlock.png");
         this.load.image("tree", "./assets/images/placeholders/tree.png");
         this.load.image("tick", "./assets/images/sprites/tick.png");
         this.load.image("auraOrb", "./assets/images/sprites/auraOrb.gif");
-        this.load.image("clayBlock", "./assets/images/sprites/map_objects/clayBlock.png");
 
         // herramientas
         this.load.image("stone_sword", "./assets/images/sprites/tools/stone_sword.png");
         this.load.image("metal_sword", "./assets/images/sprites/tools/metal_sword.png");
         this.load.image("torch", "./assets/images/sprites/tools/torch.png");
-        this.load.image("stone_pick", "./assets/images/placeholders/pick.jpg");
-        this.load.image("iron_axe", "./assets/images/placeholders/axe.jpg");
-        this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png");
+        this.load.image("stone_pick", "./assets/images/sprites/tools/stone_pickaxe.png");
+        this.load.image("iron_pick", "./assets/images/sprites/tools/iron_pickaxe.png");
+        this.load.image("stone_axe", "./assets/images/sprites/tools/stone_axe.png");
+        this.load.image("iron_axe", "./assets/images/sprites/tools/iron_axe.png");
+        this.load.image("stone_shovel", "./assets/images/sprites/tools/stone_shovel.png");
+        this.load.image("iron_shovel", "./assets/images/placeholders/iron_shovel.png");
+        this.load.image("iron_armor", "./assets/images/placeholders/iron_armor.png.png");
         this.load.image("bucket", "./assets/images/sprites/tools/bucket.png");
         this.load.image("water_bucket", "./assets/images/sprites/tools/waterBucket.png");
 
@@ -306,6 +308,12 @@ export default class Load extends Phaser.Scene {
         this.load.spritesheet("objetos", "assets/mapa/tilesets/Objetos_Ciudad.png" , { frameWidth: 192, frameHeight: 116 });
         this.load.spritesheet('Venom', 'assets/mapa/tilesets/Objetos_Veneno.png', { frameWidth: 64, frameHeight: 64 });
         this.load.tilemapTiledJSON('ciudad', 'assets/mapa/ciudad_destruida.json');    
+        this.load.image("stoneBlock", "./assets/mapa/tilesets/stoneBlock.png");
+        this.load.image("clayBlock", "./assets/mapa/tilesets/clayBlock.png");  
+        this.load.image("cottonFlower", "./assets/mapa/tilesets/cottonFlower.png");
+        this.load.image("hayBlock", "./assets/mapa/tilesets/hayBlock.png");  
+        this.load.image("ironBlock", "./assets/mapa/tilesets/ironBlock.png");
+        this.load.image("iceBlock", "./assets/mapa/tilesets/iceBlock.png");
     }
 
     create() {

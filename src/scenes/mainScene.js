@@ -23,7 +23,14 @@ import Anvil from "../building/anvil.js";
 import Bed from "../building/bed.js";
 import Grill from "../building/grill.js";
 import Cockroach from "../enemy/cockroach.js";
-import Box from "../mapObjects/box.js"
+import Box from "../mapObjects/box.js";
+import ironBlock    from "../mapObjects/ironBlock.js";
+import iceBlock     from "../mapObjects/iceBlock.js";
+import hayBlock     from "../mapObjects/hayBlock.js";
+import cottonFlower from "../mapObjects/cottonFlower.js";
+import plants       from "../mapObjects/plants.js";
+import rubbleBlock  from "../mapObjects/rubbleBlock.js";
+
 
 const ROOM_DEPTH = 10;
 const OBJ_DEPTH = 10.1;
@@ -34,8 +41,7 @@ const OFF_Y = 1536;
 const VENOM_DAMAGE = 3;
 const DURATION = 2500;
 const RYTHM = 700;
-
-const SINK = 7;
+const OBJECT_SCALE = 1.5;
 
 export default class Animation extends Phaser.Scene {
 
@@ -247,12 +253,7 @@ export default class Animation extends Phaser.Scene {
         this.resourcesGroup = this.physics.add.group({
             allowGravity: false,
         });
-        let rocks = new stoneBlock(this, 600, 600+ OFF_Y , "stoneBlock", this.itemsGroup, "pickHit").setScale(0.25);
-        let clay = new clayBlock(this, 600, 600+ OFF_Y , "clayBlock", this.itemsGroup, "pickHit").setScale(0.25);
-
-        //let tree = new Tree(this, 600, 800+ OFF_Y , "tree", this.itemsGroup, "axeHit").setScale(0.25);
-        this.resourcesGroup.add(rocks);
-        this.resourcesGroup.add(clay);
+      
 
         //Crea arboles que se pueden tallar a partir de los de tiled
         this.arbolesTiled.forEach(sprite => {
@@ -265,6 +266,38 @@ export default class Animation extends Phaser.Scene {
             sprite.destroy();
         });
 
+        //Bloques de recursos de tiled 
+        const recursos = { ironBlock, iceBlock, stoneBlock, clayBlock, hayBlock, cottonFlower };
+        this.mapaCiudad.getObjectLayer('Recursos').objects.forEach(object => {
+            if (!recursos[object.name]) return;
+            const recurso = new recursos[object.name](this, object.x + object.width / 2, object.y - object.height / 2, object.name, this.itemsGroup);
+            recurso.setDisplaySize(object.width, object.height);
+            this.resourcesGroup.add(recurso);
+            recurso.body.setImmovable(true);
+            recurso.setDepth(10 + recurso.y / 10000);
+            if (object.name !== 'cottonFlower') this.physics.add.collider(this.player, recurso);
+        });
+
+        //Flores de tiled
+        this.floresTiled.forEach(sprite => {
+            const planta = new plants(this, sprite.x, sprite.y, sprite.texture.key, this.itemsGroup);
+            this.resourcesGroup.add(planta);
+            planta.body.setSize(30, 30, false).setOffset(0, 86); // zona de la flor
+            planta.body.setImmovable(true);
+            planta.setFrame(sprite.frame.name).setDepth(sprite.depth);
+            sprite.destroy();
+        });
+
+        //Muros rotos de tiled
+        this.mapaCiudad.getObjectLayer('Colisiones').objects.filter(object => object.name === 'muro_roto').forEach(object => {
+            const zona = new Phaser.Geom.Rectangle(object.x, object.y, object.width, object.height);
+            const escombro = new rubbleBlock(this, zona.centerX, zona.centerY, '__DEFAULT', this.itemsGroup, null, this.murosLayer, zona);
+            escombro.setDisplaySize(object.width, object.height);
+            this.resourcesGroup.add(escombro);
+            escombro.body.setImmovable(true);
+            this.physics.add.collider(this.player, escombro);
+        });
+
         //MERCADONA
         this.mercadona = new Mercadona(this, 2080, 2560 , "mercadona").setScale(0.1);
         this.interactGroup.add(this.mercadona);
@@ -274,7 +307,6 @@ export default class Animation extends Phaser.Scene {
         let contY = 900 + OFF_Y;
         let complete = false;
         for (let i = 0; i < 6; i++) {
-//             let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setDepth(OBJ_DEPTH);
             let blankSpace = new buildSpace(this, contX, contY, "room_template", this.psyInventory).setScale(0.4).setDepth(OBJ_DEPTH);
             blankSpace.on("pointerdown", () => blankSpace.activateCrafting());
             if (contX > 1200 && !complete) { 
@@ -295,42 +327,44 @@ export default class Animation extends Phaser.Scene {
         this.cam.followPl();
         
         //Creación de objetos
-        this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+                this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+                 this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "stone_shovel", "stone_shovel", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 1055, 1055+ OFF_Y , "torch", "torch", ITEM_ENCYCLOPEDIA));
-        this.itemsGroup.add(new Item(this, 800, 800+ OFF_Y , "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        this.itemsGroup.add(new Item(this, 800, 800+ OFF_Y , "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
 
         // esto es para cratear una sala y probar brochachos
         for (let i = 0; i < 60; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1100+ OFF_Y, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 800, 1100+ OFF_Y, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
         for (let i = 0; i < 30; i++)  {
-            this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "fabric", "fabric", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "fabric", "fabric", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
         for (let i = 0; i < 30; i++)  {
-            this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "straw", "straw", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "straw", "straw", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
-        this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "pillow", "pillow", ITEM_ENCYCLOPEDIA).setScale(0.15));
+        this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "pillow", "pillow", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         for (let i = 0; i < 60; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "stone", "stone", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "stone", "stone", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
         for (let i = 0; i < 60; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "clay", "clay", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "clay", "clay", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "brick", "brick", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "brick", "brick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
         for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "iron", "iron", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "iron", "iron", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
         for (let i = 0; i < 2; i++)  {
-            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "water_bucket", "water_bucket", ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "water_bucket", "water_bucket", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
-        this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "pan", "pan", ITEM_ENCYCLOPEDIA).setScale(0.15));
-        this.itemsGroup.add(new Item(this, 50, 1000+ OFF_Y, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(0.10));
-        this.itemsGroup.add(new Item(this, 130, 1150+ OFF_Y, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(0.10));
+        this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "pan", "pan", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+        this.itemsGroup.add(new Item(this, 50, 1000+ OFF_Y, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+        this.itemsGroup.add(new Item(this, 130, 1150+ OFF_Y, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 800, 1100 + OFF_Y, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(0.2));
         this.itemsGroup.add(new Item(this, 0, 1150 + OFF_Y, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(0.10));
 
@@ -380,6 +414,12 @@ export default class Animation extends Phaser.Scene {
         map.addTilesetImage('Objetos_Veneno', 'Venom'),
         map.addTilesetImage('Veneno_TileSet', 'VenomTile'),
         map.addTilesetImage('Background_Muted_TileSet', 'MutedTile'),
+        map.addTilesetImage('stoneBlock', 'stoneBlock'),
+        map.addTilesetImage('clayBlock', 'clayBlock'),
+        map.addTilesetImage('cottonFlower', 'cottonFlower'),
+        map.addTilesetImage('hayBlock', 'hayBlock'),
+        map.addTilesetImage('ironBlock', 'ironBlock'),
+        map.addTilesetImage('iceBlock', 'iceBlock'),
         ];
 
         this.sueloLayer = map.createLayer('Terreno/Suelo', tilesets);
@@ -408,7 +448,10 @@ export default class Animation extends Phaser.Scene {
         map.addTilesetImage('Objetos_Ciudad', 'objetos');
 
         // objetos de Tiled
-        map.createFromObjects('Decoracion_suelo', {});
+        const decor = map.createFromObjects('Decoracion_suelo', {});
+        const decorObjs = map.getObjectLayer('Decoracion_suelo').objects;
+        this.floresTiled = decor.filter((sprite, i) => /^Flowers?_/.test(decorObjs[i].type));
+
         map.createFromObjects('Fachadas', {});
         const objetos = map.createFromObjects('Objetos', {});
 
@@ -416,11 +459,11 @@ export default class Animation extends Phaser.Scene {
         //guarda los objetos de la capa arboles
         this.arbolesTiled = objetos.filter(object => object.name === 'arbol');
 
-
         // colisiones de Tiled
         this.colisiones = this.physics.add.staticGroup();
         map.getObjectLayer('Colisiones').objects.forEach(collision => {
             if (collision.name === 'arbol') return; // ignorar el collider del arbol
+            if (collision.name === 'muro_roto') return; 
             this.colisiones.add(this.add.rectangle(collision.x + collision.width / 2, collision.y + collision.height / 2, collision.width, collision.height));
         });
         this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
