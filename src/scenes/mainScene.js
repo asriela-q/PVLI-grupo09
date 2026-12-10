@@ -69,10 +69,12 @@ export default class Animation extends Phaser.Scene {
 
         //Música
         if (!this.sound.get('bgMusic')) {
-        this.musicaFondo = this.sound.add('bgMusic', {
-            volume: 0.5, 
-            loop: true //Se repite infinitamente
-        });
+            this.musicaFondo = this.sound.add('bgMusic', {
+                volume: 0.5, 
+                loop: true //Se repite infinitamente
+            });
+        }
+        if (!this.musicaFondo.isPlaying) {
             this.musicaFondo.play();
         }
 
@@ -391,6 +393,12 @@ export default class Animation extends Phaser.Scene {
                 this.psyInventory.slots = save.inventory.slots;
                 this.psyInventory.blockedSlots = save.inventory.blockedSlots;
                 this.savedStorageSlots = save.storageChest;
+                if (save.player.equippedItem) {
+                    this.player.equippedItem = save.player.equippedItem;
+                    this.player.updateEquipedItem();
+                } else {
+                    this.player.equippedItem = null;
+                }
                 
                 if (save.rooms && save.rooms.length > 0) {
                     save.rooms.forEach(data => {
@@ -819,7 +827,12 @@ export default class Animation extends Phaser.Scene {
                 x: this.player.x,
                 y: this.player.y,
                 stamina: this.player.currentStamina,
-                life: this.player.currentLife
+                life: this.player.currentLife,
+                equippedItem: this.player.equippedItem ? {
+                id: this.player.equippedItem.id,
+                type: this.player.equippedItem.type,
+                slotIndex: this.player.equippedItem.slotIndex
+                } : null
             },
             inventory: {
                 slots: this.psyInventory.slots,
