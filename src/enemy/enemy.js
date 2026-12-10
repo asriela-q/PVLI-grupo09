@@ -81,11 +81,8 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
 
         const key = this.attackAnim + dir;
         const anim = this.scene.anims.get(key);
-        if (!anim || anim.frames.length === 0) {
-            console.warn('Falta la animación de ataque (o no tiene frames):', key);
-            return;
-        }
-
+        if (!anim || anim.frames.length === 0)return;
+        
         this.attacking = true;
         this.body.setVelocity(0, 0);
         // offset pq el frame de ataque es mas grande que el de caminar
@@ -102,7 +99,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
 
         this.attacking = false;
         this.body.setOffset(0, 0);
-        this.lastAttack = this.scene.time.now;   // cooldown desde que acaba
+        this.lastAttack = this.scene.time.now;// cooldown desde que acaba
     }
 
     preUpdate(t, dt){

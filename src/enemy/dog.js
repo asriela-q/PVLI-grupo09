@@ -37,11 +37,6 @@ export default class Dog extends Enemy {
         this.attackFrameSize = 288;
 
         this.attacking = false;
-        //esto es para que no salte de sitio al cambia entre caminar y atacar, el tamaño del spritesheet del ataque es mas grande que el de andar
-        // this.attackOffset = (288 - 192) / 2;
-        // this.on('animationcomplete', (anim) => {
-        //     if (anim.key.startsWith('dogA')) this.endAttack();
-        // });
     }
 
     preUpdate(t, dt)

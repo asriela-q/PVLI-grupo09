@@ -2999,8 +2999,8 @@
                  "type":"Trash-bag_1",
                  "visible":true,
                  "width":192,
-                 "x":808,
-                 "y":1984
+                 "x":748.666666666667,
+                 "y":1952
                 }, 
                 {
                  "gid":2216,
@@ -3387,30 +3387,6 @@
                  "y":1566
                 }, 
                 {
-                 "gid":2030,
-                 "height":116,
-                 "id":42,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_D",
-                 "visible":true,
-                 "width":192,
-                 "x":802,
-                 "y":1562
-                }, 
-                {
                  "gid":2032,
                  "height":116,
                  "id":43,
@@ -3461,30 +3437,6 @@
                 {
                  "gid":2031,
                  "height":116,
-                 "id":47,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":22
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft4_D",
-                 "visible":true,
-                 "width":192,
-                 "x":1190,
-                 "y":1564
-                }, 
-                {
-                 "gid":2031,
-                 "height":116,
                  "id":48,
                  "name":"",
                  "opacity":1,
@@ -3505,54 +3457,6 @@
                  "width":192,
                  "x":1210,
                  "y":1560
-                }, 
-                {
-                 "gid":2031,
-                 "height":116,
-                 "id":52,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":22
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft4_D",
-                 "visible":true,
-                 "width":192,
-                 "x":1434,
-                 "y":1566
-                }, 
-                {
-                 "gid":2030,
-                 "height":116,
-                 "id":53,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_D",
-                 "visible":true,
-                 "width":192,
-                 "x":1474,
-                 "y":1562
                 }, 
                 {
                  "gid":1970,
@@ -3577,30 +3481,6 @@
                  "width":192,
                  "x":440,
                  "y":1596
-                }, 
-                {
-                 "gid":2032,
-                 "height":116,
-                 "id":62,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft5_D",
-                 "visible":true,
-                 "width":192,
-                 "x":698,
-                 "y":1592
                 }, 
                 {
                  "gid":2031,
@@ -3819,30 +3699,6 @@
                  "y":1632
                 }, 
                 {
-                 "gid":2032,
-                 "height":116,
-                 "id":76,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft5_D",
-                 "visible":true,
-                 "width":192,
-                 "x":762,
-                 "y":1630
-                }, 
-                {
                  "gid":2031,
                  "height":116,
                  "id":77,
@@ -3888,54 +3744,6 @@
                  "visible":true,
                  "width":192,
                  "x":870,
-                 "y":1632
-                }, 
-                {
-                 "gid":2030,
-                 "height":116,
-                 "id":79,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_D",
-                 "visible":true,
-                 "width":192,
-                 "x":888,
-                 "y":1626
-                }, 
-                {
-                 "gid":2032,
-                 "height":116,
-                 "id":80,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft5_D",
-                 "visible":true,
-                 "width":192,
-                 "x":920,
                  "y":1632
                 }, 
                 {
@@ -3989,30 +3797,6 @@
                 {
                  "gid":2030,
                  "height":116,
-                 "id":83,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_D",
-                 "visible":true,
-                 "width":192,
-                 "x":1118,
-                 "y":1630
-                }, 
-                {
-                 "gid":2030,
-                 "height":116,
                  "id":84,
                  "name":"",
                  "opacity":1,
@@ -4032,30 +3816,6 @@
                  "visible":true,
                  "width":192,
                  "x":1212,
-                 "y":1628
-                }, 
-                {
-                 "gid":2030,
-                 "height":116,
-                 "id":85,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_D",
-                 "visible":true,
-                 "width":192,
-                 "x":1244,
                  "y":1628
                 }, 
                 {
@@ -4225,30 +3985,6 @@
                  "width":192,
                  "x":228,
                  "y":1658
-                }, 
-                {
-                 "gid":2092,
-                 "height":116,
-                 "id":96,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_Y",
-                 "visible":true,
-                 "width":192,
-                 "x":1096,
-                 "y":1662
                 }, 
                 {
                  "gid":2092,
@@ -4583,8 +4319,8 @@
                  "type":"tuft5_D",
                  "visible":true,
                  "width":192,
-                 "x":2292.00666666667,
-                 "y":1881.99666666667
+                 "x":2307.00666666667,
+                 "y":1742.99666666667
                 }, 
                 {
                  "gid":2090,
@@ -4633,30 +4369,6 @@
                  "width":192,
                  "x":2119.34,
                  "y":1587.33
-                }, 
-                {
-                 "gid":2030,
-                 "height":116,
-                 "id":126,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_D",
-                 "visible":true,
-                 "width":192,
-                 "x":2340,
-                 "y":1950
                 }, 
                 {
                  "gid":1966,
@@ -5595,54 +5307,6 @@
                  "y":2296
                 }, 
                 {
-                 "gid":1969,
-                 "height":116,
-                 "id":186,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":22
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft4_L",
-                 "visible":true,
-                 "width":192,
-                 "x":672,
-                 "y":2336
-                }, 
-                {
-                 "gid":1968,
-                 "height":116,
-                 "id":189,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_L",
-                 "visible":true,
-                 "width":192,
-                 "x":674,
-                 "y":2362
-                }, 
-                {
                  "gid":1968,
                  "height":116,
                  "id":192,
@@ -5881,8 +5545,7 @@
                  "width":192,
                  "x":1990.33,
                  "y":3697.5
-                },
-            
+                }, 
                 {
                  "gid":1969,
                  "height":116,
@@ -6076,54 +5739,6 @@
                  "y":2620
                 }, 
                 {
-                 "gid":2094,
-                 "height":116,
-                 "id":240,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft5_Y",
-                 "visible":true,
-                 "width":192,
-                 "x":678,
-                 "y":2648
-                }, 
-                {
-                 "gid":1970,
-                 "height":116,
-                 "id":241,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft5_L",
-                 "visible":true,
-                 "width":192,
-                 "x":702,
-                 "y":2648
-                }, 
-                {
                  "gid":2183,
                  "height":116,
                  "id":242,
@@ -6266,7 +5881,8 @@
                  "width":192,
                  "x":1728,
                  "y":2686
-                }, 
+                },
+            
                 {
                  "gid":1969,
                  "height":116,
@@ -6290,30 +5906,6 @@
                  "width":192,
                  "x":1831,
                  "y":2583
-                }, 
-                {
-                 "gid":1968,
-                 "height":116,
-                 "id":263,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_L",
-                 "visible":true,
-                 "width":192,
-                 "x":700,
-                 "y":2746
                 }, 
                 {
                  "gid":2090,
@@ -6458,30 +6050,6 @@
                  "width":192,
                  "x":1738,
                  "y":2910
-                }, 
-                {
-                 "gid":1969,
-                 "height":116,
-                 "id":283,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":22
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft4_L",
-                 "visible":true,
-                 "width":192,
-                 "x":232,
-                 "y":2940
                 }, 
                 {
                  "gid":2028,
@@ -7252,30 +6820,6 @@
                  "y":3194
                 }, 
                 {
-                 "gid":2092,
-                 "height":116,
-                 "id":331,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_Y",
-                 "visible":true,
-                 "width":192,
-                 "x":128,
-                 "y":3194
-                }, 
-                {
                  "gid":1970,
                  "height":116,
                  "id":332,
@@ -7320,8 +6864,8 @@
                  "type":"tuft4_L",
                  "visible":true,
                  "width":192,
-                 "x":262,
-                 "y":3196
+                 "x":263,
+                 "y":3264
                 }, 
                 {
                  "gid":2094,
@@ -7948,30 +7492,6 @@
                  "y":3354
                 }, 
                 {
-                 "gid":1970,
-                 "height":116,
-                 "id":383,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft5_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1138.33,
-                 "y":3264.33
-                }, 
-                {
                  "gid":1969,
                  "height":116,
                  "id":384,
@@ -8330,30 +7850,6 @@
                  "width":192,
                  "x":1758,
                  "y":3480
-                }, 
-                {
-                 "gid":2030,
-                 "height":116,
-                 "id":405,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_D",
-                 "visible":true,
-                 "width":192,
-                 "x":1850,
-                 "y":3488
                 }, 
                 {
                  "gid":2030,
@@ -9026,8 +8522,7 @@
                  "width":192,
                  "x":412,
                  "y":3872
-                },
-            
+                }, 
                 {
                  "gid":2090,
                  "height":116,
@@ -9099,54 +8594,6 @@
                  "width":192,
                  "x":878,
                  "y":3902
-                }, 
-                {
-                 "gid":1966,
-                 "height":116,
-                 "id":460,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":10
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":14
-                        }],
-                 "rotation":0,
-                 "type":"tuft1_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1258,
-                 "y":3894
-                }, 
-                {
-                 "gid":1966,
-                 "height":116,
-                 "id":461,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":10
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":14
-                        }],
-                 "rotation":0,
-                 "type":"tuft1_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1406,
-                 "y":3904
                 }, 
                 {
                  "gid":1967,
@@ -9538,35 +8985,6 @@
                  "y":1598
                 }, 
                 {
-                 "gid":2027,
-                 "height":116,
-                 "id":512,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":26
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":56
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"bush2_D",
-                 "visible":true,
-                 "width":192,
-                 "x":2297.99333333333,
-                 "y":1594.66333333333
-                }, 
-                {
                  "gid":2028,
                  "height":116,
                  "id":513,
@@ -9613,7 +9031,8 @@
                  "width":192,
                  "x":824,
                  "y":2238
-                }, 
+                },
+            
                 {
                  "gid":1964,
                  "height":116,
@@ -10630,35 +10049,6 @@
                  "width":192,
                  "x":1230,
                  "y":3322
-                }, 
-                {
-                 "gid":1964,
-                 "height":116,
-                 "id":599,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":26
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"bush1_L",
-                 "visible":true,
-                 "width":192,
-                 "x":296,
-                 "y":3352
                 }, 
                 {
                  "gid":2027,
@@ -12301,8 +11691,7 @@
                  "width":192,
                  "x":2605,
                  "y":2794
-                },
-            
+                }, 
                 {
                  "gid":1970,
                  "height":116,
@@ -12902,7 +12291,8 @@
                  "width":192,
                  "x":3606,
                  "y":2872
-                }, 
+                },
+            
                 {
                  "gid":1984,
                  "height":116,
@@ -15446,8 +14836,7 @@
                  "width":192,
                  "x":3720,
                  "y":3396
-                },
-            
+                }, 
                 {
                  "gid":2050,
                  "height":116,
@@ -16047,7 +15436,8 @@
                  "width":192,
                  "x":3213,
                  "y":3449
-                }, 
+                },
+            
                 {
                  "gid":2028,
                  "height":116,
@@ -18591,8 +17981,7 @@
                  "width":192,
                  "x":1481,
                  "y":747
-                },
-            
+                }, 
                 {
                  "gid":2415,
                  "height":116,
@@ -19192,31 +18581,8 @@
                  "width":192,
                  "x":1728,
                  "y":1286
-                }, 
-                {
-                 "gid":2422,
-                 "height":116,
-                 "id":4326,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }],
-                 "rotation":0,
-                 "type":"moss4_S",
-                 "visible":true,
-                 "width":192,
-                 "x":1580,
-                 "y":1318
-                }, 
+                },
+            
                 {
                  "gid":2420,
                  "height":116,
@@ -20946,30 +20312,6 @@
                  "y":835
                 }, 
                 {
-                 "gid":2417,
-                 "height":116,
-                 "id":4412,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft5_S",
-                 "visible":true,
-                 "width":192,
-                 "x":1558,
-                 "y":1404
-                }, 
-                {
                  "gid":2414,
                  "height":116,
                  "id":4413,
@@ -21736,8 +21078,7 @@
                  "width":192,
                  "x":611,
                  "y":646
-                },
-            
+                }, 
                 {
                  "gid":2416,
                  "height":116,
@@ -22385,7 +21726,8 @@
                  "width":192,
                  "x":2112,
                  "y":424
-                }, 
+                },
+            
                 {
                  "gid":2413,
                  "height":116,
@@ -24881,8 +24223,7 @@
                  "width":192,
                  "x":1597,
                  "y":1400
-                },
-            
+                }, 
                 {
                  "gid":2416,
                  "height":116,
@@ -25530,7 +24871,8 @@
                  "width":192,
                  "x":1431,
                  "y":945
-                }, 
+                },
+            
                 {
                  "gid":2417,
                  "height":116,
@@ -25698,30 +25040,6 @@
                  "width":192,
                  "x":2119,
                  "y":183
-                }, 
-                {
-                 "gid":2415,
-                 "height":116,
-                 "id":4643,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft3_S",
-                 "visible":true,
-                 "width":192,
-                 "x":1328,
-                 "y":1447
                 }, 
                 {
                  "gid":2414,
@@ -28026,8 +27344,7 @@
                  "width":192,
                  "x":1336,
                  "y":130
-                },
-            
+                }, 
                 {
                  "gid":2429,
                  "height":116,
@@ -28051,30 +27368,6 @@
                  "width":192,
                  "x":1532,
                  "y":969
-                }, 
-                {
-                 "gid":2425,
-                 "height":116,
-                 "id":4757,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }],
-                 "rotation":0,
-                 "type":"moss7_S",
-                 "visible":true,
-                 "width":192,
-                 "x":1541,
-                 "y":984
                 }, 
                 {
                  "gid":2422,
@@ -28723,7 +28016,8 @@
                  "width":192,
                  "x":1631,
                  "y":1245
-                }, 
+                },
+            
                 {
                  "gid":2426,
                  "height":116,
@@ -29635,30 +28929,6 @@
                  "width":192,
                  "x":1670,
                  "y":782
-                }, 
-                {
-                 "gid":2431,
-                 "height":116,
-                 "id":4837,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }],
-                 "rotation":0,
-                 "type":"moss13_S",
-                 "visible":true,
-                 "width":192,
-                 "x":1790,
-                 "y":775
                 }, 
                 {
                  "gid":2431,
@@ -31281,8 +30551,7 @@
                  "width":64,
                  "x":1395,
                  "y":4878
-                },
-            
+                }, 
                 {
                  "gid":4042,
                  "height":64,
@@ -31957,54 +31226,6 @@
                  "y":5095
                 }, 
                 {
-                 "gid":2164,
-                 "height":116,
-                 "id":5605,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":16
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":18
-                        }],
-                 "rotation":0,
-                 "type":"Mushroom",
-                 "visible":true,
-                 "width":192,
-                 "x":1318,
-                 "y":4009
-                }, 
-                {
-                 "gid":2032,
-                 "height":116,
-                 "id":5607,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }],
-                 "rotation":0,
-                 "type":"tuft5_D",
-                 "visible":true,
-                 "width":192,
-                 "x":695,
-                 "y":4346
-                }, 
-                {
                  "gid":2166,
                  "height":116,
                  "id":5608,
@@ -32075,7 +31296,8 @@
                  "width":192,
                  "x":337,
                  "y":5203
-                }, 
+                },
+            
                 {
                  "gid":2164,
                  "height":116,
@@ -34451,8 +33673,7 @@
                  "width":192,
                  "x":163,
                  "y":4993
-                },
-            
+                }, 
                 {
                  "gid":2166,
                  "height":116,
@@ -34524,30 +33745,6 @@
                  "width":192,
                  "x":964,
                  "y":5148
-                }, 
-                {
-                 "gid":2167,
-                 "height":116,
-                 "id":5736,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":14
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":20
-                        }],
-                 "rotation":0,
-                 "type":"Stick",
-                 "visible":true,
-                 "width":192,
-                 "x":1360,
-                 "y":4084
                 }, 
                 {
                  "gid":2031,
@@ -35122,30 +34319,6 @@
                  "width":192,
                  "x":696,
                  "y":1790
-                }, 
-                {
-                 "gid":1994,
-                 "height":116,
-                 "id":644,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }],
-                 "rotation":0,
-                 "type":"moss12_L",
-                 "visible":true,
-                 "width":192,
-                 "x":648,
-                 "y":1726
                 }, 
                 {
                  "gid":1982,
@@ -37437,35 +36610,6 @@
          "name":"Objetos",
          "objects":[
                 {
-                 "gid":2019,
-                 "height":116,
-                 "id":746,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":60
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":42
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_D_3",
-                 "visible":true,
-                 "width":192,
-                 "x":1462,
-                 "y":1600
-                }, 
-                {
                  "gid":2017,
                  "height":116,
                  "id":748,
@@ -37636,37 +36780,8 @@
                  "type":"tires_D",
                  "visible":true,
                  "width":192,
-                 "x":2270,
-                 "y":1664
-                }, 
-                {
-                 "gid":2372,
-                 "height":116,
-                 "id":757,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":80
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":50
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"carV_L0",
-                 "visible":true,
-                 "width":192,
-                 "x":1590,
-                 "y":1696
+                 "x":2195,
+                 "y":1800
                 }, 
                 {
                  "gid":2347,
@@ -37723,66 +36838,8 @@
                  "type":"tree_D_8",
                  "visible":true,
                  "width":192,
-                 "x":2271.33333333333,
-                 "y":1577.33333333333
-                }, 
-                {
-                 "gid":2147485653,
-                 "height":116,
-                 "id":760,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":80
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":52
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_side_L",
-                 "visible":true,
-                 "width":192,
-                 "x":508,
-                 "y":1792
-                }, 
-                {
-                 "gid":2147485889,
-                 "height":116,
-                 "id":761,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":76
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":46
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_1_Side",
-                 "visible":true,
-                 "width":192,
-                 "x":1596,
-                 "y":1792
+                 "x":2280.33333333333,
+                 "y":1501.33333333333
                 }, 
                 {
                  "gid":2230,
@@ -38017,35 +37074,6 @@
                  "y":1952
                 }, 
                 {
-                 "gid":2072,
-                 "height":116,
-                 "id":771,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":52
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":38
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"vend_blue_D",
-                 "visible":true,
-                 "width":192,
-                 "x":956,
-                 "y":1952
-                }, 
-                {
                  "gid":2000,
                  "height":116,
                  "id":772,
@@ -38104,64 +37132,6 @@
                  "y":1952
                 }, 
                 {
-                 "gid":2220,
-                 "height":116,
-                 "id":774,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":32
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":24
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Shopping-cart",
-                 "visible":true,
-                 "width":192,
-                 "x":1120,
-                 "y":1980
-                }, 
-                {
-                 "gid":2243,
-                 "height":116,
-                 "id":775,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":74
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":12
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_3_Down",
-                 "visible":true,
-                 "width":192,
-                 "x":74,
-                 "y":1984
-                }, 
-                {
                  "gid":2004,
                  "height":116,
                  "id":776,
@@ -38188,35 +37158,6 @@
                  "visible":true,
                  "width":192,
                  "x":358,
-                 "y":1984
-                }, 
-                {
-                 "gid":2243,
-                 "height":116,
-                 "id":777,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":74
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":12
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_3_Down",
-                 "visible":true,
-                 "width":192,
-                 "x":650,
                  "y":1984
                 }, 
                 {
@@ -38278,35 +37219,6 @@
                  "y":1984
                 }, 
                 {
-                 "gid":2004,
-                 "height":116,
-                 "id":780,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":74
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":20
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_dn_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1510,
-                 "y":1984
-                }, 
-                {
                  "gid":2243,
                  "height":116,
                  "id":781,
@@ -38365,35 +37277,6 @@
                  "y":1984
                 }, 
                 {
-                 "gid":2243,
-                 "height":116,
-                 "id":783,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":74
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":12
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_3_Down",
-                 "visible":true,
-                 "width":192,
-                 "x":2378,
-                 "y":1984
-                }, 
-                {
                  "gid":2006,
                  "height":116,
                  "id":784,
@@ -38420,35 +37303,6 @@
                  "visible":true,
                  "width":192,
                  "x":482,
-                 "y":1984
-                }, 
-                {
-                 "gid":2006,
-                 "height":116,
-                 "id":785,
-                 "name":"stop",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":50
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":28
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"stop_dn_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1570,
                  "y":1984
                 }, 
                 {
@@ -38539,64 +37393,6 @@
                  "y":1984
                 }, 
                 {
-                 "gid":2234,
-                 "height":116,
-                 "id":789,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":46
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":58
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Garbage-Bin_1",
-                 "visible":true,
-                 "width":192,
-                 "x":754,
-                 "y":1984
-                }, 
-                {
-                 "gid":2234,
-                 "height":116,
-                 "id":790,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":46
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":58
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Garbage-Bin_1",
-                 "visible":true,
-                 "width":192,
-                 "x":978,
-                 "y":1984
-                }, 
-                {
                  "gid":2217,
                  "height":116,
                  "id":791,
@@ -38619,35 +37415,6 @@
                  "width":192,
                  "x":486,
                  "y":1984
-                }, 
-                {
-                 "gid":2357,
-                 "height":116,
-                 "id":792,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":38
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":76
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"carH3",
-                 "visible":true,
-                 "width":192,
-                 "x":106,
-                 "y":2016
                 }, 
                 {
                  "gid":2360,
@@ -38675,37 +37442,8 @@
                  "type":"scrapH2",
                  "visible":true,
                  "width":192,
-                 "x":808,
-                 "y":2016
-                }, 
-                {
-                 "gid":2365,
-                 "height":116,
-                 "id":794,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":62
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":122
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"bus3",
-                 "visible":true,
-                 "width":192,
-                 "x":1138,
-                 "y":2016
+                 "x":812.666666666667,
+                 "y":2066
                 }, 
                 {
                  "gid":2367,
@@ -38738,7 +37476,7 @@
                 }, 
                 {
                  "gid":2368,
-                 "height":116,
+                 "height":94,
                  "id":796,
                  "name":"vehiculo",
                  "opacity":1,
@@ -38761,9 +37499,9 @@
                  "rotation":0,
                  "type":"truck0",
                  "visible":true,
-                 "width":192,
-                 "x":532,
-                 "y":2048
+                 "width":155.586206896552,
+                 "x":531,
+                 "y":2093
                 }, 
                 {
                  "gid":2147486032,
@@ -38792,64 +37530,6 @@
                  "visible":true,
                  "width":192,
                  "x":186,
-                 "y":2112
-                }, 
-                {
-                 "gid":2147486003,
-                 "height":116,
-                 "id":798,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":38
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":76
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"carH1",
-                 "visible":true,
-                 "width":192,
-                 "x":1302,
-                 "y":2112
-                }, 
-                {
-                 "gid":2147486033,
-                 "height":116,
-                 "id":799,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":44
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":84
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"carH_L1",
-                 "visible":true,
-                 "width":192,
-                 "x":2106,
                  "y":2112
                 }, 
                 {
@@ -38882,35 +37562,6 @@
                  "y":2144
                 }, 
                 {
-                 "gid":2003,
-                 "height":116,
-                 "id":801,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":100
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":22
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_up_L",
-                 "visible":true,
-                 "width":192,
-                 "x":484,
-                 "y":2144
-                }, 
-                {
                  "gid":2242,
                  "height":116,
                  "id":802,
@@ -38940,35 +37591,6 @@
                  "y":2144
                 }, 
                 {
-                 "gid":2003,
-                 "height":116,
-                 "id":803,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":100
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":22
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_up_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1060,
-                 "y":2144
-                }, 
-                {
                  "gid":2242,
                  "height":116,
                  "id":804,
@@ -38995,35 +37617,6 @@
                  "visible":true,
                  "width":192,
                  "x":1354,
-                 "y":2144
-                }, 
-                {
-                 "gid":2242,
-                 "height":116,
-                 "id":805,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":98
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":12
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_2_Up",
-                 "visible":true,
-                 "width":192,
-                 "x":1930,
                  "y":2144
                 }, 
                 {
@@ -39058,35 +37651,6 @@
                 {
                  "gid":2007,
                  "height":116,
-                 "id":807,
-                 "name":"stop",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":48
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"stop_up_L",
-                 "visible":true,
-                 "width":192,
-                 "x":640,
-                 "y":2144
-                }, 
-                {
-                 "gid":2007,
-                 "height":116,
                  "id":808,
                  "name":"stop",
                  "opacity":1,
@@ -39112,59 +37676,6 @@
                  "width":192,
                  "x":1728,
                  "y":2144
-                }, 
-                {
-                 "gid":2217,
-                 "height":116,
-                 "id":809,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":22
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":18
-                        }],
-                 "rotation":0,
-                 "type":"Traffic-cone",
-                 "visible":true,
-                 "width":192,
-                 "x":678,
-                 "y":2144
-                }, 
-                {
-                 "gid":2021,
-                 "height":116,
-                 "id":3045,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":98
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":54
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_D_6",
-                 "visible":true,
-                 "width":192,
-                 "x":2372,
-                 "y":2187
                 }, 
                 {
                  "gid":2336,
@@ -40211,35 +38722,6 @@
                  "y":2368
                 }, 
                 {
-                 "gid":2147485889,
-                 "height":116,
-                 "id":871,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":76
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":46
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_1_Side",
-                 "visible":true,
-                 "width":192,
-                 "x":508,
-                 "y":2368
-                }, 
-                {
                  "gid":2337,
                  "height":116,
                  "id":874,
@@ -40849,35 +39331,6 @@
                  "y":2656
                 }, 
                 {
-                 "gid":2147485889,
-                 "height":116,
-                 "id":931,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":76
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":46
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_1_Side",
-                 "visible":true,
-                 "width":192,
-                 "x":508,
-                 "y":2656
-                }, 
-                {
                  "gid":2023,
                  "height":116,
                  "id":2017,
@@ -41224,8 +39677,7 @@
                  "width":192,
                  "x":502,
                  "y":2720
-                },
-            
+                }, 
                 {
                  "gid":2018,
                  "height":116,
@@ -41836,35 +40288,6 @@
                  "y":2848
                 }, 
                 {
-                 "gid":1957,
-                 "height":116,
-                 "id":961,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":60
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":42
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_L_3",
-                 "visible":true,
-                 "width":192,
-                 "x":378,
-                 "y":2848
-                }, 
-                {
                  "gid":2337,
                  "height":116,
                  "id":962,
@@ -41979,7 +40402,8 @@
                  "width":192,
                  "x":3855,
                  "y":2862
-                }, 
+                },
+            
                 {
                  "gid":1955,
                  "height":116,
@@ -42008,35 +40432,6 @@
                  "width":192,
                  "x":2679,
                  "y":2864
-                }, 
-                {
-                 "gid":2147485653,
-                 "height":116,
-                 "id":994,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":80
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":52
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_side_L",
-                 "visible":true,
-                 "width":192,
-                 "x":506,
-                 "y":2864.67
                 }, 
                 {
                  "gid":2020,
@@ -43025,35 +41420,6 @@
                  "y":3008
                 }, 
                 {
-                 "gid":2004,
-                 "height":116,
-                 "id":998,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":74
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":20
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_dn_L",
-                 "visible":true,
-                 "width":192,
-                 "x":358,
-                 "y":3008
-                }, 
-                {
                  "gid":2243,
                  "height":116,
                  "id":999,
@@ -43109,35 +41475,6 @@
                  "visible":true,
                  "width":192,
                  "x":934,
-                 "y":3008
-                }, 
-                {
-                 "gid":2243,
-                 "height":116,
-                 "id":1001,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":74
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":12
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_3_Down",
-                 "visible":true,
-                 "width":192,
-                 "x":1226,
                  "y":3008
                 }, 
                 {
@@ -43479,35 +41816,6 @@
                  "y":3040
                 }, 
                 {
-                 "gid":2387,
-                 "height":116,
-                 "id":1015,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":44
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":84
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"carH_L3",
-                 "visible":true,
-                 "width":192,
-                 "x":1905,
-                 "y":2919
-                }, 
-                {
                  "gid":2381,
                  "height":116,
                  "id":1016,
@@ -43566,35 +41874,6 @@
                  "y":3104
                 }, 
                 {
-                 "gid":2147486002,
-                 "height":116,
-                 "id":1018,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":38
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":76
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"carH0",
-                 "visible":true,
-                 "width":192,
-                 "x":726,
-                 "y":3136
-                }, 
-                {
                  "gid":2147486045,
                  "height":116,
                  "id":1019,
@@ -43622,64 +41901,6 @@
                  "width":192,
                  "x":1882,
                  "y":3136
-                }, 
-                {
-                 "gid":2357,
-                 "height":116,
-                 "id":1020,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":38
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":76
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"carH3",
-                 "visible":true,
-                 "width":192,
-                 "x":1546,
-                 "y":3136
-                }, 
-                {
-                 "gid":2242,
-                 "height":116,
-                 "id":1021,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":98
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":12
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Street-Light_2_Up",
-                 "visible":true,
-                 "width":192,
-                 "x":202,
-                 "y":3168
                 }, 
                 {
                  "gid":2003,
@@ -43737,35 +41958,6 @@
                  "visible":true,
                  "width":192,
                  "x":778,
-                 "y":3168
-                }, 
-                {
-                 "gid":2003,
-                 "height":116,
-                 "id":1024,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":100
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":22
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_up_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1060,
                  "y":3168
                 }, 
                 {
@@ -43939,8 +42131,8 @@
                  "type":"Hydrant_1_yellow",
                  "visible":true,
                  "width":192,
-                 "x":326,
-                 "y":3168
+                 "x":117,
+                 "y":3167
                 }, 
                 {
                  "gid":2218,
@@ -44484,35 +42676,6 @@
                  "y":3296
                 }, 
                 {
-                 "gid":2212,
-                 "height":116,
-                 "id":902,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":32
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":24
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Barrel_blue_1",
-                 "visible":true,
-                 "width":192,
-                 "x":1950.33,
-                 "y":3301.5
-                }, 
-                {
                  "gid":2213,
                  "height":116,
                  "id":903,
@@ -44598,35 +42761,6 @@
                  "width":192,
                  "x":1474,
                  "y":3324
-                }, 
-                {
-                 "gid":2075,
-                 "height":116,
-                 "id":1044,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":92
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":58
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"contV_D",
-                 "visible":true,
-                 "width":192,
-                 "x":2098,
-                 "y":3328
                 }, 
                 {
                  "gid":2076,
@@ -44774,35 +42908,6 @@
                  "y":3360
                 }, 
                 {
-                 "gid":2011,
-                 "height":116,
-                 "id":1049,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":58
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":82
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"contH_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1867.33,
-                 "y":3361.33
-                }, 
-                {
                  "gid":2021,
                  "height":116,
                  "id":2108,
@@ -44858,35 +42963,6 @@
                  "visible":true,
                  "width":192,
                  "x":484,
-                 "y":3392
-                }, 
-                {
-                 "gid":2005,
-                 "height":116,
-                 "id":1051,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":80
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":52
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_side_L",
-                 "visible":true,
-                 "width":192,
-                 "x":1572,
                  "y":3392
                 }, 
                 {
@@ -44999,8 +43075,7 @@
                  "width":192,
                  "x":996,
                  "y":3420
-                },
-            
+                }, 
                 {
                  "gid":2023,
                  "height":116,
@@ -45642,35 +43717,6 @@
                 {
                  "gid":2147485653,
                  "height":116,
-                 "id":1065,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":80
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":52
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_side_L",
-                 "visible":true,
-                 "width":192,
-                 "x":508,
-                 "y":3520
-                }, 
-                {
-                 "gid":2147485653,
-                 "height":116,
                  "id":1066,
                  "name":"farola",
                  "opacity":1,
@@ -46121,7 +44167,8 @@
                  "width":192,
                  "x":1815.33,
                  "y":3678
-                }, 
+                },
+            
                 {
                  "gid":1998,
                  "height":116,
@@ -46150,35 +44197,6 @@
                  "width":192,
                  "x":416,
                  "y":3678
-                }, 
-                {
-                 "gid":2005,
-                 "height":116,
-                 "id":1071,
-                 "name":"farola",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":80
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":52
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"light_side_L",
-                 "visible":true,
-                 "width":192,
-                 "x":484,
-                 "y":3680
                 }, 
                 {
                  "gid":2005,
@@ -46294,35 +44312,6 @@
                  "visible":true,
                  "width":192,
                  "x":856,
-                 "y":3776
-                }, 
-                {
-                 "gid":2170,
-                 "height":116,
-                 "id":1075,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":24
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Stump_2_Mushrooms",
-                 "visible":true,
-                 "width":192,
-                 "x":800,
                  "y":3776
                 }, 
                 {
@@ -48784,8 +46773,7 @@
                  "width":192,
                  "x":1934,
                  "y":318
-                },
-            
+                }, 
                 {
                  "gid":2410,
                  "height":116,
@@ -49425,35 +47413,6 @@
                  "y":464
                 }, 
                 {
-                 "gid":2402,
-                 "height":116,
-                 "id":3884,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":58
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_S_1",
-                 "visible":true,
-                 "width":192,
-                 "x":344,
-                 "y":470
-                }, 
-                {
                  "gid":2407,
                  "height":116,
                  "id":3885,
@@ -49998,7 +47957,8 @@
                  "width":192,
                  "x":392,
                  "y":554
-                }, 
+                },
+            
                 {
                  "gid":2408,
                  "height":116,
@@ -52564,8 +50524,7 @@
                  "width":192,
                  "x":796,
                  "y":955
-                },
-            
+                }, 
                 {
                  "gid":2409,
                  "height":116,
@@ -53778,7 +51737,8 @@
                  "width":192,
                  "x":157,
                  "y":1086
-                }, 
+                },
+            
                 {
                  "gid":2407,
                  "height":116,
@@ -54126,35 +52086,6 @@
                  "width":192,
                  "x":173,
                  "y":1135
-                }, 
-                {
-                 "gid":2411,
-                 "height":116,
-                 "id":4085,
-                 "name":"arbusto",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":26
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"bush1_S",
-                 "visible":true,
-                 "width":192,
-                 "x":48,
-                 "y":1136
                 }, 
                 {
                  "gid":2411,
@@ -54935,35 +52866,6 @@
                  "y":1248
                 }, 
                 {
-                 "gid":2403,
-                 "height":116,
-                 "id":4133,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":58
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_S_2",
-                 "visible":true,
-                 "width":192,
-                 "x":67,
-                 "y":1248
-                }, 
-                {
                  "gid":2412,
                  "height":116,
                  "id":4134,
@@ -55252,35 +53154,6 @@
                  "width":192,
                  "x":1918,
                  "y":1287
-                }, 
-                {
-                 "gid":2411,
-                 "height":116,
-                 "id":4148,
-                 "name":"arbusto",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":26
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":30
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"bush1_S",
-                 "visible":true,
-                 "width":192,
-                 "x":161,
-                 "y":1291
                 }, 
                 {
                  "gid":2404,
@@ -55805,35 +53678,6 @@
                  "y":1356
                 }, 
                 {
-                 "gid":2407,
-                 "height":116,
-                 "id":4172,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":90
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":78
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_S_7",
-                 "visible":true,
-                 "width":192,
-                 "x":98,
-                 "y":1357
-                }, 
-                {
                  "gid":2403,
                  "height":116,
                  "id":4173,
@@ -56354,8 +54198,7 @@
                  "width":192,
                  "x":99,
                  "y":1416
-                },
-            
+                }, 
                 {
                  "gid":2408,
                  "height":116,
@@ -56966,35 +54809,6 @@
                  "y":1490
                 }, 
                 {
-                 "gid":2402,
-                 "height":116,
-                 "id":4227,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":58
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_S_1",
-                 "visible":true,
-                 "width":192,
-                 "x":321,
-                 "y":1493
-                }, 
-                {
                  "gid":2408,
                  "height":116,
                  "id":4228,
@@ -57488,35 +55302,6 @@
                  "y":4028
                 }, 
                 {
-                 "gid":2172,
-                 "height":116,
-                 "id":5408,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":64
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":46
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Tree_4_Dry_Green",
-                 "visible":true,
-                 "width":192,
-                 "x":1545,
-                 "y":4120
-                }, 
-                {
                  "gid":4038,
                  "height":64,
                  "id":5409,
@@ -57747,7 +55532,8 @@
                  "width":64,
                  "x":2179,
                  "y":4119
-                }, 
+                },
+            
                 {
                  "gid":4036,
                  "height":64,
@@ -57834,35 +55620,6 @@
                  "width":192,
                  "x":1888,
                  "y":4296
-                }, 
-                {
-                 "gid":2019,
-                 "height":116,
-                 "id":5428,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":60
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":42
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_D_3",
-                 "visible":true,
-                 "width":192,
-                 "x":465,
-                 "y":4297
                 }, 
                 {
                  "gid":4036,
@@ -58445,35 +56202,6 @@
                  "y":4583
                 }, 
                 {
-                 "gid":2019,
-                 "height":116,
-                 "id":5457,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":60
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":42
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_D_3",
-                 "visible":true,
-                 "width":192,
-                 "x":769,
-                 "y":4589
-                }, 
-                {
                  "gid":2170,
                  "height":116,
                  "id":5458,
@@ -58731,8 +56459,8 @@
                  "type":"Tree_4_Dry_Green",
                  "visible":true,
                  "width":192,
-                 "x":12,
-                 "y":4643
+                 "x":630.666666666667,
+                 "y":4867
                 }, 
                 {
                  "gid":4038,
@@ -59344,35 +57072,6 @@
                  "y":4866
                 }, 
                 {
-                 "gid":2018,
-                 "height":116,
-                 "id":5493,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":58
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":32
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"tree_D_2",
-                 "visible":true,
-                 "width":192,
-                 "x":619,
-                 "y":4867
-                }, 
-                {
                  "gid":4035,
                  "height":64,
                  "id":5494,
@@ -59808,35 +57507,6 @@
                  "y":5064
                 }, 
                 {
-                 "gid":2172,
-                 "height":116,
-                 "id":5511,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":64
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":46
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Tree_4_Dry_Green",
-                 "visible":true,
-                 "width":192,
-                 "x":1657,
-                 "y":5122
-                }, 
-                {
                  "gid":4038,
                  "height":64,
                  "id":5513,
@@ -60154,36 +57824,6 @@
                  "width":192,
                  "x":1665,
                  "y":5006
-                },
-            
-                {
-                 "gid":2172,
-                 "height":116,
-                 "id":5525,
-                 "name":"arbol",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"alto",
-                         "type":"int",
-                         "value":64
-                        }, 
-                        {
-                         "name":"ancho",
-                         "type":"int",
-                         "value":46
-                        }, 
-                        {
-                         "name":"colision",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"Tree_4_Dry_Green",
-                 "visible":true,
-                 "width":192,
-                 "x":484,
-                 "y":5184
                 }, 
                 {
                  "gid":4039,
@@ -62900,18 +60540,6 @@
                 }, 
                 {
                  "height":20,
-                 "id":1223,
-                 "name":"Barrel",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":1952.33,
-                 "y":3279.5
-                }, 
-                {
-                 "height":20,
                  "id":1224,
                  "name":"Barrel",
                  "opacity":1,
@@ -62971,18 +60599,6 @@
                  "y":3490
                 }, 
                 {
-                 "height":16,
-                 "id":1238,
-                 "name":"Tire",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":26,
-                 "x":1252,
-                 "y":3502
-                }, 
-                {
                  "height":58,
                  "id":1239,
                  "name":"vehiculo",
@@ -63032,18 +60648,6 @@
                 }, 
                 {
                  "height":42,
-                 "id":1244,
-                 "name":"contH",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":74,
-                 "x":1871.33,
-                 "y":3317.33
-                }, 
-                {
-                 "height":42,
                  "id":1245,
                  "name":"contH2",
                  "opacity":1,
@@ -63056,18 +60660,6 @@
                 }, 
                 {
                  "height":68,
-                 "id":1246,
-                 "name":"contV",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":50,
-                 "x":2102,
-                 "y":3258
-                }, 
-                {
-                 "height":68,
                  "id":1247,
                  "name":"contV2",
                  "opacity":1,
@@ -63077,18 +60669,6 @@
                  "width":64,
                  "x":2257.33,
                  "y":3215.33
-                }, 
-                {
-                 "height":16,
-                 "id":1248,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":74,
-                 "y":1966
                 }, 
                 {
                  "height":16,
@@ -63116,30 +60696,6 @@
                 }, 
                 {
                  "height":16,
-                 "id":1251,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":488,
-                 "y":2126
-                }, 
-                {
-                 "height":8,
-                 "id":1252,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":650,
-                 "y":1974
-                }, 
-                {
-                 "height":16,
                  "id":1253,
                  "name":"farola",
                  "opacity":1,
@@ -63149,10 +60705,9 @@
                  "width":12,
                  "x":778,
                  "y":2126
-                },
-            
+                }, 
                 {
-                 "height":16,
+                 "height":6,
                  "id":1254,
                  "name":"farola",
                  "opacity":1,
@@ -63161,31 +60716,7 @@
                  "visible":true,
                  "width":12,
                  "x":938,
-                 "y":1966
-                }, 
-                {
-                 "height":16,
-                 "id":1255,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1064,
-                 "y":2126
-                }, 
-                {
-                 "height":16,
-                 "id":1256,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1226,
-                 "y":1966
+                 "y":1976
                 }, 
                 {
                  "height":8,
@@ -63200,19 +60731,7 @@
                  "y":2134
                 }, 
                 {
-                 "height":16,
-                 "id":1258,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1514,
-                 "y":1966
-                }, 
-                {
-                 "height":16,
+                 "height":12,
                  "id":1259,
                  "name":"farola",
                  "opacity":1,
@@ -63221,19 +60740,7 @@
                  "visible":true,
                  "width":12,
                  "x":1802,
-                 "y":1966
-                }, 
-                {
-                 "height":16,
-                 "id":1260,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1930,
-                 "y":2126
+                 "y":1970
                 }, 
                 {
                  "height":16,
@@ -63261,18 +60768,6 @@
                 }, 
                 {
                  "height":8,
-                 "id":1263,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":2378,
-                 "y":1974
-                }, 
-                {
-                 "height":16,
                  "id":1264,
                  "name":"farola",
                  "opacity":1,
@@ -63281,31 +60776,7 @@
                  "visible":true,
                  "width":12,
                  "x":74,
-                 "y":2990
-                }, 
-                {
-                 "height":16,
-                 "id":1265,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":202,
-                 "y":3150
-                }, 
-                {
-                 "height":16,
-                 "id":1266,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":362,
-                 "y":2990
+                 "y":2998
                 }, 
                 {
                  "height":16,
@@ -63318,7 +60789,8 @@
                  "width":12,
                  "x":488,
                  "y":3150
-                }, 
+                },
+            
                 {
                  "height":8,
                  "id":1268,
@@ -63356,30 +60828,6 @@
                  "y":2998
                 }, 
                 {
-                 "height":16,
-                 "id":1271,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1064,
-                 "y":3150
-                }, 
-                {
-                 "height":8,
-                 "id":1272,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1226,
-                 "y":2998
-                }, 
-                {
                  "height":8,
                  "id":1273,
                  "name":"farola",
@@ -63404,7 +60852,7 @@
                  "y":2990
                 }, 
                 {
-                 "height":8,
+                 "height":5,
                  "id":1276,
                  "name":"farola",
                  "opacity":1,
@@ -63413,10 +60861,10 @@
                  "visible":true,
                  "width":12,
                  "x":1930,
-                 "y":3158
+                 "y":3161
                 }, 
                 {
-                 "height":16,
+                 "height":6.66666666666652,
                  "id":1278,
                  "name":"farola",
                  "opacity":1,
@@ -63425,7 +60873,7 @@
                  "visible":true,
                  "width":12,
                  "x":2216,
-                 "y":3150
+                 "y":3159.33333333333
                 }, 
                 {
                  "height":16,
@@ -63476,18 +60924,6 @@
                  "y":2222
                 }, 
                 {
-                 "height":16,
-                 "id":1284,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":30.25,
-                 "x":672,
-                 "y":2350
-                }, 
-                {
                  "height":8,
                  "id":1285,
                  "name":"farola",
@@ -63495,21 +60931,9 @@
                  "rotation":0,
                  "type":"colision",
                  "visible":true,
-                 "width":12,
-                 "x":500,
+                 "width":15,
+                 "x":486,
                  "y":2518
-                }, 
-                {
-                 "height":16,
-                 "id":1286,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":26.6666,
-                 "x":672,
-                 "y":2638
                 }, 
                 {
                  "height":8,
@@ -63519,21 +60943,9 @@
                  "rotation":0,
                  "type":"colision",
                  "visible":true,
-                 "width":12,
-                 "x":504,
+                 "width":13,
+                 "x":489,
                  "y":2806
-                }, 
-                {
-                 "height":16,
-                 "id":1288,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":26,
-                 "x":666,
-                 "y":2846.67
                 }, 
                 {
                  "height":16,
@@ -63549,38 +60961,14 @@
                 }, 
                 {
                  "height":16,
-                 "id":1290,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":31,
-                 "x":668,
-                 "y":3502
-                }, 
-                {
-                 "height":16,
-                 "id":1291,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":27.3334,
-                 "x":488.666,
-                 "y":3661.99
-                }, 
-                {
-                 "height":16,
                  "id":1292,
                  "name":"farola",
                  "opacity":1,
                  "rotation":0,
                  "type":"colision",
                  "visible":true,
-                 "width":31,
-                 "x":662.5,
+                 "width":13,
+                 "x":680.5,
                  "y":3790
                 }, 
                 {
@@ -63594,18 +60982,6 @@
                  "width":15,
                  "x":1572,
                  "y":1646
-                }, 
-                {
-                 "height":16,
-                 "id":1294,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":26.75,
-                 "x":1760,
-                 "y":1774
                 }, 
                 {
                  "height":8,
@@ -63644,28 +61020,16 @@
                  "y":2806
                 }, 
                 {
-                 "height":16,
-                 "id":1302,
-                 "name":"farola",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":45,
-                 "x":1575,
-                 "y":3374
-                }, 
-                {
-                 "height":16,
+                 "height":9,
                  "id":1303,
                  "name":"farola",
                  "opacity":1,
                  "rotation":0,
                  "type":"colision",
                  "visible":true,
-                 "width":40.5,
-                 "x":1754.5,
-                 "y":3502
+                 "width":17.5,
+                 "x":1769.5,
+                 "y":3509
                 }, 
                 {
                  "height":16,
@@ -63704,30 +61068,6 @@
                  "y":1974
                 }, 
                 {
-                 "height":16,
-                 "id":1307,
-                 "name":"stop",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":648,
-                 "y":2126
-                }, 
-                {
-                 "height":16,
-                 "id":1308,
-                 "name":"stop",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1578,
-                 "y":1966
-                }, 
-                {
                  "height":8,
                  "id":1309,
                  "name":"stop",
@@ -63740,18 +61080,6 @@
                  "y":2134
                 }, 
                 {
-                 "height":16,
-                 "id":1310,
-                 "name":"stop",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":490,
-                 "y":2990
-                }, 
-                {
                  "height":8,
                  "id":1311,
                  "name":"stop",
@@ -63761,30 +61089,6 @@
                  "visible":true,
                  "width":12,
                  "x":648,
-                 "y":3158
-                }, 
-                {
-                 "height":16,
-                 "id":1312,
-                 "name":"stop",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1578,
-                 "y":2990
-                }, 
-                {
-                 "height":8,
-                 "id":1313,
-                 "name":"stop",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1736,
                  "y":3158
                 }, 
                 {
@@ -63801,18 +61105,6 @@
                 }, 
                 {
                  "height":16,
-                 "id":1315,
-                 "name":"hidrante",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":1290,
-                 "y":1966
-                }, 
-                {
-                 "height":16,
                  "id":1316,
                  "name":"hidrante",
                  "opacity":1,
@@ -63822,42 +61114,6 @@
                  "width":12,
                  "x":1994,
                  "y":1966
-                }, 
-                {
-                 "height":8,
-                 "id":1317,
-                 "name":"hidrante",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":810,
-                 "y":2998
-                }, 
-                {
-                 "height":16,
-                 "id":1318,
-                 "name":"hidrante",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":2186,
-                 "y":2990
-                }, 
-                {
-                 "height":8,
-                 "id":1319,
-                 "name":"hidrante",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":330,
-                 "y":3158
                 }, 
                 {
                  "height":16,
@@ -63873,18 +61129,6 @@
                 }, 
                 {
                  "height":8,
-                 "id":1321,
-                 "name":"hidrante",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":490,
-                 "y":2518
-                }, 
-                {
-                 "height":8,
                  "id":1322,
                  "name":"hidrante",
                  "opacity":1,
@@ -63896,54 +61140,6 @@
                  "y":3478
                 }, 
                 {
-                 "height":30,
-                 "id":1323,
-                 "name":"Garbage-Bin",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":54,
-                 "x":756,
-                 "y":1952
-                }, 
-                {
-                 "height":30,
-                 "id":1324,
-                 "name":"Garbage-Bin",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":54,
-                 "x":980,
-                 "y":1952
-                }, 
-                {
-                 "height":16,
-                 "id":1325,
-                 "name":"Trash-can",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":22,
-                 "x":1444,
-                 "y":3150
-                }, 
-                {
-                 "height":16,
-                 "id":1326,
-                 "name":"Trash-can",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":22,
-                 "x":164,
-                 "y":2990
-                }, 
-                {
                  "height":34,
                  "id":1327,
                  "name":"vend",
@@ -63953,18 +61149,6 @@
                  "visible":true,
                  "width":34,
                  "x":862,
-                 "y":1916
-                }, 
-                {
-                 "height":34,
-                 "id":1328,
-                 "name":"vend",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":34,
-                 "x":958,
                  "y":1916
                 }, 
                 {
@@ -63992,18 +61176,6 @@
                  "y":1936
                 }, 
                 {
-                 "height":24,
-                 "id":1331,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":68,
-                 "x":110,
-                 "y":1988
-                }, 
-                {
                  "height":28,
                  "id":1332,
                  "name":"vehiculo",
@@ -64024,32 +61196,8 @@
                  "type":"colision",
                  "visible":true,
                  "width":70,
-                 "x":812,
-                 "y":1988
-                }, 
-                {
-                 "height":55.75,
-                 "id":1334,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":114,
-                 "x":1142,
-                 "y":1956.25
-                }, 
-                {
-                 "height":24,
-                 "id":1335,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":68,
-                 "x":1422,
-                 "y":2084
+                 "x":816.666666666667,
+                 "y":2038
                 }, 
                 {
                  "height":34,
@@ -64065,18 +61213,6 @@
                 }, 
                 {
                  "height":28,
-                 "id":1337,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":76,
-                 "x":2218,
-                 "y":2080
-                }, 
-                {
-                 "height":28,
                  "id":1338,
                  "name":"vehiculo",
                  "opacity":1,
@@ -64086,18 +61222,6 @@
                  "width":76,
                  "x":170,
                  "y":3008
-                }, 
-                {
-                 "height":24,
-                 "id":1339,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":68,
-                 "x":846,
-                 "y":3108
                 }, 
                 {
                  "height":24,
@@ -64122,18 +61246,6 @@
                  "width":76,
                  "x":1994,
                  "y":3096
-                }, 
-                {
-                 "height":28,
-                 "id":1342,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":76,
-                 "x":1912,
-                 "y":2885
                 }, 
                 {
                  "height":58,
@@ -64184,18 +61296,6 @@
                  "y":3420
                 }, 
                 {
-                 "height":64,
-                 "id":1347,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":42,
-                 "x":1594,
-                 "y":1628
-                }, 
-                {
                  "height":58,
                  "id":1348,
                  "name":"vehiculo",
@@ -64244,64 +61344,16 @@
                  "y":3076
                 }, 
                 {
-                 "height":24,
-                 "id":1352,
-                 "name":"vehiculo",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":68,
-                 "x":1550,
-                 "y":3108
-                }, 
-                {
-                 "height":78,
+                 "height":63.2068965517241,
                  "id":1353,
                  "name":"vehiculo",
                  "opacity":1,
                  "rotation":0,
                  "type":"colision",
                  "visible":true,
-                 "width":110,
-                 "x":536,
-                 "y":1966
-                }, 
-                {
-                 "height":20,
-                 "id":1429,
-                 "name":"tires",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":28,
-                 "x":2270.66666666667,
-                 "y":1638.66666666667
-                }, 
-                {
-                 "height":16,
-                 "id":1430,
-                 "name":"tire2",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":26,
-                 "x":418,
-                 "y":3660
-                }, 
-                {
-                 "height":20,
-                 "id":1432,
-                 "name":"Shopping-cart",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":1122,
-                 "y":1958
+                 "width":89.1379310344827,
+                 "x":534.241379310345,
+                 "y":2026.55172413793
                 }, 
                 {
                  "height":12,
@@ -64314,18 +61366,6 @@
                  "width":24,
                  "x":2016,
                  "y":1938
-                }, 
-                {
-                 "height":16,
-                 "id":1444,
-                 "name":"stop",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":12,
-                 "x":682,
-                 "y":2128.75
                 }, 
                 {
                  "height":24,
@@ -64722,8 +61762,7 @@
                  "width":110,
                  "x":3136,
                  "y":3392
-                },
-            
+                }, 
                 {
                  "height":32,
                  "id":2525,
@@ -65323,7 +62362,8 @@
                  "width":288,
                  "x":2400,
                  "y":3520
-                }, 
+                },
+            
                 {
                  "height":32,
                  "id":3428,
@@ -65577,18 +62617,6 @@
                  "y":2848
                 }, 
                 {
-                 "height":30,
-                 "id":3524,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":17,
-                 "x":1474.5,
-                 "y":1570
-                }, 
-                {
                  "height":29,
                  "id":3530,
                  "name":"arbol",
@@ -65645,8 +62673,8 @@
                  "type":"colision",
                  "visible":true,
                  "width":19,
-                 "x":2285.83333333333,
-                 "y":1541.33333333333
+                 "x":2294.83333333333,
+                 "y":1465.33333333333
                 }, 
                 {
                  "height":30,
@@ -65683,18 +62711,6 @@
                  "width":17,
                  "x":2338.5,
                  "y":1858
-                }, 
-                {
-                 "height":49,
-                 "id":3589,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":22,
-                 "x":2388,
-                 "y":2138
                 }, 
                 {
                  "height":45,
@@ -66273,7 +63289,7 @@
                  "y":3523
                 }, 
                 {
-                 "height":12,
+                 "height":9,
                  "id":3689,
                  "name":"arbol",
                  "opacity":1,
@@ -66282,7 +63298,7 @@
                  "visible":true,
                  "width":16,
                  "x":1191,
-                 "y":3572
+                 "y":3575
                 }, 
                 {
                  "height":52,
@@ -66295,19 +63311,6 @@
                  "width":27,
                  "x":388.5,
                  "y":3654
-                },
-            
-                {
-                 "height":12,
-                 "id":3705,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":16,
-                 "x":807,
-                 "y":3764
                 }, 
                 {
                  "height":3931.33,
@@ -66982,7 +63985,8 @@
                  "width":20,
                  "x":1453,
                  "y":95
-                }, 
+                },
+            
                 {
                  "ellipse":true,
                  "height":12,
@@ -67996,8 +65000,7 @@
                  "width":20,
                  "x":1055,
                  "y":153
-                },
-            
+                }, 
                 {
                  "ellipse":true,
                  "height":12,
@@ -68651,19 +65654,6 @@
                 {
                  "ellipse":true,
                  "height":12,
-                 "id":5133,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":73,
-                 "y":1234
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
                  "id":5134,
                  "name":"arbol",
                  "opacity":1,
@@ -68699,7 +65689,8 @@
                  "width":20,
                  "x":642,
                  "y":570
-                }, 
+                },
+            
                 {
                  "ellipse":true,
                  "height":12,
@@ -69700,8 +66691,7 @@
                  "width":20,
                  "x":398,
                  "y":1024
-                },
-            
+                }, 
                 {
                  "ellipse":true,
                  "height":12,
@@ -69727,19 +66717,6 @@
                  "width":20,
                  "x":1746,
                  "y":331
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
-                 "id":5238,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":327,
-                 "y":1479
                 }, 
                 {
                  "ellipse":true,
@@ -70208,19 +67185,6 @@
                 {
                  "ellipse":true,
                  "height":12,
-                 "id":5362,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":350,
-                 "y":456
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
                  "id":5364,
                  "name":"arbol",
                  "opacity":1,
@@ -70338,19 +67302,6 @@
                 {
                  "ellipse":true,
                  "height":12,
-                 "id":5739,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":24,
-                 "y":4629
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
                  "id":5741,
                  "name":"arbol",
                  "opacity":1,
@@ -70429,19 +67380,6 @@
                 {
                  "ellipse":true,
                  "height":12,
-                 "id":5754,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":1669,
-                 "y":5108
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
                  "id":5755,
                  "name":"arbol",
                  "opacity":1,
@@ -70451,7 +67389,8 @@
                  "width":20,
                  "x":392,
                  "y":4322
-                }, 
+                },
+            
                 {
                  "ellipse":true,
                  "height":12,
@@ -70572,19 +67511,6 @@
                 {
                  "ellipse":true,
                  "height":12,
-                 "id":5767,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":1557,
-                 "y":4106
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
                  "id":5768,
                  "name":"arbol",
                  "opacity":1,
@@ -70607,45 +67533,6 @@
                  "width":20,
                  "x":1900,
                  "y":4282
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
-                 "id":5771,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":496,
-                 "y":5170
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
-                 "id":5775,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":779,
-                 "y":4575
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
-                 "id":5776,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":475,
-                 "y":4283
                 }, 
                 {
                  "ellipse":true,
@@ -70711,19 +67598,6 @@
                  "width":20,
                  "x":1728,
                  "y":4852
-                }, 
-                {
-                 "ellipse":true,
-                 "height":12,
-                 "id":5791,
-                 "name":"arbol",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"colision",
-                 "visible":true,
-                 "width":20,
-                 "x":625,
-                 "y":4853
                 }, 
                 {
                  "ellipse":true,
@@ -71392,8 +68266,7 @@
                  "width":20,
                  "x":1006,
                  "y":5050
-                },
-            
+                }, 
                 {
                  "ellipse":true,
                  "height":9,

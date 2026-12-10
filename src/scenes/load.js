@@ -74,7 +74,7 @@ export default class Load extends Phaser.Scene {
         // TODAS LAS IMAGENES A CARGAR
         // backgrounds
         this.load.image("bg", "./assets/images/sprites/UI/backgrounds/meimei.jpg");
-        this.load.image("creditsbg", "./assets/images/sprites/UI/backgrounds/creditsbg.jpg");
+        this.load.image("creditsbg", "./assets/images/sprites/UI/backgrounds/creditsBg.jpg");
         this.load.image("craftbg", "./assets/images/sprites/UI/backgrounds/meowl.jpg");
         this.load.image("roombg", "./assets/images/sprites/UI/backgrounds/neko.jpg");
         this.load.image("cookingbg", "./assets/images/sprites/UI/backgrounds/kawaii_cooking.png");
@@ -98,7 +98,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("craft", "./assets/images/sprites/map_objects/craft.png");
         this.load.image("room_template", "./assets/images/sprites/UI/craft.png");
         this.load.spritesheet("chests", "./assets/images/sprites/map_objects/chests.png" , { frameWidth: 32, frameHeight: 32 });
-        this.load.image("mercadona", "./assets/images/placeholders/mercadona.jpg")
+        this.load.image("mercadona", "./assets/images/sprites/map_objects/mercadona.png")
         this.load.image("storageChest", "./assets/images/sprites/map_objects/storage_chest.png");
         this.load.image("bath", "./assets/images/sprites/map_objects/bath.png");
         this.load.image("bath_full", "./assets/images/sprites/map_objects/bath_full.png");
@@ -127,7 +127,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("seeds", "./assets/images/sprites/materials/seeds.png");
         this.load.image("straw", "./assets/images/sprites/materials/hay.png");
         this.load.image("ice", "./assets/images/sprites/materials/ice.png");
-        this.load.image("an_skin", "./assets/images/sprites/materials/skin.png");
+        this.load.image("animal_skin", "./assets/images/sprites/materials/skin.png");
         this.load.image("fang", "./assets/images/sprites/materials/fang.png");
         this.load.image("meat", "./assets/images/sprites/food/meat.png");
         this.load.image("brick", "./assets/images/sprites/materials/brick.png");
@@ -143,6 +143,8 @@ export default class Load extends Phaser.Scene {
         // herramientas
         this.load.image("stone_sword", "./assets/images/sprites/tools/stone_sword.png");
         this.load.image("metal_sword", "./assets/images/sprites/tools/metal_sword.png");
+        this.load.image("iron_sword", "./assets/images/sprites/tools/iron_sword.png");
+        this.load.image("ghost_sword", "./assets/images/sprites/tools/ghost_sword.png");
         this.load.image("torch", "./assets/images/sprites/tools/torch.png");
         this.load.image("stone_pick", "./assets/images/sprites/tools/stone_pickaxe.png");
         this.load.image("iron_pick", "./assets/images/sprites/tools/iron_pickaxe.png");
@@ -157,7 +159,6 @@ export default class Load extends Phaser.Scene {
         this.load.image("metal_armor", "./assets/images/sprites/tools/metal_armor.png");
         this.load.image("iron_armor", "./assets/images/sprites/tools/iron_armor.png");
         this.load.image("cockroach_armor", "./assets/images/sprites/tools/cockroach_armor.png");
-        this.load.image("ghost_sword", "./assets/images/sprites/tools/ghost_sword.png");
 
 
         // ingredientes (comida)
@@ -314,7 +315,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("bgYellow", "assets/mapa/tilesets/Background_Bleak-Yellow_TileSet.png");
         this.load.image("bgGreen", "assets/mapa/tilesets/Background_Green_TileSet.png");
         this.load.image("bgDark", "assets/mapa/tilesets/Background_Dark-Green_TileSet.png");
-        this.load.image("brick", "./assets/images/sprites/Materials/brick.png");
+        this.load.image("brick", "./assets/images/sprites/materials/brick.png");
         this.load.image("brickWall", "assets/mapa/tilesets/Brick-Wall_TileSet.png");      
         this.load.image("garbage",  "assets/mapa/tilesets/Garbage_TileSet.png");
         this.load.image("grassTop", "assets/mapa/tilesets/Grass_On-Top_TileSet.png");
@@ -329,7 +330,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("montana", "assets/mapa/tilesets/Montana.png");
         this.load.image("VenomTile", "assets/mapa/tilesets/Veneno_TileSet.png");
         this.load.image("MutedTile", "assets/mapa/tilesets/Background_Muted_TileSet.png");
-        this.load.spritesheet('burbuja', 'assets/mapa/tilesets/Burbuja.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('burbuja', 'assets/mapa/tilesets/burbuja.png', { frameWidth: 32, frameHeight: 32 });
         this.load.spritesheet("objetos", "assets/mapa/tilesets/Objetos_Ciudad.png" , { frameWidth: 192, frameHeight: 116 });
         this.load.spritesheet('Venom', 'assets/mapa/tilesets/Objetos_Veneno.png', { frameWidth: 64, frameHeight: 64 });
         this.load.tilemapTiledJSON('ciudad', 'assets/mapa/ciudad_destruida.json');    

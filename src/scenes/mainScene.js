@@ -350,8 +350,11 @@ export default class Animation extends Phaser.Scene {
         this.physics.add.collider(this.player, this.resourcesGroup, null, (player, resource) => !resource.traversable);
 
         //MERCADONA
-        this.mercadona = new Mercadona(this, 2080, 2560 , "mercadona").setScale(0.1);
+        this.mercadona = new Mercadona(this, 2100, 2560 , "mercadona").setScale(1).setOrigin(0.5, 1);
         this.interactGroup.add(this.mercadona);
+        this.mercadona.body.setImmovable(true);
+        this.physics.add.collider(this.player, this.mercadona);
+        this.physics.add.collider(this.enemiesGroup, this.mercadona);
 
         //ZONAS PARA CONSTRUIR LAS SALAS
         let contX = 920;
@@ -687,7 +690,6 @@ export default class Animation extends Phaser.Scene {
 
 
     update(t, dt) {
-        console.log(this.player.x, this.player.y);
         this.player.setDepth(10 + this.player.y / 10000);
 
         if(!this.freezeScene && this.flecha) {

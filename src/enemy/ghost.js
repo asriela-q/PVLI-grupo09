@@ -31,9 +31,6 @@ export default class Ghost extends Enemy {
 
         this.attacking = false;
 
-        // this.on('animationcomplete', (anim) => {
-        // if (anim.key.startsWith('ghostA')) this.endAttack();
-        // });
     }
 
     preUpdate(t, dt)
