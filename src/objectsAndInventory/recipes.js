@@ -98,7 +98,9 @@ var RECIPES_LIST = [
         craftable: false,
         numIngredients: 2,
         ing1: 'iron',
-        quant1: 10
+        quant1: 10,
+        ing2: 'animal_skin',
+        quant2: 3,
     },
     {
         //->Espada de hierro: 2 madera, 6 hierro.
