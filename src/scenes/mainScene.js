@@ -597,6 +597,38 @@ export default class Animation extends Phaser.Scene {
                 this.add.sprite(tile.getCenterX(), tile.getCenterY(), 'burbuja').setDepth(1).play({ key: 'burbuja', delay: Phaser.Math.Between(0, 1500) });
             }
         });
+
+        this.debugItemsKey = this.input.keyboard.addKey('I');
+        this.debugItemsKey.on('down', () => {
+        const ITEM_ENCYCLOPEDIA = this.cache.json.get("infoItems");
+        const px = this.player.x;
+        const py = this.player.y;
+
+        const debugItems = [
+            { id: "wood", amount: 2 },
+            { id: "stone", amount: 2 },
+            { id: "iron", amount: 2 },
+            { id: "brick", amount: 2 },
+            { id: "fabric", amount: 2 },
+            { id: "straw", amount: 2 },
+            { id: "metal", amount: 2 },
+            { id: "cotton", amount: 2 },
+            { id: "fang", amount: 2 },
+            { id: "ceramic", amount: 2 },
+            { id: "coal", amount: 2 },
+            { id: "clay", amount: 2 }
+        ];
+
+        debugItems.forEach(item => {
+            for (let i = 0; i < item.amount; i++) {
+                const offsetX = Phaser.Math.Between(-50, 50);
+                const offsetY = Phaser.Math.Between(-50, 50);
+                this.itemsGroup.add(
+                    new Item(this, px + offsetX, py + offsetY, item.id, item.id, ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE)
+                );
+            }
+        });
+    });
     }
 
 
