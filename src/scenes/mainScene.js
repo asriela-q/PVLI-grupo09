@@ -52,7 +52,7 @@ export default class Animation extends Phaser.Scene {
         this.mercadona;
         this.freezeScene = false;
         this.doubleDropChance = 0;
-
+        this.builtRooms = [];
     }
 
     init(data) {
@@ -211,11 +211,32 @@ export default class Animation extends Phaser.Scene {
             allowGravity: false
         });
 
+        // grupo con todos los objetos interactuables del juego
+        this.interactGroup = this.physics.add.group({
+            allowGravity: false,
+        });
+
         this.surpriseChestsGroup = this.physics.add.group({
             allowGravity: false,
         });
-        let chest1 = new Chest(this, 520, 400 + OFF_Y , "chests", 'WOODEN', this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH);
-        this.surpriseChestsGroup.add(chest1);
+        for (let i = 0; i < 12; i++) {
+            let randomX = Phaser.Math.Between(400, this.mapaCiudad.widthInPixels - 400);
+            let randomY = Phaser.Math.Between(400 + OFF_Y, this.mapaCiudad.heightInPixels * 0.65);
+
+            let chest = new Chest(this, randomX, randomY, "chests", 'WOODEN', this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH);
+
+            this.surpriseChestsGroup.add(chest);
+            this.interactGroup.add(chest);
+        }
+        for (let i = 0; i < 6; i++) {
+            let randomX = Phaser.Math.Between(400, this.mapaCiudad.widthInPixels - 400);
+            let randomY = Phaser.Math.Between(this.mapaCiudad.heightInPixels * 0.7, this.mapaCiudad.heightInPixels - 300);
+
+            let rareChest = new Chest(this, randomX, randomY, "chests", 'IRON', this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH)
+
+            this.surpriseChestsGroup.add(rareChest);
+            this.interactGroup.add(rareChest);
+        }
         
         //Grupo de Phaser para gestionar las físicas de los enemigos
         this.enemiesGroup = this.physics.add.group({
@@ -227,21 +248,29 @@ export default class Animation extends Phaser.Scene {
         this.physics.add.collider(this.enemiesGroup, this.basuraLayer);
         this.physics.add.collider(this.enemiesGroup, this.aguaLayer);
         this.physics.add.collider(this.enemiesGroup, this.colisiones);
-        //let enemy = new Dog(this, this.sys.game.canvas.width * 0.8, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
-        let enemy2 = new Ghost(this, this.sys.game.canvas.width, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
-        let enemy4 = new Cockroach(this, this.sys.game.canvas.width* 0.8, this.sys.game.canvas.height * 0.8+ OFF_Y , this.player, this.itemsGroup).setScale(0.3);
 
-        //this.enemiesGroup.add(enemy);
-        this.enemiesGroup.add(enemy2);
-        this.enemiesGroup.add(enemy4);
+       for (let i = 0; i < 7; i++) {
+            let randomX = Phaser.Math.Between(this.sys.game.canvas.width * -2.5, this.sys.game.canvas.width * 2.5);
+            let randomY = Phaser.Math.Between(this.sys.game.canvas.height * -2.5, this.sys.game.canvas.height * 2.5) + OFF_Y;
+    
+            let dog = new Dog(this, randomX, randomY, this.player, this.itemsGroup).setScale(0.3);
+            this.enemiesGroup.add(dog);
+        }
+        for (let i = 0; i < 10; i++) {
+            let randomX = Phaser.Math.Between(this.sys.game.canvas.width * -1.5, this.sys.game.canvas.width * 5);
+            let randomY = Phaser.Math.Between(this.sys.game.canvas.height *-1.5, this.sys.game.canvas.height * 5) + OFF_Y;
+    
+            let ghost = new Ghost(this, randomX, randomY, this.player, this.itemsGroup).setScale(0.3);
+            this.enemiesGroup.add(ghost);
+        }
+        for (let i = 0; i < 5; i++) {
+            let randomX = Phaser.Math.Between(400, this.mapaCiudad.widthInPixels - 400);
+            let randomY = Phaser.Math.Between(this.mapaCiudad.heightInPixels * 0.7, this.mapaCiudad.heightInPixels - 300);
+    
+            let cockroach = new Cockroach(this, randomX, randomY, this.player, this.itemsGroup).setScale(0.3);
+            this.enemiesGroup.add(cockroach);
+        }
 
-
-        // grupo con todos los objetos interactuables del juego
-        this.interactGroup = this.physics.add.group({
-            allowGravity: false,
-        });
-
-        this.interactGroup.add(chest1);
         puntosOrilla.forEach(punto => {
             const zona = this.add.zone(punto.x, punto.y, 50, 50);
             zona.interact = interactuarConLago;
@@ -315,11 +344,9 @@ export default class Animation extends Phaser.Scene {
         this.cam.followPl();
         
         //Creación de objetos
-        this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-                this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-                 this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "stone_shovel", "stone_shovel", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        this.itemsGroup.add(new Item(this, 1055, 1055+ OFF_Y , "torch", "torch", ITEM_ENCYCLOPEDIA));
-        //this.itemsGroup.add(new Item(this, 800, 800+ OFF_Y , "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+        this.itemsGroup.add(new Item(this, 1000, 1000 + OFF_Y , "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+        this.itemsGroup.add(new Item(this, 900, 1000+ OFF_Y , "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+        this.itemsGroup.add(new Item(this, 800, 1000+ OFF_Y , "stone_shovel", "stone_shovel", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
 
         // esto es para cratear una sala y probar brochachos
         for (let i = 0; i < 60; i++)  {
@@ -363,14 +390,119 @@ export default class Animation extends Phaser.Scene {
         if (this.savedGame) {
             const save = loadProgress();
             if (save) {
+                if (save.dayCounter !== undefined) {
+                    this.dayCounter = save.dayCounter;
+                }
                 this.player.x = save.player.x;
                 this.player.y = save.player.y;
                 this.player.currentLife = save.player.life;
                 this.player.currentStamina = save.player.stamina;
                 this.psyInventory.slots = save.inventory.slots;
                 this.psyInventory.blockedSlots = save.inventory.blockedSlots;
-            } 
-        } else this.psyInventory.slots.fill(null);
+                this.savedStorageSlots = save.storageChest;
+                
+                if (save.rooms && save.rooms.length > 0) {
+                    save.rooms.forEach(data => {
+                    // Buscamos usando instanceof buildSpace en vez de obj.texture.key
+                    const espacioOcupado = this.interactGroup.getChildren().find(
+                        obj => obj instanceof buildSpace && obj.x === data.x && obj.y === data.y
+                    );
+                    if (espacioOcupado) {
+                        this.interactGroup.remove(espacioOcupado, true, true);
+                    }
+
+                    // Creamos la habitación
+                    this.createRoom(data.room, data.x, data.y);
+
+                    // Restauramos su nivel en ROOMS_LIST
+                    const roomData = ROOMS_LIST.find(r => r.object === data.room);
+                    if (roomData && data.level) {
+                        roomData.activeLevel = data.level;
+                    }
+                });
+                }
+
+                if (save.items) {
+                    this.itemsGroup.clear(true, true); // Borra los objetos iniciales de prueba
+                    save.items.forEach(data => {
+                    const item = new Item(this, data.x, data.y, data.id, data.id, ITEM_ENCYCLOPEDIA).setScale(data.scale || OBJECT_SCALE);
+                    this.itemsGroup.add(item);
+                    });
+                }
+
+                if (save.resources) {
+                    const recursosActuales = this.resourcesGroup.getChildren();
+                    save.resources.forEach(data => {
+                    const recurso = recursosActuales[data.index];
+                    if (recurso) {
+                        recurso.hits = data.hits;
+                        if (!data.active) {
+                            recurso.setActive(false).setVisible(false);
+                        if (recurso.body) {
+                            recurso.body.enable = false;
+                        }
+                        }   
+                    }
+                });
+                }
+
+                if (save.chests) {
+                    this.surpriseChestsGroup.clear(true, true);
+                    save.chests.forEach(data => {
+                    const chest = new Chest(this, data.x, data.y, "chests", data.tier, this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH);
+                
+                    // Si el cofre ya estaba abierto/inactivo al guardar, lo desactivamos
+                    if (!data.active) {
+                        chest.setActive(false).setVisible(false);
+                    }
+                    this.surpriseChestsGroup.add(chest);
+                    this.interactGroup.add(chest);
+                    });
+                }
+
+                if (save.enemies) {
+                    this.enemiesGroup.getChildren().forEach(e => {
+                        if (e.lifeBar) e.lifeBar.destroy();
+                    });
+                    this.enemiesGroup.clear(true, true); // Borra los enemigos aleatorios iniciales
+                    save.enemies.forEach(data => {
+                    let enemy;
+
+                    if (data.key === "dog") {
+                        enemy = new Dog(this, data.x, data.y, this.player, this.itemsGroup);
+                    } else if (data.key === "ghost") {
+                        enemy = new Ghost(this, data.x, data.y, this.player, this.itemsGroup);
+                    } else if (data.key === "cockroach") {
+                        enemy = new Cockroach(this, data.x, data.y, this.player, this.itemsGroup);
+                    }
+
+                    if (enemy) {
+                        enemy.setScale(0.3);
+                        // Restauramos su vida si la propiedad existe
+                        if (data.life !== undefined) {
+                            enemy.currentLife = data.life; 
+                        }
+
+                        if (!data.active) {
+                        enemy.setActive(false).setVisible(false);
+                        if (enemy.body) enemy.body.enable = false;
+                            if (enemy.lifeBar) {
+                                enemy.lifeBar.destroy();
+                                enemy.lifeBar = null;
+                            }
+                        } else if (enemy.lifeBar) {
+                            enemy.lifeBar.updateBar(enemy.currentLife, enemy.maxLife);
+                        }           
+
+                        this.enemiesGroup.add(enemy);
+                    }
+                });
+            }
+        } 
+        } else {
+            this.psyInventory.slots.fill(null); 
+            ROOMS_LIST.forEach(r => r.activeLevel = 0);
+        }
 
         this.capaLuz = this.add.rectangle( 0, 0, w * 5, h * 5, 0xffffff).setAlpha(0).setOrigin(0, 0);
         this.capaLuz.setScrollFactor(0);
@@ -470,6 +602,7 @@ export default class Animation extends Phaser.Scene {
 
 
     update(t, dt) {
+        console.log(this.player.x, this.player.y);
         this.player.setDepth(10 + this.player.y / 10000);
 
         if(!this.freezeScene && this.flecha) {
@@ -526,8 +659,6 @@ export default class Animation extends Phaser.Scene {
             this.player.takeDamage(VENOM_DAMAGE);
             this.player.flashTint(0x44cc44, 300, 400);
         }
-
-       
     }   
     
 
@@ -653,7 +784,46 @@ export default class Animation extends Phaser.Scene {
     }
 
     saveGame() {
+        const itemsGuardados = this.itemsGroup.getChildren().filter(item => item.active).map(item => ({
+            id: item.itemId, 
+            x: item.x,
+            y: item.y,
+            scale: item.scaleX
+        }));
+
+        const cofresGuardados = this.surpriseChestsGroup.getChildren().map(chest => ({
+            x: chest.x,
+            y: chest.y,
+            type: chest.chestTier,
+            active: chest.active
+        }));
+
+        const enemigosGuardados = this.enemiesGroup.getChildren().map(enemy => ({
+            key: enemy.key, 
+            x: enemy.x,
+            y: enemy.y,
+            life: enemy.currentLife, 
+            active: enemy.active
+        }));
+
+        const habitacionesGuardadas = this.builtRooms.map(built => {
+            const roomData = ROOMS_LIST.find(r => r.object === built.room);
+            return {
+                room: built.room,
+                x: built.x,
+                y: built.y,
+                level: roomData ? roomData.activeLevel : 1
+            };
+        });
+
+        const recursosGuardados = this.resourcesGroup.getChildren().map((recurso, index) => ({
+            index: index,
+            hits: recurso.hits,
+            active: recurso.active
+        }));
+
         const estado = {
+            dayCounter: this.dayCounter,
             player: {
                 x: this.player.x,
                 y: this.player.y,
@@ -663,8 +833,15 @@ export default class Animation extends Phaser.Scene {
             inventory: {
                 slots: this.psyInventory.slots,
                 blockedSlots: this.psyInventory.blockedSlots
-            }
+            },
+            storageChest: this.chestStorage ? this.chestStorage.slots : null,
+            items: itemsGuardados,
+            chests: cofresGuardados,
+            enemies: enemigosGuardados,
+            rooms: habitacionesGuardadas,
+            resources: recursosGuardados
         };
+
         saveProgress(estado);
 
         if (this.saveText) {
@@ -699,6 +876,9 @@ export default class Animation extends Phaser.Scene {
 
     // crea las habitaciones (se llama desde el buildspace justo antes de que se destruya)
     createRoom(room, posX, posY) {
+        if (!this.builtRooms.some(r => r.room === room)) {
+            this.builtRooms.push({ room: room, x: posX, y: posY });
+        }
         const roomToCraft = ROOMS_LIST.find(r => r.object === room);
         roomToCraft.activeLevel = 1;
         if (room === "kitchen") {
@@ -721,6 +901,9 @@ export default class Animation extends Phaser.Scene {
             const storageRoom = new Room(this, posX, posY, "storage_room", this.psyInventory, "storage_room").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH).setOrigin(0.5, 0.5);
             this.interactGroup.add(storageRoom);
             this.chestStorage = new StorageRoom(8, this.psyInventory.ITEM_ENCYCLOPEDIA);
+            if (this.savedStorageSlots) {
+                this.chestStorage.slots = this.savedStorageSlots;
+            }
             const storagChest = new StorageChest(this, posX + 45, posY - 35, "storageChest", this.psyInventory, this.chestStorage).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH).setOrigin(0.5, 0.5);
             this.interactGroup.add(storagChest);
         }

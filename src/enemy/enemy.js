@@ -184,7 +184,7 @@ constructor(scene, x, y, texture, vel, chaseVel, damage, defense, life, cooldown
         }
 
         for (let i = 0; i < nItems; i++)
-            this.group.add(new Item(this.scene, this.x, this.y, this.ITEM_ENCYCLOPEDIA[data].texture, data, this.ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.group.add(new Item(this.scene, this.x, this.y, this.ITEM_ENCYCLOPEDIA[data].texture, data, this.ITEM_ENCYCLOPEDIA).setScale(1.5));
         return true;
     }
 

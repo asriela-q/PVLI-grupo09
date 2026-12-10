@@ -58,7 +58,7 @@ export default class Chest extends Phaser.GameObjects.Sprite {
         }
 
         for (let i = 0; i < nItems; i++)
-            this.group.add(new Item(this.scene, this.x, this.y, this.ITEM_ENCYCLOPEDIA[item].texture, item, this.ITEM_ENCYCLOPEDIA).setScale(0.15));
+            this.group.add(new Item(this.scene, this.x, this.y, this.ITEM_ENCYCLOPEDIA[item].texture, item, this.ITEM_ENCYCLOPEDIA).setScale(1.5));
         
         this.setActive(false).setVisible(false);
         if (this.body) {
