@@ -107,6 +107,7 @@ export default class Load extends Phaser.Scene {
         this.load.spritesheet("cofre",  "assets/images/sprites/map_objects/cofreSprite.png" , { frameWidth: 64, frameHeight: 64 });
         this.load.image("grill", "./assets/images/sprites/map_objects/grill.png");
         this.load.image("box", "./assets/images/sprites/map_objects/box.png");
+        this.load.image("pan", "./assets/images/sprites/map_objects/pan.png");
 
         // interfaz de crafting (tanto objetos como salas) 
         this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");

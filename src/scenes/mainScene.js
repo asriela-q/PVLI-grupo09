@@ -734,17 +734,22 @@ export default class Animation extends Phaser.Scene {
         }
     }
 
-    //no va
     VenomDamage(t, dt)
     {
         if (!this.venenoLayer) return;
-        const x = this.player.body.center.x;
-        const y = this.player.body.bottom -2; 
+        const x = this.player.x;
+        const y = this.player.y + 30; 
+        
         const tile= this.venenoLayer.getTileAtWorldXY(x,y);
-        const InVenom = !!tile;
-        if(tile)
+        if(tile) 
         {
-            this.timePoisoned = t + DURATION;
+            const pos = tile.tileset.getTileTextureCoordinates(tile.index);
+            //los pies dentro del tile
+            const dentroX = Math.floor(x - tile.pixelX);
+            const dentroY = Math.floor(y - tile.pixelY);
+            //leer el color
+            const color = this.textures.getPixel(pos.x + dentroX, pos.y + dentroY, 'VenomTile');
+            if(color && color.green - color.red > 40) this.timePoisoned = t + DURATION;
         }
 
         if( t < (this.timePoisoned ) &&  t >= this.nextVenomHit )
