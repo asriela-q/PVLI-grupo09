@@ -43,6 +43,23 @@ const DURATION = 2500;
 const RYTHM = 700;
 const OBJECT_SCALE = 1.5;
 
+// variables para el spawn de enemigos (please save me)
+const ENEMY_POS = {
+    dog: [
+        { x: 400, y: 784, patrol: [{ x: 400, y: 784 }, { x: 256, y: 880 }, { x: 320, y: 608 }] },
+
+    ],
+    ghost: [
+        { x: 1168, y: 720, patrol: [{ x: 1168, y: 720 }, { x: 1264, y: 560 }, { x: 1312, y: 848 }] },
+
+    ],
+    cockroach: [
+        { x: 336, y: 4432, patrol: [{ x: 336, y: 4432 }, { x: 128, y: 4464 }, { x: 304, y: 4272 }, { x: 480, y: 4384 }] },
+
+    ],
+};
+const ENEMY_CLASSES = { dog: Dog, ghost: Ghost, cockroach: Cockroach }; // var con todas las clases de lo enemigos
+
 export default class Animation extends Phaser.Scene {
 
     constructor() {
@@ -242,7 +259,15 @@ export default class Animation extends Phaser.Scene {
         this.physics.add.collider(this.enemiesGroup, this.aguaLayer);
         this.physics.add.collider(this.enemiesGroup, this.colisiones);
 
-       for (let i = 0; i < 7; i++) {
+        for (let key in ENEMY_SPAWNS) {
+            ENEMY_SPAWNS[key].forEach(spawn => {
+                const enemy = new ENEMY_CLASSES[key](this, spawn.x, spawn.y, this.player, this.itemsGroup).setScale(0.3);
+                this.setPatrol(enemy, spawn.patrol);
+                this.enemiesGroup.add(enemy);
+            });
+        }
+
+       /*for (let i = 0; i < 7; i++) {
             let randomX = Phaser.Math.Between(this.sys.game.canvas.width * -2.5, this.sys.game.canvas.width * 2.5);
             let randomY = Phaser.Math.Between(this.sys.game.canvas.height * -2.5, this.sys.game.canvas.height * 2.5) + OFF_Y;
     
@@ -262,7 +287,7 @@ export default class Animation extends Phaser.Scene {
     
             let cockroach = new Cockroach(this, randomX, randomY, this.player, this.itemsGroup).setScale(0.3);
             this.enemiesGroup.add(cockroach);
-        }
+        }*/
 
         puntosOrilla.forEach(punto => {
             const zona = this.add.zone(punto.x, punto.y, 50, 50);
@@ -478,6 +503,8 @@ export default class Animation extends Phaser.Scene {
 
                     if (enemy) {
                         enemy.setScale(0.3);
+                        const spawn = ENEMY_SPAWNS[data.key][cargados[data.key]++];
+                        if (spawn) this.setPatrol(enemy, spawn.patrol);
                         if (data.life !== undefined) {
                             enemy.currentLife = data.life; 
                         }
@@ -629,6 +656,16 @@ export default class Animation extends Phaser.Scene {
             }
         });
     });
+    }
+
+    // funcion auxiliar para cambiar el patrol de los enemigos
+    setPatrol(enemy, points) {
+        if (!points || !enemy.status) {
+            console.log("holiii este enemigo es tonto y no pdo cambiar el patrol");
+            return;
+        }
+        enemy.status.patrolPoints = points;
+        enemy.status.index = 0;
     }
 
 
