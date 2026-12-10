@@ -47,15 +47,31 @@ const OBJECT_SCALE = 1.5;
 const ENEMY_POS = {
     dog: [
         { x: 400, y: 784, patrol: [{ x: 400, y: 784 }, { x: 256, y: 880 }, { x: 320, y: 608 }] },
-
+        { x: 2768, y: 3344, patrol: [{ x: 2768, y: 3344 }, { x: 2624, y: 3440 }, { x: 2784, y: 3200 }] },
+        { x: 144, y: 3408, patrol: [{ x: 144, y: 3408 }, { x: 112, y: 3264 }, { x: 304, y: 3392 }] },
+        { x: 2320, y: 1360, patrol: [{ x: 2320, y: 1360 }, { x: 2112, y: 1440 }, { x: 2304, y: 1168 }] },
+        { x: 1616, y: 144, patrol: [{ x: 1616, y: 144 }, { x: 1408, y: 96 }, { x: 1824, y: 64 }] },
+        { x: 1744, y: 2512, patrol: [{ x: 1744, y: 2512 }, { x: 1856, y: 2320 }, { x: 1920, y: 2624 }] },
+        { x: 400, y: 2256, patrol: [{ x: 400, y: 2256 }, { x: 400, y: 2464 }, { x: 256, y: 2176 }] },
     ],
     ghost: [
         { x: 1168, y: 720, patrol: [{ x: 1168, y: 720 }, { x: 1264, y: 560 }, { x: 1312, y: 848 }] },
-
+        { x: 1616, y: 5072, patrol: [{ x: 1616, y: 5072 }, { x: 1424, y: 5088 }, { x: 1664, y: 4912 }] },
+        { x: 2832, y: 2768, patrol: [{ x: 2832, y: 2768 }, { x: 3008, y: 2720 }, { x: 2752, y: 2896 }] },
+        { x: 208, y: 3280, patrol: [{ x: 208, y: 3280 }, { x: 352, y: 3344 }, { x: 128, y: 3440 }, { x: 96, y: 3168 }] },
+        { x: 2320, y: 1424, patrol: [{ x: 2320, y: 1424 }, { x: 2128, y: 1488 }, { x: 2304, y: 1248 }] },
+        { x: 336, y: 4624, patrol: [{ x: 336, y: 4624 }, { x: 384, y: 4448 }, { x: 480, y: 4640 }] },
+        { x: 2256, y: 208, patrol: [{ x: 2256, y: 208 }, { x: 2144, y: 352 }, { x: 2096, y: 80 }, { x: 2352, y: 80 }] },
+        { x: 272, y: 1488, patrol: [{ x: 272, y: 1488 }, { x: 256, y: 1312 }, { x: 432, y: 1504 }] },
+        { x: 1744, y: 3920, patrol: [{ x: 1744, y: 3920 }, { x: 1584, y: 4064 }, { x: 1600, y: 3744 }] },
+        { x: 1744, y: 2448, patrol: [{ x: 1744, y: 2448 }, { x: 1904, y: 2384 }, { x: 1760, y: 2608 }] },
     ],
     cockroach: [
         { x: 336, y: 4432, patrol: [{ x: 336, y: 4432 }, { x: 128, y: 4464 }, { x: 304, y: 4272 }, { x: 480, y: 4384 }] },
-
+        { x: 2320, y: 4816, patrol: [{ x: 2320, y: 4816 }, { x: 2128, y: 4912 }, { x: 2304, y: 4672 }] },
+        { x: 1424, y: 4112, patrol: [{ x: 1424, y: 4112 }, { x: 1360, y: 4304 }, { x: 1248, y: 3968 }] },
+        { x: 1488, y: 5008, patrol: [{ x: 1488, y: 5008 }, { x: 1472, y: 4816 }, { x: 1632, y: 5024 }] },
+        { x: 784, y: 5008, patrol: [{ x: 784, y: 5008 }, { x: 608, y: 5008 }, { x: 752, y: 4864 }] },
     ],
 };
 const ENEMY_CLASSES = { dog: Dog, ghost: Ghost, cockroach: Cockroach }; // var con todas las clases de lo enemigos
@@ -259,8 +275,8 @@ export default class Animation extends Phaser.Scene {
         this.physics.add.collider(this.enemiesGroup, this.aguaLayer);
         this.physics.add.collider(this.enemiesGroup, this.colisiones);
 
-        for (let key in ENEMY_SPAWNS) {
-            ENEMY_SPAWNS[key].forEach(spawn => {
+        for (let key in ENEMY_POS) {
+            ENEMY_POS[key].forEach(spawn => {
                 const enemy = new ENEMY_CLASSES[key](this, spawn.x, spawn.y, this.player, this.itemsGroup).setScale(0.3);
                 this.setPatrol(enemy, spawn.patrol);
                 this.enemiesGroup.add(enemy);
@@ -490,6 +506,7 @@ export default class Animation extends Phaser.Scene {
                         if (e.lifeBar) e.lifeBar.destroy();
                     });
                     this.enemiesGroup.clear(true, true); // Borra los enemigos aleatorios iniciales
+                    const enemiesInMap = { dog: 0, ghost: 0, cockroach: 0 };
                     save.enemies.forEach(data => {
                     let enemy;
 
@@ -503,7 +520,7 @@ export default class Animation extends Phaser.Scene {
 
                     if (enemy) {
                         enemy.setScale(0.3);
-                        const spawn = ENEMY_SPAWNS[data.key][cargados[data.key]++];
+                        const spawn = ENEMY_POS[data.key][enemiesInMap[data.key]++];
                         if (spawn) this.setPatrol(enemy, spawn.patrol);
                         if (data.life !== undefined) {
                             enemy.currentLife = data.life; 
