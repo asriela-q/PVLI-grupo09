@@ -19,6 +19,8 @@ El juego cuenta la historia de una ciudad que fue arrasada por una catástrofe, 
 | Abrir el menú de pausa   | Espacio |
 | Salir de las interfaces   | Q |
 | Guardar partida   | G |
+| Desequipar herramienta/Quitar objetos de un slot del inventario | Clic derecho |
+| Salir de pantalla completa | Esc |
 ## Capturas de pantalla
 <table>
   <tr>
