@@ -464,6 +464,12 @@ export default class Animation extends Phaser.Scene {
                 });
                 }
 
+                if (save.deathStone) { 
+                    this.player.deathStone = new DeathStone(this, save.deathStone.x, save.deathStone.y, "deathStone", this.psyInventory).setScale(0.15).setDepth(OBJ_DEPTH + 40);
+                    this.player.deathStone.onDeathItems = save.deathStone.onDeathItems || []; 
+                    this.interactGroup.add(this.player.deathStone);
+                }
+
                 if (save.items) {
                     this.itemsGroup.clear(true, true); // Borra los objetos iniciales
                     save.items.forEach(data => {
@@ -487,6 +493,7 @@ export default class Animation extends Phaser.Scene {
                     }
                 });
                 }
+                
 
                 if (save.chests) {
                     this.surpriseChestsGroup.clear(true, true);
@@ -909,6 +916,12 @@ export default class Animation extends Phaser.Scene {
             active: recurso.active
         }));
 
+        const lapidaGuardada = (this.player.deathStone && this.player.deathStone.active) ? {
+            x: this.player.deathStone.x,
+            y: this.player.deathStone.y,
+            onDeathItems: this.player.deathStone.onDeathItems 
+        } : null;
+
         const estado = {
             dayCounter: this.dayCounter,
             player: {
@@ -931,7 +944,8 @@ export default class Animation extends Phaser.Scene {
             chests: cofresGuardados,
             enemies: enemigosGuardados,
             rooms: habitacionesGuardadas,
-            resources: recursosGuardados
+            resources: recursosGuardados,
+            deathStone: lapidaGuardada,
         };
 
         saveProgress(estado);
