@@ -14,7 +14,9 @@ El juego cuenta la historia de una ciudad que fue arrasada por una catástrofe, 
 | Correr | LSHIFT | 
 | Abrir el inventario | E | 
 | Interactuar   | F | 
-| Atacar   | Clic izquierdo | 
+| Atacar/Acción con herramienta  | Clic izquierdo | 
+| Abrir el menú de pausa   | Espacio |
+| Salir de las interfaces   | Q |
 ## Capturas de pantalla
 <table>
   <tr>
