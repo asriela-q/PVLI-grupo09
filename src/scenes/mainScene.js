@@ -319,7 +319,7 @@ export default class Animation extends Phaser.Scene {
                 this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
                  this.itemsGroup.add(new Item(this, 1000, 1000+ OFF_Y , "stone_shovel", "stone_shovel", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 1055, 1055+ OFF_Y , "torch", "torch", ITEM_ENCYCLOPEDIA));
-        this.itemsGroup.add(new Item(this, 800, 800+ OFF_Y , "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+        //this.itemsGroup.add(new Item(this, 800, 800+ OFF_Y , "coal", "coal", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
 
         // esto es para cratear una sala y probar brochachos
         for (let i = 0; i < 60; i++)  {
@@ -484,7 +484,7 @@ export default class Animation extends Phaser.Scene {
             if (this.player.deathStone != undefined) this.player.deathStone.destroy();
             
             // creamos y llenamos la deathStone del jugador
-            this.player.deathStone = new DeathStone(this, this.player.x, this.player.y, "deathStone", this.psyInventory).setScale(0.15).setDepth(OBJ_DEPTH + 100);
+            this.player.deathStone = new DeathStone(this, this.player.x, this.player.y, "deathStone", this.psyInventory).setScale(0.15).setDepth(OBJ_DEPTH + 40);
             this.interactGroup.add(this.player.deathStone);
             this.player.deathStone.fillDeath();
 
@@ -737,9 +737,9 @@ export default class Animation extends Phaser.Scene {
             this.interactGroup.add(craftingTable);
         }
         else if (room === "armory") {
-            const armory = new Room(this, posX, posY, "armory", this.psyInventory, "armory").setScale(0.15).setDepth(ROOM_DEPTH).setOrigin(0.5, 0.5);
+            const armory = new Room(this, posX, posY, "armory", this.psyInventory, "armory").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH).setOrigin(0.5, 0.5);
             this.interactGroup.add(armory);
-            const anvil = new Anvil(this, posX + 30, posY - 20, "anvil", this.player, this.stats).setScale(0.15).setDepth(OBJ_DEPTH).setOrigin(0.5, 0.5);
+            const anvil = new Anvil(this, posX + 30, posY - 20, "anvil", this.player, this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH).setOrigin(0.5, 0.5);
             this.interactGroup.add(anvil);
         }
     }
