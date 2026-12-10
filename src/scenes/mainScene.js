@@ -403,7 +403,6 @@ export default class Animation extends Phaser.Scene {
                 
                 if (save.rooms && save.rooms.length > 0) {
                     save.rooms.forEach(data => {
-                    // Buscamos usando instanceof buildSpace en vez de obj.texture.key
                     const espacioOcupado = this.interactGroup.getChildren().find(
                         obj => obj instanceof buildSpace && obj.x === data.x && obj.y === data.y
                     );
@@ -423,7 +422,7 @@ export default class Animation extends Phaser.Scene {
                 }
 
                 if (save.items) {
-                    this.itemsGroup.clear(true, true); // Borra los objetos iniciales de prueba
+                    this.itemsGroup.clear(true, true); // Borra los objetos iniciales
                     save.items.forEach(data => {
                     const item = new Item(this, data.x, data.y, data.id, data.id, ITEM_ENCYCLOPEDIA).setScale(data.scale || OBJECT_SCALE);
                     this.itemsGroup.add(item);
@@ -451,9 +450,11 @@ export default class Animation extends Phaser.Scene {
                     save.chests.forEach(data => {
                     const chest = new Chest(this, data.x, data.y, "chests", data.tier, this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH);
                 
-                    // Si el cofre ya estaba abierto/inactivo al guardar, lo desactivamos
                     if (!data.active) {
                         chest.setActive(false).setVisible(false);
+                        if (chest.body) {
+                            chest.body.enable = false; 
+                        }
                     }
                     this.surpriseChestsGroup.add(chest);
                     this.interactGroup.add(chest);
@@ -478,7 +479,6 @@ export default class Animation extends Phaser.Scene {
 
                     if (enemy) {
                         enemy.setScale(0.3);
-                        // Restauramos su vida si la propiedad existe
                         if (data.life !== undefined) {
                             enemy.currentLife = data.life; 
                         }
@@ -794,7 +794,7 @@ export default class Animation extends Phaser.Scene {
         const cofresGuardados = this.surpriseChestsGroup.getChildren().map(chest => ({
             x: chest.x,
             y: chest.y,
-            type: chest.chestTier,
+            tier: chest.chestTier,
             active: chest.active
         }));
 
