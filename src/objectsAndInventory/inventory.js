@@ -191,7 +191,28 @@ export default class Inventory {
                 itemIcono.setDisplaySize(slotSize * 0.8, slotSize * 0.8).setInteractive();
                 container.add(itemIcono);
 
-                itemIcono.on("pointerdown", () => {
+                itemIcono.on("pointerdown", (pointer) => {
+                    if (pointer.rightButtonDown()) {
+                    if (player) {
+                        if (player.equippedItem && player.equippedItem.slotIndex === i) {
+                            player.equippedItem = null;
+                            player.bonusAttack = 0;
+                            player.updateEquipedItem();
+                        }
+                        if (player.equippedArmor && player.equippedArmor.slotIndex === i) {
+                            player.equippedArmor = null;
+                            player.bonusDefense = 0;
+                            player.updateArmor();
+                        }
+                    }
+
+                    this.slots[i] = null;
+
+                    this.renderInventory(scene, container, player, scale, false, isCrafting);
+                    return;
+                }
+
+
                     const itemInfo = this.ITEM_ENCYCLOPEDIA[item.id];
 
                     if (itemInfo.type === "food") { //Si el objeto es comida se consume 
