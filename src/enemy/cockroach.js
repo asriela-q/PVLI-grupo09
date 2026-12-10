@@ -30,10 +30,6 @@ constructor(scene, x, y, player, itemGroup, patrolPoints)
         this.attackFrameSize = 216;
 
         this.attacking = false;
-
-        // this.on('animationcomplete', (anim) => {
-        //     if (anim.key.startsWith('roachA')) this.endAttack();
-        // });
     }
 
     preUpdate(t, dt)

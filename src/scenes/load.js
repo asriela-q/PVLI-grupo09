@@ -151,6 +151,8 @@ export default class Load extends Phaser.Scene {
         this.load.image("metal_armor", "./assets/images/sprites/tools/metal_armor.png");
         this.load.image("iron_armor", "./assets/images/sprites/tools/iron_armor.png");
         this.load.image("cockroach_armor", "./assets/images/sprites/tools/cockroach_armor.png");
+        this.load.image("ghost_sword", "./assets/images/sprites/tools/ghost_sword.png");
+
 
         // ingredientes (comida)
         this.load.image("apple", "./assets/images/sprites/food/apple.png");
