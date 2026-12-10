@@ -103,12 +103,10 @@ export default class ArmoryUI extends Phaser.Scene {
         const maxTier = up.values.length;
         const state = armory.checkUpgrade(up.id);
         const room = ROOMS_LIST.find(r => r.object === 'armory');
-
-
         const card = this.add.container(x, y);
 
         // creacion d la carta como tal (el visual)
-        const frame = this.add.rectangle(0, 0, CARD_W, CARD_H, CARD_FILL).setOrigin(0, 0).setStrokeStyle(4, BRD_CLR[index]);
+        const frame = this.add.rectangle(0, 0, CARD_W, CARD_H, CARD_FILL).setOrigin(0, 0).setStrokeStyle(4, BRD_CLR[index]).setAlpha(0.75);
         card.add(frame);
 
         // añadimos el texto de la upgrade

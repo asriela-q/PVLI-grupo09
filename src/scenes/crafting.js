@@ -103,11 +103,14 @@ export default class Animation extends Phaser.Scene {
         this.renderInventory(cont);
     }
 
-    renderRecipe(recipe, cont, isRoom = false) {
+    renderRecipe(recipe, cont, isRoom = false, lvl = 0) {
         // se renderiza la imagen del objeto de la receta
         let object;
         if (isRoom) {
-            let obj = recipe.object + "lvl3";
+            let obj = recipe.object + "craft";
+            if (lvl > 0) {
+                obj = recipe.object + "lvl" + lvl;
+            }
             object = this.add.image(25, cont + 5, obj).setOrigin(0, 0).setScale(ROOM_SCALE);
         }  
         else object = this.add.image(45, cont + 20, recipe.object).setOrigin(0, 0).setScale(OBJECT_SCALE);
@@ -256,7 +259,7 @@ export default class Animation extends Phaser.Scene {
             this.recipesContainer.add(square);
         } 
 
-        this.renderRecipe(room, 20, true);
+        this.renderRecipe(room, 20, true, room.activeLevel + 1);
         this.renderInventory(20 + SQUARE_DISTANCE);
     }
 

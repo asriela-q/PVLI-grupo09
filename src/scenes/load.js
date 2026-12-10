@@ -111,6 +111,12 @@ export default class Load extends Phaser.Scene {
         // interfaz de crafting (tanto objetos como salas) 
         this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");
         this.load.image("green", "./assets/images/sprites/UI/craftUI/green.png");
+        this.load.image("kitchencraft", "./assets/images/sprites/map_objects/kitchencraft.png");
+        this.load.image("bedroomcraft", "./assets/images/sprites/map_objects/bedroomcraft.png");
+        this.load.image("workshopcraft", "./assets/images/sprites/map_objects/workshopcraft.png");
+        this.load.image("bathroomcraft", "./assets/images/sprites/map_objects/bathroomcraft.png");
+        this.load.image("storage_roomcraft", "./assets/images/sprites/map_objects/storage_roomcraft.png");
+        this.load.image("armorycraft", "./assets/images/sprites/map_objects/armorycraft.png");
 
         // objetos
         this.load.image("coal", "./assets/images/sprites/materials/coal.png");

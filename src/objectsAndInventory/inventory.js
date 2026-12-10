@@ -273,7 +273,7 @@ export default class Inventory {
             let posX = separation + col * (slotSize + separation);
             let posY = separation + row * (slotSize + separation);
 
-            const slotVisual = scene.add.rectangle(posX, posY, slotSize, slotSize, bloqueado? 0x555555:0xffffff, 1).setOrigin(0);
+            const slotVisual = scene.add.rectangle(posX, posY, slotSize, slotSize, bloqueado? 0x555555:0xffffff, 1).setOrigin(0).setAlpha(0.75);
             slotVisual.setInteractive();
             container.add(slotVisual); 
             //Si el item existe indicamos su imagen y cantidad
