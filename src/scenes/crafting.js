@@ -103,7 +103,7 @@ export default class Animation extends Phaser.Scene {
         this.renderInventory(cont);
     }
 
-    renderRecipe(recipe, cont, isRoom = false, lvl = 0) {
+    renderRecipe(recipe, cont, isRoom = false, lvl = 0, ing1 = null, ing2 = null, quant1 = null, quant2 = null) {
         // se renderiza la imagen del objeto de la receta
         let object;
         let name;
@@ -112,18 +112,18 @@ export default class Animation extends Phaser.Scene {
             if (lvl > 0) {
                 obj = recipe.object + "lvl" + lvl;
             }
-            object = this.add.image(25, cont + 10, obj).setOrigin(0, 0).setScale(ROOM_SCALE);
+            object = this.add.image(25, cont + 5, obj).setOrigin(0, 0).setScale(ROOM_SCALE);
         }  
         else {
-            object = this.add.image(45, cont + 5, recipe.object).setOrigin(0, 0).setScale(OBJECT_SCALE);
+            object = this.add.image(45, cont + 10, recipe.object).setOrigin(0, 0).setScale(OBJECT_SCALE);
             name = this.add.text(70, cont + 70, recipe.object, { fontFamily: FONT, fontSize: "10px", color: "#ffffff" }).setOrigin(0.5, 0)
         }   
         // se renderizan los objetos necesarios para la receta
         // nota: esto esta floperisimo pero genuinamente no se como hacerlo de otra manera pq con un array no me lee el dato no se por que
-        let ingredient1 = this.add.image(135, cont + 20, recipe.ing1).setOrigin(0, 0).setScale(OBJECT_SCALE);
-        let num1 = this.add.text(195, cont + 70, recipe.quant1, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
-        let ingredient2 = this.add.image(210, cont + 20, recipe.ing2).setOrigin(0, 0).setScale(OBJECT_SCALE);
-        let num2 = this.add.text(270, cont + 70, recipe.quant2, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
+        let ingredient1 = this.add.image(135, cont + 20, ing1 || recipe.ing1).setOrigin(0, 0).setScale(OBJECT_SCALE);
+        let num1 = this.add.text(195, cont + 70, quant1 || recipe.quant1, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
+        let ingredient2 = this.add.image(210, cont + 20, ing2 || recipe.ing2).setOrigin(0, 0).setScale(OBJECT_SCALE);
+        let num2 = this.add.text(270, cont + 70, quant2 || recipe.quant2, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
 
         if (isRoom) this.recipesContainer.add([object, ingredient1, ingredient2, num1, num2]);
         else this.recipesContainer.add([object, name, ingredient1, ingredient2, num1, num2]);
@@ -266,7 +266,7 @@ export default class Animation extends Phaser.Scene {
             this.recipesContainer.add(square);
         } 
 
-        this.renderRecipe(room, 20, true, room.activeLevel + 1);
+        this.renderRecipe(room, 20, true, room.activeLevel + 1, ing1, ing2, quant1, quant2);
         this.renderInventory(20 + SQUARE_DISTANCE);
     }
 

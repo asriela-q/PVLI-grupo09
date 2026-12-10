@@ -246,7 +246,7 @@
         "texture": "pineapple",
         "stackable": true, 
         "maxStack": 15, 
-        "foodPoints": 30,
+        "foodPoints": 15,
         "type": "food" 
     },
     "candy" : {
@@ -254,7 +254,7 @@
         "texture": "candy",
         "stackable": true, 
         "maxStack": 15, 
-        "foodPoints": 30,
+        "foodPoints": 10,
         "type": "food" 
     },
     "pepper" : {
@@ -262,7 +262,7 @@
         "texture": "pepper",
         "stackable": true, 
         "maxStack": 15, 
-        "foodPoints": 30,
+        "foodPoints": 5,
         "type": "food" 
     },
     "straw" : {
@@ -343,7 +343,7 @@
         "name": "energy_bar", 
         "texture": "energy_bar",
         "stackable": false, 
-        "foodPoints": 30,
+        "foodPoints": 40,
         "type": "food" 
     },
     "vegan_sandwich" : {
@@ -357,7 +357,7 @@
         "name": "macedonia", 
         "texture": "macedonia",
         "stackable": false, 
-        "foodPoints": 20,
+        "foodPoints": 30,
         "type": "food" 
     },
     "escalope" : {
@@ -371,14 +371,14 @@
         "name": "whole_wheat_bread", 
         "texture": "whole_wheat_bread",
         "stackable": false, 
-        "foodPoints": 30,
+        "foodPoints": 20,
         "type": "food" 
     },
     "pineapple_juice" : {
         "name": "pineapple_juice", 
         "texture": "pineapple_juice",
         "stackable": false, 
-        "foodPoints": 10,
+        "foodPoints": 15,
         "type": "food" 
     },
     "sandwich" : {
