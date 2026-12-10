@@ -151,25 +151,24 @@ export default class Inventory {
     renderCraft(scene, x, y) {
         const container = scene.add.container(x, y);
         container.setDepth(1000);
-        this.renderInventory(scene, container, null, 2);
+        this.renderInventory(scene, container, null, 2, false, true);
         return container;
     }
 
     /*
     Método que construye la cuadrícula del inventario y maneja los clics a los objeyos que se encuentran en él
     */
-    renderInventory(scene, container, player, scale, eatenFood = false) {
+    renderInventory(scene, container, player, scale, eatenFood = false, isCrafting = false) {
         //Sirve para que se actualice mientras se renderiza el inventario
-        if (!eatenFood)
-            container.removeAll(true);
-
-        const bg = scene.add.rectangle(0, 0, 425, 425, 0x000000, 1).setOrigin(0).setScale(0.53 * scale);
-        container.add(bg);
+        if (!eatenFood) container.removeAll(true);
+        if (!isCrafting) {
+            const bg = scene.add.rectangle(0, 0, 425, 425, 0x000000, 1).setOrigin(0).setScale(0.53 * scale);
+            container.add(bg);
+        }   
 
         const totalCols = 4; //Columnas totales, luego esto se usa para calcular las filas   
         const slotSize = 50 * scale; //Tamaño en píxeles de cada cuadrícula del inventario     
         const separation = 5 * scale; //Separación entre cuadrados      
-
         
         for (let i = 0; i < this.slots.length; i++) {
             const bloqueado = this.blockedSlots[i];
@@ -183,6 +182,7 @@ export default class Inventory {
             let posY = separation + row * (slotSize + separation);
 
             const slotVisual = scene.add.rectangle(posX, posY, slotSize, slotSize, bloqueado? 0x555555:0xffffff, 1).setOrigin(0);
+            if (isCrafting) slotVisual.setAlpha(0.75);
             slotVisual.setInteractive();
             container.add(slotVisual); 
             //Si el item existe indicamos su imagen y cantidad

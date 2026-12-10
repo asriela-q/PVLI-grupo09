@@ -75,6 +75,12 @@ export default class Load extends Phaser.Scene {
         // backgrounds
         this.load.image("bg", "./assets/images/sprites/UI/backgrounds/meimei.jpg");
         this.load.image("creditsbg", "./assets/images/sprites/UI/backgrounds/creditsbg.jpg");
+        this.load.image("craftbg", "./assets/images/sprites/UI/backgrounds/meowl.jpg");
+        this.load.image("roombg", "./assets/images/sprites/UI/backgrounds/neko.jpg");
+        this.load.image("cookingbg", "./assets/images/sprites/UI/backgrounds/kawaii_cooking.png");
+        this.load.image("lvlupbg", "./assets/images/sprites/UI/backgrounds/mefr.jpg");
+        this.load.image("storageRoomBg", "./assets/images/sprites/UI/backgrounds/owo.jpg");
+        this.load.image("armoryCraftBg", "./assets/images/sprites/UI/backgrounds/helplmao.jpg");
 
         // interfaz
         this.load.image("button", "./assets/images/placeholders/button.png");
@@ -102,15 +108,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("grill", "./assets/images/sprites/map_objects/grill.png");
         this.load.image("box", "./assets/images/sprites/map_objects/box.png");
 
-        // interfaz de crafting (tanto objetos como salas)
-        this.load.image("craftbg", "./assets/images/placeholders/craftbg.jpg");
-        this.load.image("roombg", "./assets/images/sprites/UI/roombg.jpg");
-        this.load.image("cookingbg", "./assets/images/sprites/UI/backgrounds/kawaii_cooking.png");
-        this.load.image("lvlupbg", "./assets/images/sprites/UI/lvlupbg.jpg");
+        // interfaz de crafting (tanto objetos como salas) 
         this.load.image("square", "./assets/images/sprites/UI/craftUI/square.png");
         this.load.image("green", "./assets/images/sprites/UI/craftUI/green.png");
-        this.load.image("storageRoomBg", "./assets/images/sprites/UI/storageRoomBg.jpg");
-        this.load.image("armoryCraftBg", "/assets/images/sprites/UI/armoryCraftfondo.jpg");
 
         // objetos
         this.load.image("coal", "./assets/images/sprites/materials/coal.png");
