@@ -37,7 +37,7 @@ export default class Psy extends Phaser.GameObjects.Container {
         this.equipedItem.setOrigin(0.5, 0.5).setScale(0.5, 0.5); //Pivote del arma con respecto al jugador
         this.add(this.equipedItem);
         
-        this.armorSprite = this.scene.add.sprite(0, 0, undefined);
+        this.armorSprite = this.scene.add.sprite(0, 40, undefined);
         this.armorSprite.setVisible(false); // Oculta por defecto al empezar
         this.add(this.armorSprite);
 
@@ -106,9 +106,9 @@ export default class Psy extends Phaser.GameObjects.Container {
 //         scene.add.image(BARRA_X - 35 , BARRA_Y - 5, "vida").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(0.25);
 //         this.staminaBar = new StatsBar(this.scene, BARRA_X, BARRA_Y * 2.5, 150, 25, 0xe5c57e).setScrollFactor(0).setDepth(200); // barra de estamina
 //         scene.add.image(BARRA_X - 35, BARRA_Y * 2.5 - 5, "stamina").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(0.25);
-        scene.add.image(BARRA_X-35 , BARRA_Y-5, "life").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(1.55);
+        scene.add.image(BARRA_X - 35 , BARRA_Y - 5, "life").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(1.55);
         this.staminaBar = new StatsBar(this.scene, BARRA_X, BARRA_Y * 2.7, 152, 25, 0xe5c57e).setScrollFactor(0).setDepth(200); // barra de estamina
-        scene.add.image(BARRA_X-35, BARRA_Y*2.7-5, "stamina").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(1.55);
+        scene.add.image(BARRA_X - 35, BARRA_Y*2.7-5, "stamina").setOrigin(0, 0).setScrollFactor(0).setDepth(1000).setScale(1.55);
 
         // estadísticas del player
         this.playerAttack = baseAttack;
@@ -519,6 +519,8 @@ export default class Psy extends Phaser.GameObjects.Container {
     updateArmor() {
         if (this.equippedArmor) {
             this.armorSprite.setTexture(this.equippedArmor.id);
+            this.armorSprite.displayHeight = this.sprite.displayHeight * 0.45;
+            this.armorSprite.scaleX = this.armorSprite.scaleY;
             this.armorSprite.setVisible(true);
         } else {
             this.armorSprite.setVisible(false);

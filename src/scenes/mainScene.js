@@ -415,7 +415,7 @@ export default class Animation extends Phaser.Scene {
         this.itemsGroup.add(new Item(this, 50, 1000 + OFF_Y, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 130, 1150 + OFF_Y, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 800, 1100 + OFF_Y, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        this.itemsGroup.add(new Item(this, this.sys.game.canvas.width + 325, this.sys.game.canvas.height + 400 + OFF_Y, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(0.10));
+        this.itemsGroup.add(new Item(this, 700, 1100 + OFF_Y, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA));
 
         //Mira si el jugador ha colisionado con un objeto
         this.physics.add.overlap(this.player, this.itemsGroup, this.player.collectItem, null, this.player); //Null: callback 

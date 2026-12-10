@@ -137,6 +137,12 @@
         "stackable": false, 
         "type": "resource" 
     },
+    "clayBlock" : {
+        "name": "Clay block", 
+        "texture": "clayBlock", 
+        "stackable": false, 
+        "type": "resource" 
+    },
     "tree" : {
         "name": "Tree", 
         "texture": "tree", 
