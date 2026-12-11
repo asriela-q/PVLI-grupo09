@@ -412,6 +412,7 @@ export default class Animation extends Phaser.Scene {
                     const roomData = ROOMS_LIST.find(r => r.object === data.room);
                     if (roomData && data.level) {
                         roomData.activeLevel = data.level;
+                        if (data.level > 1) this[data.room].changeTexture(data.room + "lvl" + data.level);
                     }
                 });
                 }
@@ -875,6 +876,7 @@ export default class Animation extends Phaser.Scene {
                 x: built.x,
                 y: built.y,
                 level: roomData ? roomData.activeLevel : 1
+
             };
         });
 
