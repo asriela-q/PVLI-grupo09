@@ -104,6 +104,7 @@ export default class Animation extends Phaser.Scene {
         this.freezeScene = false;
         this.doubleDropChance = 0;
         this.builtRooms = [];
+        this.end = false;
     }
 
     init(data) {
@@ -377,6 +378,7 @@ export default class Animation extends Phaser.Scene {
         if (this.savedGame) {
             const save = loadProgress();
             if (save) {
+                if (save.end) this.end = save.end;
                 if (save.dayCounter !== undefined) {
                     this.dayCounter = save.dayCounter;
                 }
@@ -677,7 +679,8 @@ export default class Animation extends Phaser.Scene {
         }
 
         // miramos a ver si todas las rooms son nivel 3
-        if (ROOMS_LIST.every(r => r.activeLevel >= 3)) {
+        if (ROOMS_LIST.every(r => r.activeLevel >= 3) && !this.end) {
+            this.end = true;
             this.scene.launch('end');
             this.scene.pause();
         }
@@ -911,6 +914,7 @@ export default class Animation extends Phaser.Scene {
             rooms: habitacionesGuardadas,
             resources: recursosGuardados,
             deathStone: lapidaGuardada,
+            end: this.end,
         };
 
         saveProgress(estado);
@@ -960,7 +964,7 @@ export default class Animation extends Phaser.Scene {
         }
         else if (room === "bedroom") {
             if (this.box) {
-                this.box.destroy(); 
+                this.box.destroy();
                 this.box = null;
             }
             const bedroom = new Room(this, posX, posY, "bedroom", this.psyInventory, "bedroom").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH).setOrigin(0.5, 0.5);
