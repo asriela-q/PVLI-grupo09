@@ -174,7 +174,8 @@ export default class Animation extends Phaser.Scene {
 
         //Si tiene el cubo vacío equipado, recoge agua
         if (objetoEquipado && objetoEquipado.id === "bucket") {
-            this.psyInventory.slots[objetoEquipado.slotIndex] = { id: "water_bucket", amount: 1 }; 
+            this.psyInventory.removeItemBySlot(objetoEquipado.slotIndex, 1);
+            this.psyInventory.addItemToInventory("water_bucket");
             this.player.equippedItem = null;
             this.player.updateEquipedItem();
             return; //para que no se bañe también al recoger agua
@@ -979,7 +980,7 @@ export default class Animation extends Phaser.Scene {
         }
         else if (room == "bathroom") {
             const bathroom = new Room(this, posX, posY, "bathroom", this.psyInventory, "bathroom").setScale(ROOM_SCALE).setDepth(ROOM_DEPTH).setOrigin(0.5, 0.5);
-            const bath = new Bath(this, posX + 65, posY + 35, "bath", this.stats, this.player).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH).setOrigin(0.5, 0.5);
+            const bath = new Bath(this, posX + 65, posY + 35, "bathtub", this.stats, this.player).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH).setOrigin(0.5, 0.5);
             this.interactGroup.add(bathroom);
             this.interactGroup.add(bath);
         }
