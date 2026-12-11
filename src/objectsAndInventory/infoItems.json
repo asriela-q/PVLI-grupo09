@@ -417,8 +417,7 @@
     "water_bucket" : {
         "name": "Water bucket", 
         "texture": "water_bucket",
-        "stackable": true,
-        "maxStack": 5,
+        "stackable": false, 
         "type": "bucket" 
     },
     "auraOrb" : {
