@@ -206,26 +206,26 @@ export default class Inventory {
                         }
                     }
 
+                    this.currentScene.dropItemFromInventory(this.slots[i].id, this.currentX, this.currentY + 80);
                     this.slots[i] = null;
-
                     this.renderInventory(scene, container, player, scale, false, isCrafting);
                     return;
                 }
 
+                const itemInfo = this.ITEM_ENCYCLOPEDIA[item.id];
 
-                    const itemInfo = this.ITEM_ENCYCLOPEDIA[item.id];
-
-                    if (itemInfo.type === "food") { //Si el objeto es comida se consume 
-                        const puntosComida = itemInfo.foodPoints; 
-                        scene.stats.increaseHunger(puntosComida); 
-                        //Quitamos 1 del alimento comido y se actualiza el inventario
-                        this.removeItemBySlot(i, 1);
-                        this.renderInventory(scene, container, player, scale, true);
-                    } else if (player) {
-                        player.equipItemFromInventory(item.id, i); //Equipar un objeto
-                    }
-                    
+                if (itemInfo.type === "food") { //Si el objeto es comida se consume 
+                    const puntosComida = itemInfo.foodPoints; 
+                    scene.stats.increaseHunger(puntosComida); 
+                    //Quitamos 1 del alimento comido y se actualiza el inventario
+                    this.removeItemBySlot(i, 1);
+                    this.renderInventory(scene, container, player, scale, true);
+                }
+                else if (player) {
+                    player.equipItemFromInventory(item.id, i); //Equipar un objeto
+                }          
                 });
+
                 //Texto que indica la cantidad de los objetos 
                 if (item.quantity >= 1) {
                     const textoCantidad = scene.add.text(

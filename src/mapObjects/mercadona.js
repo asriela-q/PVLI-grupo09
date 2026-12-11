@@ -132,7 +132,6 @@ export default class Mercadona extends Phaser.GameObjects.Sprite{
                 itemImage.on("pointerdown", () => {
                     if (!this.yaHaComprado) {
                         this.buy(itemId);
-                        console.log("Producto comprado");
                     }
                 });
 

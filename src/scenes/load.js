@@ -311,7 +311,6 @@ export default class Load extends Phaser.Scene {
             this.scene.start("start");
         }); 
 
-
        // Ciudad mapa
         this.load.image("bgYellow", "assets/mapa/tilesets/Background_Bleak-Yellow_TileSet.png");
         this.load.image("bgGreen", "assets/mapa/tilesets/Background_Green_TileSet.png");

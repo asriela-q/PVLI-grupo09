@@ -47,7 +47,6 @@ export default class Anvil extends Phaser.GameObjects.Sprite {
         const upgrade = this.findUpgrade(id);
         const tier = this.getTier(id);
         const room = ROOMS_LIST.find(r => r.object === 'armory');
-        console.log(room);
         // aqui comprobamos los distintos posibles casos de si se compra la upgrade o no
         if (tier >= upgrade.values.length) return 'max'; // si ha llegado al maximo, return max
         if (tier + 1 > room.activeLevel) return 'locked'; // si la armeria tiene menor niverl q la upgrade q queremos comprar, no le dejamos

@@ -25,7 +25,6 @@ export default class buildSpace extends Phaser.GameObjects.Sprite {
     //Método que borra la el buildingSpace para sustituirlo por una sala
     delete(roomToCreate) {
         this.scene.createRoom(roomToCreate, this.x, this.y);
-        console.log("se creo " + roomToCreate);
         this.destroy();
     }
 }

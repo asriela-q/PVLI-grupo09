@@ -41,7 +41,7 @@ const OFF_Y = 1536;
 const VENOM_DAMAGE = 3;
 const DURATION = 2500;
 const RYTHM = 700;
-const OBJECT_SCALE = 1.5;
+const OBJECT_SCALE = 1;
 
 // variables para el spawn de enemigos (please save me)
 const ENEMY_POS = {
@@ -263,24 +263,6 @@ export default class Animation extends Phaser.Scene {
         this.surpriseChestsGroup = this.physics.add.group({
             allowGravity: false,
         });
-        /*for (let i = 0; i < 12; i++) {
-            let randomX = Phaser.Math.Between(400, this.mapaCiudad.widthInPixels - 400);
-            let randomY = Phaser.Math.Between(400 + OFF_Y, this.mapaCiudad.heightInPixels * 0.65);
-
-            let chest = new Chest(this, randomX, randomY, "chests", 'WOODEN', this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH);
-
-            this.surpriseChestsGroup.add(chest);
-            this.interactGroup.add(chest);
-        }
-        for (let i = 0; i < 6; i++) {
-            let randomX = Phaser.Math.Between(400, this.mapaCiudad.widthInPixels - 400);
-            let randomY = Phaser.Math.Between(this.mapaCiudad.heightInPixels * 0.7, this.mapaCiudad.heightInPixels - 300);
-
-            let rareChest = new Chest(this, randomX, randomY, "chests", 'IRON', this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH)
-
-            this.surpriseChestsGroup.add(rareChest);
-            this.interactGroup.add(rareChest);
-        }*/
         
         //Grupo de Phaser para gestionar las físicas de los enemigos
         this.enemiesGroup = this.physics.add.group({
@@ -308,28 +290,6 @@ export default class Animation extends Phaser.Scene {
                 this.interactGroup.add(chest);
             });
         }
-
-       /*for (let i = 0; i < 7; i++) {
-            let randomX = Phaser.Math.Between(this.sys.game.canvas.width * -2.5, this.sys.game.canvas.width * 2.5);
-            let randomY = Phaser.Math.Between(this.sys.game.canvas.height * -2.5, this.sys.game.canvas.height * 2.5) + OFF_Y;
-    
-            let dog = new Dog(this, randomX, randomY, this.player, this.itemsGroup).setScale(0.3);
-            this.enemiesGroup.add(dog);
-        }
-        for (let i = 0; i < 10; i++) {
-            let randomX = Phaser.Math.Between(this.sys.game.canvas.width * -1.5, this.sys.game.canvas.width * 5);
-            let randomY = Phaser.Math.Between(this.sys.game.canvas.height *-1.5, this.sys.game.canvas.height * 5) + OFF_Y;
-    
-            let ghost = new Ghost(this, randomX, randomY, this.player, this.itemsGroup).setScale(0.3);
-            this.enemiesGroup.add(ghost);
-        }
-        for (let i = 0; i < 5; i++) {
-            let randomX = Phaser.Math.Between(400, this.mapaCiudad.widthInPixels - 400);
-            let randomY = Phaser.Math.Between(this.mapaCiudad.heightInPixels * 0.7, this.mapaCiudad.heightInPixels - 300);
-    
-            let cockroach = new Cockroach(this, randomX, randomY, this.player, this.itemsGroup).setScale(0.3);
-            this.enemiesGroup.add(cockroach);
-        }*/
 
         puntosOrilla.forEach(punto => {
             const zona = this.add.zone(punto.x, punto.y, 50, 50);
@@ -410,41 +370,6 @@ export default class Animation extends Phaser.Scene {
         this.itemsGroup.add(new Item(this, 1000, 1000 + OFF_Y , "iron_axe", "iron_axe", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 900, 1000+ OFF_Y , "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 800, 1000+ OFF_Y , "stone_shovel", "stone_shovel", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-
-        // esto es para cratear una sala y probar brochachos
-        /*for (let i = 0; i < 60; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1100+ OFF_Y, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        for (let i = 0; i < 30; i++)  {
-            this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "fabric", "fabric", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        for (let i = 0; i < 30; i++)  {
-            this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "straw", "straw", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        this.itemsGroup.add(new Item(this, 900, 1150+ OFF_Y, "pillow", "pillow", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        for (let i = 0; i < 60; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "stone", "stone", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        for (let i = 0; i < 60; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "clay", "clay", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 800, 1150+ OFF_Y, "brick", "brick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "metal", "metal", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        for (let i = 0; i < 100; i++)  {
-            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "iron", "iron", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        for (let i = 0; i < 2; i++)  {
-            this.itemsGroup.add(new Item(this, 600, 1100+ OFF_Y, "water_bucket", "water_bucket", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        }
-        this.itemsGroup.add(new Item(this, 600, 1100 + OFF_Y, "pan", "pan", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        this.itemsGroup.add(new Item(this, 50, 1000 + OFF_Y, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        this.itemsGroup.add(new Item(this, 130, 1150 + OFF_Y, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        this.itemsGroup.add(new Item(this, 800, 1100 + OFF_Y, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        this.itemsGroup.add(new Item(this, 700, 1100 + OFF_Y, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));*/
 
         //Mira si el jugador ha colisionado con un objeto
         this.physics.add.overlap(this.player, this.itemsGroup, this.player.collectItem, null, this.player); //Null: callback 
@@ -714,7 +639,6 @@ export default class Animation extends Phaser.Scene {
     // funcion auxiliar para cambiar el patrol de los enemigos
     setPatrol(enemy, points) {
         if (!points || !enemy.status) {
-            console.log("holiii este enemigo es tonto y no pdo cambiar el patrol");
             return;
         }
         enemy.status.patrolPoints = points;
@@ -1062,5 +986,9 @@ export default class Animation extends Phaser.Scene {
             const anvil = new Anvil(this, posX + 30, posY - 20, "anvil", this.player, this.stats).setScale(ROOM_SCALE).setDepth(OBJ_DEPTH).setOrigin(0.5, 0.5);
             this.interactGroup.add(anvil);
         }
+    }
+
+    dropItemFromInventory(item, x, y) {
+        this.itemsGroup.add(new Item(this, x, y, item, item, this.psyInventory.ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
     }
 }

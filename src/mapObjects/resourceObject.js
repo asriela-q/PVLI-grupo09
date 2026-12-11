@@ -67,7 +67,7 @@ export default class resourceObject extends Phaser.GameObjects.Sprite {
             let offsetX = Phaser.Math.Between(-15, 15);
             let offsetY = Phaser.Math.Between(-15, 15);
 
-            let droppedItem = new Item(this.scene, this.x + offsetX, this.y + offsetY, this.itemDropId, this.itemDropId, ITEM_ENCYCLOPEDIA).setScale(0.75);
+            let droppedItem = new Item(this.scene, this.x + offsetX, this.y + offsetY, this.itemDropId, this.itemDropId, ITEM_ENCYCLOPEDIA);
 
             this.group.add(droppedItem);
         }
