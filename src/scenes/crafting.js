@@ -74,6 +74,10 @@ export default class Animation extends Phaser.Scene {
     renderCraftableRecipes() {
         this.checkAvaibleCrafts();
 
+        if (this.recipesContainer) {
+            this.recipesContainer.destroy();
+        }
+
         let bg = this.add.image(0, 0, "craftbg").setOrigin(0,0);
         bg.setDisplaySize(800, 600);
 
@@ -122,11 +126,15 @@ export default class Animation extends Phaser.Scene {
         // nota: esto esta floperisimo pero genuinamente no se como hacerlo de otra manera pq con un array no me lee el dato no se por que
         let ingredient1 = this.add.image(135, cont + 20, ing1 || recipe.ing1).setOrigin(0, 0).setScale(OBJECT_SCALE);
         let num1 = this.add.text(195, cont + 70, quant1 || recipe.quant1, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
-        let ingredient2 = this.add.image(210, cont + 20, ing2 || recipe.ing2).setOrigin(0, 0).setScale(OBJECT_SCALE);
-        let num2 = this.add.text(270, cont + 70, quant2 || recipe.quant2, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
 
-        if (isRoom) this.recipesContainer.add([object, ingredient1, ingredient2, num1, num2]);
-        else this.recipesContainer.add([object, name, ingredient1, ingredient2, num1, num2]);
+        if (isRoom) this.recipesContainer.add([object, ingredient1, num1]);
+        else this.recipesContainer.add([object, name, ingredient1, num1]);
+
+        if (ing2 || recipe.ing2) {
+            let ingredient2 = this.add.image(210, cont + 20, ing2 || recipe.ing2).setOrigin(0, 0).setScale(OBJECT_SCALE);
+            let num2 = this.add.text(270, cont + 70, quant2 || recipe.quant2, { fontFamily: FONT, fontSize: "15px", color: "#ffffff" }).setOrigin(0.5, 0);
+            this.recipesContainer.add([ingredient2, num2]);
+        }
         
     }
 
@@ -139,8 +147,7 @@ export default class Animation extends Phaser.Scene {
     checkAvaibleCrafts() {
         for(let i = 0; i < Object.keys(RECIPES_LIST).length; i++) {
             const recipe = RECIPES_LIST.find(r => r.number === i);
-            if(this.inventory.checkInventory(recipe.ing1) >= recipe.quant1 &&
-               this.inventory.checkInventory(recipe.ing2) >= recipe.quant2) {
+            if(this.inventory.checkInventory(recipe.ing1) >= recipe.quant1 && (!recipe.ing2 || this.inventory.checkInventory(recipe.ing2) >= recipe.quant2)) {
                 recipe.craftable = true;
             }
             else {
@@ -148,6 +155,7 @@ export default class Animation extends Phaser.Scene {
             }
         }
     }
+    
 
     renderCraftableRooms(buildSpace) {
         this.checkAvaibleRooms();
