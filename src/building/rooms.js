@@ -81,7 +81,7 @@ var ROOMS_LIST = [
         quant2lvl2: 5,
         ing1lvl3: 'ceramic',
         quant1lvl3: 15,
-        ing2lvl3: 'bath',
+        ing2lvl3: 'bathtub',
         quant2lvl3 : 1
     },
     {  
