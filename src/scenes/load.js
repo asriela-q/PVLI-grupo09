@@ -166,7 +166,7 @@ export default class Load extends Phaser.Scene {
         this.load.image("bistec", "./assets/images/sprites/food/bistec.png");
         this.load.image("bread", "./assets/images/sprites/food/bread.png");
         this.load.image("energy_bar", "./assets/images/sprites/food/energy_bar.png");
-        this.load.image("escalope", "./assets/images/sprites/food/escalope.png");
+        this.load.image("escalope", "./assets/images/sprites/food/Escalope.png");
         this.load.image("macedonia", "./assets/images/sprites/food/macedonia.png");
         this.load.image("pineapple_juice", "./assets/images/sprites/food/pineappleJuice.png");
         this.load.image("sandwich", "./assets/images/sprites/food/sandwich.png");
