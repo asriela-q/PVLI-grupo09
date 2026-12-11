@@ -397,7 +397,8 @@
     "ceramic" : {
         "name": "Ceramic", 
         "texture": "ceramic",
-        "stackable": false, 
+        "stackable": true, 
+        "maxStack": 30,
         "type": "resource" 
     },
     "storageChest" : {
