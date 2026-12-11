@@ -83,16 +83,9 @@ export default class Load extends Phaser.Scene {
         this.load.image("armoryCraftBg", "./assets/images/sprites/UI/backgrounds/helplmao.jpg");
 
         // interfaz
-        this.load.image("button", "./assets/images/placeholders/button.png");
-        this.load.image("resumeButton", "./assets/images/placeholders/resumeButton.jpg");
-        this.load.image("exitButton", "./assets/images/placeholders/buttonExit.jpg");
-        this.load.image("controlsButton", "./assets/images/placeholders/controlsButton.jpg");
         this.load.image("dayWheel", "./assets/images/sprites/UI/wheel.png");
         this.load.image("arrow", "./assets/images/sprites/UI/arrow.png");
         this.load.image("deathStone", "./assets/images/sprites/map_objects/deathStone.png");
-        this.load.image("bgPause", "./assets/images/placeholders/bg.jpg");
-        this.load.image("bgStat", "./assets/images/sprites/UI/bg.png");
-        this.load.image("buttonPause", "./assets/images/placeholders/button.jpg");
 
         // elementos del juego
         this.load.image("craft", "./assets/images/sprites/map_objects/craft.png");
@@ -104,7 +97,6 @@ export default class Load extends Phaser.Scene {
         this.load.image("bath_full", "./assets/images/sprites/map_objects/bath_full.png");
         this.load.image("bed", "./assets/images/sprites/map_objects/bed.png");
         this.load.image("anvil", "./assets/images/sprites/materials/anvil.png");
-        this.load.spritesheet("cofre",  "assets/images/sprites/map_objects/cofreSprite.png" , { frameWidth: 64, frameHeight: 64 });
         this.load.image("grill", "./assets/images/sprites/map_objects/grill.png");
         this.load.image("box", "./assets/images/sprites/map_objects/box.png");
         this.load.image("pan", "./assets/images/sprites/map_objects/pan.png");
@@ -135,7 +127,6 @@ export default class Load extends Phaser.Scene {
         this.load.image("clay", "./assets/images/sprites/materials/clay.png");
         this.load.image("cotton", "./assets/images/sprites/materials/cotton.png");
         this.load.image("fabric", "./assets/images/sprites/materials/cloth.png");
-        this.load.image("tree", "./assets/images/placeholders/tree.png");
         this.load.image("tick", "./assets/images/sprites/tick.png");
         this.load.image("auraOrb", "./assets/images/sprites/auraOrb.gif");
         this.load.image("ceramic", "./assets/images/sprites/materials/ceramic.png");
@@ -235,9 +226,6 @@ export default class Load extends Phaser.Scene {
             frameHeight: 16 
         });
 
-        // personajes y enemigos
-        this.load.image("enemy", "./assets/images/placeholders/enemigo.png");
-
 
         this.load.spritesheet("dogAttack","./assets/images/sprites/characters/dogAttack.png",{
             frameWidth:288,
@@ -307,8 +295,6 @@ export default class Load extends Phaser.Scene {
             loadingText.destroy();
             percentText.destroy();
             assetText.destroy();
-
-            this.scene.start("start");
         }); 
 
        // Ciudad mapa
@@ -552,5 +538,7 @@ export default class Load extends Phaser.Scene {
             frameRate:3,
             repeat:-1
         })
+
+        this.scene.start("start");
     }
 }

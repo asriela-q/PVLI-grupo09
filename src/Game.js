@@ -26,9 +26,6 @@ let config = {
 		autoCenter: Phaser.Scale.NO_CENTER,
 		fullscreenTarget: "gameScreen"
 	},
-	scene: [{preload:preload, create:create}],	// Decimos a Phaser cual es nuestra escena, en este caso la escena es un 
-												//objeto formado por el método preload y create definidos más abajo en 
-												//este mismo archivo
 	physics: { 
 		default: 'arcade', 
 		arcade: { 

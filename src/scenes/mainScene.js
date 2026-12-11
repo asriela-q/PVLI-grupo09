@@ -119,11 +119,9 @@ export default class Animation extends Phaser.Scene {
         this.input.mouse.disableContextMenu(); //Para quitar lo que sale por defecto al hacer click derecho
 
         //Música
-        if (!this.sound.get('bgMusic')) {
-            this.musicaFondo = this.sound.add('bgMusic', {
-                volume: 0.5, 
-                loop: true //Se repite infinitamente
-            });
+        this.musicaFondo = this.sound.get('bgMusic');
+        if (!this.musicaFondo) {
+            this.musicaFondo = this.sound.add('bgMusic', { volume: 0.5, loop: true });
         }
         if (!this.musicaFondo.isPlaying) {
             this.musicaFondo.play();
