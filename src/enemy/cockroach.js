@@ -5,7 +5,7 @@ export default class Cockroach extends Enemy {
 constructor(scene, x, y, player, itemGroup, patrolPoints)
     {   const texture = 'cockroach';
         const vel = 120;
-        const chaseVel = 300;
+        const chaseVel = 250;
         const damage = 25;
         const defense = 60;
         const life = 500;

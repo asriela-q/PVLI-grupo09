@@ -1,8 +1,9 @@
 import Item from "../objectsAndInventory/items.js";
+const CHEST_FRAMES = { WOODEN: 0, IRON: 1, AURA: 2 }; // frame del sprite
 
 export default class Chest extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, texture, tier, itemGroup){
-        super(scene, x, y, texture);
+        super(scene, x, y, texture, CHEST_FRAMES[tier]);
         this.scene.add.existing(this); 
 
         this.chestTier = tier; // variable que guarda la tier del constructor
@@ -46,7 +47,6 @@ export default class Chest extends Phaser.GameObjects.Sprite {
             chance += itemRanks[i].probability;
             if (rng < chance) return this.spawnItem(Phaser.Utils.Array.GetRandom(itemRanks[i].items));
         }
-
     }
 
     // hace aparecer el objeto seleccionado en getRandomItem()

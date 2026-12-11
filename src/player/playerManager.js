@@ -6,8 +6,8 @@ sueño, hambre, estamina, etc.
 import StatsBar from "./barUIHandler.js";
 import Camera from "./camera.js";
 // constantes de velocidad:
-export const RUN_SPEED = 400; // velocidad al correr
-export const WALK_SPEED = 200; // velocidad al caminar
+export const RUN_SPEED = 270; // velocidad al correr
+export const WALK_SPEED = 150; // velocidad al caminar
 
 const INTERACT_RANGE = 80; // rango para interactuar con objetos
 
@@ -435,6 +435,7 @@ export default class Psy extends Phaser.GameObjects.Container {
 
         if (this.scene.resourcesGroup) {
             this.scene.physics.add.overlap(toolZone, this.scene.resourcesGroup, (hitbox, resource) => { 
+                if (!this.equippedItem) return;
                 // Comprueba si el recurso acepta esa herramienta y le resta vida
                 if (resource.hit && resource.hit(this.equippedItem.type)) {
                     if (!haGolpeado) {

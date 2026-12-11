@@ -59,13 +59,9 @@ export default class ArmoryUI extends Phaser.Scene {
         // icono de el orbe y textos
         this.orbIcon = this.add.image(30, 548, "auraOrb").setScale(0.08);
         this.orbText = this.add.text(46, 538, "", { fontFamily: FONT, fontSize: "20px", color: "#000000" });
-        //this.msgText = this.add.text(400, 573, "", { fontFamily: FONT, fontSize: "16px", color: "#000000" }).setOrigin(0.5, 0.5);
-        this.add.text(780, 545, "Q: exit", { fontFamily: FONT, fontSize: "16px", color: "#555555" }).setOrigin(1, 0.5);
 
         // mis cheats loquillos, L es para subir d nivel la sala y la O te da orbes
         if (DEBUG) {
-            //this.add.text(20, 585, "[DEBUG] L: upgrade room lvl  |  O: +100 orbs", { fontFamily: "Arial", fontSize: "11px", color: "#999999" }).setOrigin(0, 0.5);
-            //this.input.keyboard.on("keydown-L", () => { this.armory.upgradeArmory(); this.refreshUI(); });
             this.input.keyboard.on("keydown-O", () => { this.player.auraOrbs += 100; this.refreshUI(); });
         }
 

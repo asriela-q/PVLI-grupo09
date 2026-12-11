@@ -6,11 +6,19 @@
     }
 },
   "tier_IRON": {
-    "common": { "probability": 50, "items": ["stone", "coal"]
+    "common": { "probability": 50, "items": ["stone", "coal", "meat"]
     },
-    "uncommon": { "probability": 35, "items": ["straw", "metal", "fang"]
+    "uncommon": { "probability": 35, "items": ["straw", "metal", "fang", "apple"]
     },
-    "rare": { "probability": 15, "items": ["iron", "metal_sword"]
+    "rare": { "probability": 15, "items": ["iron", "iron_sword", "iron_shovel"]
     }
-}
+},
+  "tier_AURA": {
+    "common": { "probability": 50, "items": ["vegan_sandwich", "clay", "animal_skin", "coal"]
+    },
+    "uncommon": { "probability": 30, "items": ["candy", "iron_shovel", "bistec"]
+    },
+    "rare": { "probability": 20, "items": ["iron", "metal_axe", "ice_armor"]
+    }
+  }
 }

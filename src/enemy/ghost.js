@@ -5,7 +5,7 @@ export default class Ghost extends Enemy {
     constructor(scene, x, y, player, itemGroup, patrolPoints)
     {   const texture = 'ghost';
         const vel = 150;
-        const chaseVel = 300;
+        const chaseVel = 250;
         const damage = 40;
         const defense = 20;
         const life = 300;

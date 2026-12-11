@@ -74,6 +74,24 @@ const ENEMY_POS = {
         { x: 784, y: 5008, patrol: [{ x: 784, y: 5008 }, { x: 608, y: 5008 }, { x: 752, y: 4864 }] },
     ],
 };
+
+const CHEST_SPAWNS = {
+    WOODEN: [
+        { x: 368,  y: 3472 }, { x: 112,  y: 3184 }, { x: 2368, y: 1486 }, { x: 304,  y: 2416 },
+        { x: 1584, y: 2384 }, { x: 1008, y: 3856 }, { x: 1648, y: 3792 }, { x: 1776, y: 2768 },
+        { x: 2256, y: 3408 }, { x: 560,  y: 3824 }, // ciudad
+        { x: 2736, y: 2960 }, // lago
+    ],
+    IRON: [
+        { x: 1424, y: 304 }, { x: 1264, y: 688 }, { x: 2000, y: 688 }, { x: 560, y: 1296 }, // nieve
+        { x: 1776, y: 3312 }, // ciudad
+        { x: 1616, y: 5076 }, // veneno
+    ],
+    AURA: [
+        { x: 1200, y: 5104 }, { x: 432, y: 4432 }, { x: 752, y: 5008 }, // veneno
+    ],
+};
+
 const ENEMY_CLASSES = { dog: Dog, ghost: Ghost, cockroach: Cockroach }; // var con todas las clases de lo enemigos
 
 export default class Animation extends Phaser.Scene {
@@ -245,7 +263,7 @@ export default class Animation extends Phaser.Scene {
         this.surpriseChestsGroup = this.physics.add.group({
             allowGravity: false,
         });
-        for (let i = 0; i < 12; i++) {
+        /*for (let i = 0; i < 12; i++) {
             let randomX = Phaser.Math.Between(400, this.mapaCiudad.widthInPixels - 400);
             let randomY = Phaser.Math.Between(400 + OFF_Y, this.mapaCiudad.heightInPixels * 0.65);
 
@@ -262,7 +280,7 @@ export default class Animation extends Phaser.Scene {
 
             this.surpriseChestsGroup.add(rareChest);
             this.interactGroup.add(rareChest);
-        }
+        }*/
         
         //Grupo de Phaser para gestionar las físicas de los enemigos
         this.enemiesGroup = this.physics.add.group({
@@ -280,6 +298,14 @@ export default class Animation extends Phaser.Scene {
                 const enemy = new ENEMY_CLASSES[key](this, spawn.x, spawn.y, this.player, this.itemsGroup).setScale(0.3);
                 this.setPatrol(enemy, spawn.patrol);
                 this.enemiesGroup.add(enemy);
+            });
+        }
+
+        for (let tier in CHEST_SPAWNS) {
+            CHEST_SPAWNS[tier].forEach(pos => {
+                const chest = new Chest(this, pos.x, pos.y, "chests", tier, this.itemsGroup).setScale(1.75).setDepth(OBJ_DEPTH);
+                this.surpriseChestsGroup.add(chest);
+                this.interactGroup.add(chest);
             });
         }
 
@@ -386,7 +412,7 @@ export default class Animation extends Phaser.Scene {
         this.itemsGroup.add(new Item(this, 800, 1000+ OFF_Y , "stone_shovel", "stone_shovel", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
 
         // esto es para cratear una sala y probar brochachos
-        for (let i = 0; i < 60; i++)  {
+        /*for (let i = 0; i < 60; i++)  {
             this.itemsGroup.add(new Item(this, 800, 1100+ OFF_Y, "wood", "wood", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         }
         for (let i = 0; i < 30; i++)  {
@@ -418,7 +444,7 @@ export default class Animation extends Phaser.Scene {
         this.itemsGroup.add(new Item(this, 50, 1000 + OFF_Y, "stone_pick", "stone_pick", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 130, 1150 + OFF_Y, "stone_sword", "stone_sword", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
         this.itemsGroup.add(new Item(this, 800, 1100 + OFF_Y, "bucket", "bucket", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
-        this.itemsGroup.add(new Item(this, 700, 1100 + OFF_Y, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA));
+        this.itemsGroup.add(new Item(this, 700, 1100 + OFF_Y, "iron_armor", "iron_armor", ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));*/
 
         //Mira si el jugador ha colisionado con un objeto
         this.physics.add.overlap(this.player, this.itemsGroup, this.player.collectItem, null, this.player); //Null: callback 
