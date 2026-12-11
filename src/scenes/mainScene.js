@@ -1002,7 +1002,9 @@ export default class Animation extends Phaser.Scene {
         }
     }
 
-    dropItemFromInventory(item, x, y) {
-        this.itemsGroup.add(new Item(this, x, y, item, item, this.psyInventory.ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+    dropItemFromInventory(item, x, y, amount = 1) {
+        for (let i = 0; i < amount; i++) {
+            this.itemsGroup.add(new Item(this, x, y, item, item, this.psyInventory.ITEM_ENCYCLOPEDIA).setScale(OBJECT_SCALE));
+        }
     }
 }

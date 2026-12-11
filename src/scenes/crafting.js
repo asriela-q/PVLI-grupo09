@@ -120,7 +120,7 @@ export default class Animation extends Phaser.Scene {
         }  
         else {
             object = this.add.image(45, cont + 10, recipe.object).setOrigin(0, 0).setScale(OBJECT_SCALE);
-            name = this.add.text(70, cont + 70, recipe.object, { fontFamily: FONT, fontSize: "10px", color: "#ffffff" }).setOrigin(0.5, 0)
+            name = this.add.text(70, cont + 70, recipe.name, { fontFamily: FONT, fontSize: "10px", color: "#ffffff" }).setOrigin(0.5, 0)
         }   
         // se renderizan los objetos necesarios para la receta
         // nota: esto esta floperisimo pero genuinamente no se como hacerlo de otra manera pq con un array no me lee el dato no se por que
