@@ -1,11 +1,18 @@
-/**
+/*
  * Inicio del juego en Phaser. Creamos el archivo de configuración del juego y creamos
  * la clase Game de Phaser, encargada de crear e iniciar el juego.
  */
 import mainMenu from './scenes/mainMenu.js'; 
 import load from './scenes/load.js'; 
 import game from './scenes/mainScene.js'; 
-import CraftUI from './scenes/crafting.js'; 
+import CraftUI from './scenes/crafting.js';
+import credits from './scenes/credits.js';
+import stats from './scenes/stats.js';
+import storageChest from './scenes/openChest.js';
+import pauseMenu from './scenes/pauseMenu.js';
+import controls from './scenes/controls.js';
+import ArmoryUI from './scenes/armoryUI.js';
+import End from './scenes/endScene.js';
 
 let config = {
 	type: Phaser.AUTO,
@@ -13,8 +20,11 @@ let config = {
 	height: 600,
 	parent: "gameScreen",
 	pixelArt: true,
+    roundPixels: true,   
 	scale: {
-		autoCenter: Phaser.Scale.CENTER_HORIZONTALLY
+		mode: Phaser.Scale.FIT,
+		autoCenter: Phaser.Scale.NO_CENTER,
+		fullscreenTarget: "gameScreen"
 	},
 	scene: [{preload:preload, create:create}],	// Decimos a Phaser cual es nuestra escena, en este caso la escena es un 
 												//objeto formado por el método preload y create definidos más abajo en 
@@ -23,7 +33,7 @@ let config = {
 		default: 'arcade', 
 		arcade: { 
 			gravity: { y: 200 }, 
-			debug: true 
+			debug: false, 
 		},
 		checkCollision: {
             up: true,
@@ -34,11 +44,10 @@ let config = {
 	},
 
 	// ponemos las escenas utilizando el manager de Phaser
-	scene: [load, mainMenu, game, CraftUI]
+	scene: [load, mainMenu, game, CraftUI, credits, stats, storageChest, pauseMenu, controls, ArmoryUI, End]
 };
 
 new Phaser.Game(config);
-// this.scene.launch('CraftUI');  // lanza la escena para que corra a la vez que el juego
 
 // preload - método de las escenas donde se pueden cargar los recursos que necesitaremos
 function preload () {

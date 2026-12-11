@@ -12,4 +12,8 @@ El juego utiliza un estilo pixel art, por el hecho de facilitar el desarrollo pr
 ## **Assets externos:**
 
 * El resto de assets utilizados en el juego se han obtenido de la aplicación de Pinterest y de Google.
+* La música proviene de una página web llamada "downloads.khinsider.com", las canciones utilizadas fueron "Ideal and the real -end version-" (Persona 5 Royal) para el menú principal, y "A Midnight Snack: Melancholy Music from Animal Crossing: New Horizons" para el juego.
+* Los efectos de sonido fueron obtenidos de las páginas web "myinstants.com" y "pixabay.com".
+
+
 

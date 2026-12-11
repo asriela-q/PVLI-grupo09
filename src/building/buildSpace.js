@@ -11,15 +11,20 @@ export default class buildSpace extends Phaser.GameObjects.Sprite {
     // se llama al pulsar la tecla F en la mesa de crafteo
     interact(){
         this.activateCrafting();
-        console.log("me gusta chupar pito");
     }
 
     activateCrafting() {
         this.scene.scene.pause("main");
-        this.scene.scene.launch("CraftUI", { inventory: this.inventory, craft: false, buildSpace: this });
+        this.scene.scene.launch("CraftUI", { inventory: this.inventory, craft: 1, buildSpace: this });
     }
 
     changeTexture(texture) {
         this.setTexture(texture);
+    }
+
+    //Método que borra la el buildingSpace para sustituirlo por una sala
+    delete(roomToCreate) {
+        this.scene.createRoom(roomToCreate, this.x, this.y);
+        this.destroy();
     }
 }

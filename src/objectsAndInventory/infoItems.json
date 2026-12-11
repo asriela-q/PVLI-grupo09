@@ -10,19 +10,107 @@
         "name": "Stone sword",
         "texture": "stone_sword",
         "stackable": false,
-        "type": "weapon"
+        "type": "weapon",
+        "bonusAttack": 5,
+        "maxDurability": 30
+    },
+    "iron_sword" : {
+        "name": "Iron sword",
+        "texture": "iron_sword", 
+        "stackable": false,
+        "type": "weapon",
+        "bonusAttack": 10,
+        "maxDurability": 45
     },
     "metal_sword" : {
         "name": "Metal sword",
         "texture": "metal_sword", 
         "stackable": false,
-        "type": "weapon"
+        "type": "weapon",
+        "bonusAttack": 15,
+        "maxDurability": 60
     },
     "ghost_sword" : {
         "name": "Ghost sword",
         "texture": "",
         "stackable": false,
-        "type": "weapon"
+        "type": "weapon",
+        "bonusAttack": 25,
+        "maxDurability": 200
+    },
+    "stone_pick" : {
+        "name": "Stone pick",
+        "texture": "stone_pick",
+        "stackable": false,
+        "type": "pick",
+        "maxDurability": 30
+    },
+    "iron_pick" : {
+        "name": "Iron pick",
+        "texture": "iron_pick",
+        "stackable": false,
+        "type": "pick",
+        "maxDurability": 60
+    },
+    "stone_axe" : {
+        "name": "Stone axe",
+        "texture": "stone_axe",
+        "stackable": false,
+        "type": "axe",
+        "maxDurability": 30
+    },
+    "iron_axe" : {
+        "name": "Iron axe",
+        "texture": "iron_axe",
+        "stackable": false,
+        "type": "axe",
+        "maxDurability": 60
+    },
+    "stone_shovel" : {
+        "name": "Stone shovel",
+        "texture": "stone_shovel",
+        "stackable": false,
+        "type": "shovel",
+        "maxDurability": 30
+    },
+    "iron_shovel" : {
+        "name": "Iron shovel",
+        "texture": "iron_shovel",
+        "stackable": false,
+        "type": "shovel",
+        "maxDurability": 60
+    },
+    "iron_armor" : {
+        "name": "Iron armor",
+        "texture": "iron_armor",
+        "stackable": false,
+        "type": "armor",
+        "bonusDefense": 10,
+        "maxDurability": 150
+    },
+    "metal_armor" : {
+        "name": "Metal armor",
+        "texture": "metal_armor",
+        "stackable": false,
+        "type": "armor",
+        "bonusDefense": 25,
+        "maxDurability": 215
+    },
+    "ice_armor" : {
+        "name": "Ice armor",
+        "texture": "ice_armor",
+        "stackable": false,
+        "type": "armor",
+        "bonusDefense": 40,
+        "maxDurability": 100
+    },
+    "cockroach_armor" : {
+        "name": "Cockroach armor",
+        "texture": "cockroach_armor",
+        "stackable": false,
+        "type": "armor",
+        "bonusDefense": 50,
+        "maxDurability": 300
     },
     "stone" : {
         "name": "Stone", 
@@ -31,9 +119,71 @@
         "maxStack": 30, 
         "type": "resource" 
     },
+    "stoneBlock" : {
+        "name": "Stone block", 
+        "texture": "stoneBlock", 
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "ironBlock" : {
+        "name": "Iron block", 
+        "texture": "ironBlock", 
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "iceBlock" : {
+        "name": "Ice block", 
+        "texture": "iceBlock", 
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "clayBlock" : {
+        "name": "Clay block", 
+        "texture": "clayBlock", 
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "tree" : {
+        "name": "Tree", 
+        "texture": "tree", 
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "rubble" : {
+        "name": "Rubble", 
+        "texture": "tree", 
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "cottonPlant" : {
+        "name": "Cotton plant", 
+        "texture": "cottonPlant", 
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "plant" : {
+        "name": "Plant", 
+        "texture": "plant", 
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "cotton" : {
+        "name": "Cotton", 
+        "texture": "cotton",
+        "stackable": true, 
+        "maxStack": 30, 
+        "type": "resource" 
+    },
     "brick" : {
         "name": "Brick", 
         "texture": "brick",
+        "stackable": true, 
+        "maxStack": 30, 
+        "type": "resource" 
+    },
+    "ice" : {
+        "name": "Ice", 
+        "texture": "ice",
         "stackable": true, 
         "maxStack": 30, 
         "type": "resource" 
@@ -50,7 +200,8 @@
         "texture": "meat", 
         "stackable": true, 
         "maxStack": 30, 
-        "type": "resource" 
+        "foodPoints": 20,
+        "type": "food" 
     },
     "fang" : {
         "name": "Fang", 
@@ -61,7 +212,7 @@
     },
     "animal_skin" : {
         "name": "Animal skin", 
-        "texture": "an_skin", 
+        "texture": "animal_skin", 
         "stackable": true, 
         "maxStack": 30, 
         "type": "resource" 
@@ -71,7 +222,48 @@
         "texture": "seeds",
         "stackable": true, 
         "maxStack": 30, 
-        "type": "resource" 
+        "foodPoints": 5,
+        "type": "food" 
+    },
+    "apple" : {
+        "name": "Apple", 
+        "texture": "apple",
+        "stackable": true, 
+        "maxStack": 15, 
+        "foodPoints": 5,
+        "type": "food" 
+    },
+    "cereal" : {
+        "name": "Cereal", 
+        "texture": "cereal",
+        "stackable": true, 
+        "maxStack": 15, 
+        "foodPoints": 5,
+        "type": "food" 
+    },
+    "pineapple" : {
+        "name": "Pineapple", 
+        "texture": "pineapple",
+        "stackable": true, 
+        "maxStack": 15, 
+        "foodPoints": 15,
+        "type": "food" 
+    },
+    "candy" : {
+        "name": "Candy", 
+        "texture": "candy",
+        "stackable": true, 
+        "maxStack": 15, 
+        "foodPoints": 10,
+        "type": "food" 
+    },
+    "pepper" : {
+        "name": "Pepper", 
+        "texture": "pepper",
+        "stackable": true, 
+        "maxStack": 15, 
+        "foodPoints": 5,
+        "type": "food" 
     },
     "straw" : {
         "name": "Straw", 
@@ -83,36 +275,154 @@
     "torch" : {
         "name": "Torch", 
         "texture": "torch", 
-        "stackable": true, 
-        "maxStack": 30, 
-        "type": "object" 
+        "stackable": false,  
+        "type": "torch",
+        "maxDurability": 200
     },
     "metal" : {
         "name": "Metal", 
         "texture": "metal",
         "stackable": true, 
         "maxStack": 30, 
-        "type": "object" 
+        "type": "resource" 
     },
     "iron" : {
         "name": "Iron", 
         "texture": "iron",
         "stackable": true, 
         "maxStack": 30, 
-        "type": "object" 
+        "type": "resource" 
     },
     "fabric" : {
         "name": "Fabric", 
         "texture": "fabric",
         "stackable": true, 
         "maxStack": 30, 
-        "type": "object" 
+        "type": "resource" 
     },
     "clay" : {
         "name": "Clay", 
         "texture": "clay",
         "stackable": true, 
         "maxStack": 30, 
-        "type": "object" 
+        "type": "resource" 
+    },
+    "pillow" : {
+        "name": "Pillow", 
+        "texture": "pillow",
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "pan" : {
+        "name": "Pan", 
+        "texture": "pan",
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "anvil" : {
+        "name": "Anvil", 
+        "texture": "anvil",
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "bread" : {
+        "name": "Bread", 
+        "texture": "bread",
+        "stackable": false, 
+        "foodPoints": 10,
+        "type": "food" 
+    },
+    "Bistec" : {
+        "name": "Bistec", 
+        "texture": "bistec",
+        "stackable": false, 
+        "foodPoints": 50,
+        "type": "food" 
+    },
+    "energy_bar" : {
+        "name": "energy_bar", 
+        "texture": "energy_bar",
+        "stackable": false, 
+        "foodPoints": 40,
+        "type": "food" 
+    },
+    "vegan_sandwich" : {
+        "name": "vegan_sandwich", 
+        "texture": "vegan_sandwich",
+        "stackable": false, 
+        "foodPoints": 40,
+        "type": "food" 
+    },
+    "macedonia" : {
+        "name": "macedonia", 
+        "texture": "macedonia",
+        "stackable": false, 
+        "foodPoints": 30,
+        "type": "food" 
+    },
+    "escalope" : {
+        "name": "escalope", 
+        "texture": "escalope",
+        "stackable": false, 
+        "foodPoints": 50,
+        "type": "food" 
+    },
+    "whole_wheat_bread" : {
+        "name": "whole_wheat_bread", 
+        "texture": "whole_wheat_bread",
+        "stackable": false, 
+        "foodPoints": 20,
+        "type": "food" 
+    },
+    "pineapple_juice" : {
+        "name": "pineapple_juice", 
+        "texture": "pineapple_juice",
+        "stackable": false, 
+        "foodPoints": 15,
+        "type": "food" 
+    },
+    "sandwich" : {
+        "name": "sandwich", 
+        "texture": "sandwich",
+        "stackable": false, 
+        "foodPoints": 40,
+        "type": "food" 
+    },
+    "bathtub" : {
+        "name": "Bathtub", 
+        "texture": "bathtub",
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "ceramic" : {
+        "name": "Ceramic", 
+        "texture": "ceramic",
+        "stackable": true, 
+        "maxStack": 30,
+        "type": "resource" 
+    },
+    "storageChest" : {
+        "name": "Storage chest", 
+        "texture": "storageChest",
+        "stackable": false, 
+        "type": "resource" 
+    },
+    "bucket" : {
+        "name": "Bucket", 
+        "texture": "bucket",
+        "stackable": false, 
+        "type": "bucket" 
+    },
+    "water_bucket" : {
+        "name": "Water bucket", 
+        "texture": "water_bucket",
+        "stackable": false, 
+        "type": "bucket" 
+    },
+    "auraOrb" : {
+        "name": "Aura Orb",
+        "texture": "auraOrb",
+        "stackable": true, 
+        "type": "orb" 
     }
 }

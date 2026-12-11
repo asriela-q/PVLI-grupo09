@@ -1,17 +1,9 @@
 import Item from "../objectsAndInventory/items.js";
+const CHEST_FRAMES = { WOODEN: 0, IRON: 1, AURA: 2 }; // frame del sprite
 
 export default class Chest extends Phaser.GameObjects.Sprite {
-
-    // un "enum" con los distintos tiers posibles
-    /* usarlo en otro sitio, aqui no
-    CHEST_TIERS = {
-        WOODEN: 'WOODEN', // tier mas baja
-        IRON: 'IRON', // tier media
-        AURA: 'AURA' // tier mas alta
-    };*/
-
     constructor(scene, x, y, texture, tier, itemGroup){
-        super(scene, x, y, texture);
+        super(scene, x, y, texture, CHEST_FRAMES[tier]);
         this.scene.add.existing(this); 
 
         this.chestTier = tier; // variable que guarda la tier del constructor
@@ -19,6 +11,9 @@ export default class Chest extends Phaser.GameObjects.Sprite {
         this.ITEM_ENCYCLOPEDIA = scene.cache.json.get("infoItems");
         this.group = itemGroup;
 
+        // variables q controlan el rango de items q pden salir del cofre (a excepcion de las armas/armaduras y key items)
+        this.minItems = 2; // mínimo de items q pden salir de el cofre
+        this.maxItems = 5; // maximo de items q salen del cofre
     }
 
     // se llama al pulsar la tecla F
@@ -52,14 +47,23 @@ export default class Chest extends Phaser.GameObjects.Sprite {
             chance += itemRanks[i].probability;
             if (rng < chance) return this.spawnItem(Phaser.Utils.Array.GetRandom(itemRanks[i].items));
         }
-
     }
 
     // hace aparecer el objeto seleccionado en getRandomItem()
     spawnItem(item){
-        this.group.add(new Item(this.scene, this.x, this.y, this.ITEM_ENCYCLOPEDIA[item].texture, item, this.ITEM_ENCYCLOPEDIA).setScale(0.15));
-        //console.log(this.scene + this.x + this.y + this.ITEM_ENCYCLOPEDIA[item].texture + item + this.ITEM_ENCYCLOPEDIA);
-        this.destroy(this);
+        let nItems = 1; // valor para los items q son armas/armaduras/key items cualquier cosa menos un resource vamos
+        if (this.ITEM_ENCYCLOPEDIA[item].type == "resource"){
+            const r = Math.random() * (this.maxItems - this.minItems + 1) + this.minItems; // num entre minItems y maxItems + 1
+            nItems = Math.floor(r); // cogemos el entero redondeando hacia abajo
+        }
+
+        for (let i = 0; i < nItems; i++)
+            this.group.add(new Item(this.scene, this.x, this.y, this.ITEM_ENCYCLOPEDIA[item].texture, item, this.ITEM_ENCYCLOPEDIA).setScale(1.5));
+        
+        this.setActive(false).setVisible(false);
+        if (this.body) {
+            this.body.enable = false;
+        }
     }
 
     // método auxiliar para comprobar si las probabilidades estan correctas (suman exactamente 100)
@@ -70,5 +74,15 @@ export default class Chest extends Phaser.GameObjects.Sprite {
             if (add == 100) return false;
         }
         return true; // si sale del for, add != 100 por lo q devolvemos true
+    }
+
+    /*
+    Método para que los cofres vuelvan a activarse tras un tiempo (ver cicloDia en mainScene)
+    */
+    respawn(){
+        this.setActive(true).setVisible(true);
+        if (this.body) {
+            this.body.enable = true;
+        }
     }
 }

@@ -2,7 +2,7 @@ export default class Item extends Phaser.GameObjects.Sprite {
     constructor(scene, x, y, texture, itemId, ITEM_ENCYCLOPEDIA) {
         super(scene, x, y, texture);
         this.itemId = itemId;
-        //this.iteminfo = ITEM_ENCYCLOPEDIA[this.itemId];
+        //Se busca la información del objeto del json
         if (ITEM_ENCYCLOPEDIA && ITEM_ENCYCLOPEDIA[this.itemId]) {
             this.iteminfo = ITEM_ENCYCLOPEDIA[this.itemId];
         } else {
@@ -15,5 +15,4 @@ export default class Item extends Phaser.GameObjects.Sprite {
         this.body.setAllowGravity(false);
         this.body.setImmovable(true);
     }
-
 }
