@@ -29,10 +29,7 @@ export default class MainMenu extends Phaser.Scene {
         this.musicaMenu = this.sound.get('menuMusic');
 
         if (!this.musicaMenu) {
-            this.musicaMenu = this.sound.add('menuMusic', {
-            volume: 0.5,
-            loop: true
-            });
+            this.musicaMenu = this.sound.add('menuMusic', {volume: 0.5,loop: true});
         }
 
         if (!this.musicaMenu.isPlaying) {

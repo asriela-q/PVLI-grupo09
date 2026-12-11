@@ -119,11 +119,9 @@ export default class Animation extends Phaser.Scene {
         this.input.mouse.disableContextMenu(); //Para quitar lo que sale por defecto al hacer click derecho
 
         //Música
-        if (!this.sound.get('bgMusic')) {
-            this.musicaFondo = this.sound.add('bgMusic', {
-                volume: 0.5, 
-                loop: true //Se repite infinitamente
-            });
+        this.musicaFondo = this.sound.get('bgMusic');
+        if (!this.musicaFondo) {
+            this.musicaFondo = this.sound.add('bgMusic', { volume: 0.5, loop: true });
         }
         if (!this.musicaFondo.isPlaying) {
             this.musicaFondo.play();
@@ -649,9 +647,9 @@ export default class Animation extends Phaser.Scene {
     update(t, dt) {
         this.player.setDepth(10 + this.player.y / 10000);
 
-        if(!this.freezeScene && this.flecha) {
+        /*if(!this.freezeScene && this.flecha) {
             this.flecha.angle += 0.0005 * dt;
-        }
+        }*/
         this.stats.preUpdate(t,dt);
         
         this.VenomDamage(t,dt);
@@ -716,6 +714,16 @@ export default class Animation extends Phaser.Scene {
     Además, este método se encarga de resetear los recursos, los enemigos y los cofres (estos últimos por añadir) que se encuentran por el mapa
     */
     cicloDia() {
+        this.flecha.setAngle(-60); // posición de inicio del día
+        this.tweens.chain({
+            targets: this.flecha,
+            tweens: [
+                { angle: '+=120', duration: 85000 + 2000 },  // día + transición
+                { angle: '+=120', duration: 45000 + 2000 },  // tarde + transición
+                { angle: '+=120', duration: 2000 + 75000 }  // anochecer + noche
+            ]
+        });
+
         const colorDia = Phaser.Display.Color.HexStringToColor('#ffffff');      
         const colorTarde = Phaser.Display.Color.HexStringToColor('#e67e22');    
         const colorNoche = Phaser.Display.Color.HexStringToColor('#0a1128');    
@@ -725,7 +733,7 @@ export default class Animation extends Phaser.Scene {
                 //Dia
                 {
                     alpha: 0, 
-                    duration: 120000, //Dos minutos
+                    duration: 85000, //1 min y 30 segs
                     onStart: () => { 
                         this.actualizarFantasmas(false); 
                         this.doubleDropChance = 0.5;
@@ -737,7 +745,7 @@ export default class Animation extends Phaser.Scene {
                 },
                 {
                     alpha: 0,
-                    duration: 5000, 
+                    duration: 2000, 
                     onStart: () => {
                         this.capaLuz.setFillStyle(Phaser.Display.Color.GetColor(colorDia.r, colorDia.g, colorDia.b));
                     }
@@ -746,7 +754,7 @@ export default class Animation extends Phaser.Scene {
                 //Tarde
                 {
                     alpha: 0.4, 
-                    duration: 120000,
+                    duration: 45000, // 50 segs
                     onStart: () => { this.doubleDropChance = 0},
                     onUpdate: (tween) => {
                         let colorInterpolado = Phaser.Display.Color.Interpolate.ColorWithColor(colorDia, colorTarde, 100, tween.progress * 100);
@@ -756,26 +764,27 @@ export default class Animation extends Phaser.Scene {
                 //Transición de colores
                 {
                     alpha: 0.4,
-                    duration: 5000, 
+                    duration: 2000, 
                     onStart: () => {
                         this.capaLuz.setFillStyle(Phaser.Display.Color.GetColor(colorTarde.r, colorTarde.g, colorTarde.b));
                     }
                 },
-                //Noche
+                //Anochecer
                 {
-                    alpha: 0.3, 
-                    duration: 120000,
-                    onStart: () => { this.actualizarFantasmas(true); },
+                    alpha: 0.8,
+                    duration: 2000,
                     onUpdate: (tween) => {
                         let colorInterpolado = Phaser.Display.Color.Interpolate.ColorWithColor(colorTarde, colorNoche, 100, tween.progress * 100);
                         this.capaLuz.setFillStyle(Phaser.Display.Color.GetColor(colorInterpolado.r, colorInterpolado.g, colorInterpolado.b));
                     }
                 },
+                //Noche
                 {
                     alpha: 0.8,
-                    duration: 5000,
+                    duration: 75000,
                     onStart: () => {
                         this.capaLuz.setFillStyle(Phaser.Display.Color.GetColor(colorNoche.r, colorNoche.g, colorNoche.b));
+                        this.actualizarFantasmas(true);
                     },
                     onComplete: () => {
                         this.dayCounter++;

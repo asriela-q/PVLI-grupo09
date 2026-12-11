@@ -47,6 +47,9 @@ export default class Psy extends Phaser.GameObjects.Container {
         this.scene.physics.add.existing(this); // Le añadimos físicas al jugador
         this.body.setAllowGravity(false); // Así el jugador no cae por la gravidad de la física
 
+        this.body.setSize(70, 50); // ancho y alto del collider
+        this.body.setOffset(-40, 50);
+
         //Qué lleva el jugador en la mano
         this.equippedItem = null;
         this.updateEquipedItem(); //Al principio no llevará nada

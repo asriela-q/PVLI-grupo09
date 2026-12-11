@@ -257,7 +257,9 @@ var RECIPES_LIST = [
         craftable: false,
         numIngredients: 2,
         ing1: 'ceramic',
-        quant1: 15
+        quant1: 15,
+        ing2: 'clay',
+        quant2: 10
     },
     {
         //->Yunque: 15 metal.
@@ -267,7 +269,9 @@ var RECIPES_LIST = [
         craftable: false,
         numIngredients: 2,
         ing1: 'metal',
-        quant1: 15
+        quant1: 15,
+        ing2: 'coal',
+        quant1: 3
     },
 ];
 
