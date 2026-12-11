@@ -93,7 +93,7 @@ export default class Load extends Phaser.Scene {
         this.load.spritesheet("chests", "./assets/images/sprites/map_objects/chests.png" , { frameWidth: 32, frameHeight: 32 });
         this.load.image("mercadona", "./assets/images/sprites/map_objects/mercadona.png")
         this.load.image("storageChest", "./assets/images/sprites/map_objects/storage_chest.png");
-        this.load.image("bath", "./assets/images/sprites/map_objects/bath.png");
+        this.load.image("bathtub", "./assets/images/sprites/map_objects/bath.png");
         this.load.image("bath_full", "./assets/images/sprites/map_objects/bath_full.png");
         this.load.image("bed", "./assets/images/sprites/map_objects/bed.png");
         this.load.image("anvil", "./assets/images/sprites/materials/anvil.png");

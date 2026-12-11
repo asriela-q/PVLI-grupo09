@@ -251,7 +251,7 @@ var RECIPES_LIST = [
     },
     {
         //->Bañera: 15 cerámica.
-        object: 'bath',
+        object: 'bathtub',
         number: 20,
         unlocked: false,
         craftable: false,
@@ -271,7 +271,7 @@ var RECIPES_LIST = [
         ing1: 'metal',
         quant1: 15,
         ing2: 'coal',
-        quant1: 3
+        quant2: 3
     },
 ];
 
