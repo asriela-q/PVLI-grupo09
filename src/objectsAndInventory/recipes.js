@@ -152,19 +152,6 @@ var RECIPES_LIST = [
 
     },
     {
-        //->Armadura de hierro: 10 de hierro
-        name: 'iron armor',
-        object: 'iron_armor',
-        number: 11,
-        unlocked: false,
-        craftable: false,
-        numIngredients: 2,
-        ing1: 'iron',
-        quant1: 10,
-        ing2: 'animal_skin',
-        quant2: 3
-    },
-    {
         //->Armadura de hielo: 10 de hielo
         name: 'ice armor',
         object: 'ice_armor',
