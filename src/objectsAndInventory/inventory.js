@@ -206,7 +206,9 @@ export default class Inventory {
                         }
                     }
 
-                    this.currentScene.dropItemFromInventory(this.slots[i].id, this.currentX, this.currentY + 80);
+                    if (this.slots[i].durability === undefined) {
+                        this.currentScene.dropItemFromInventory(this.slots[i].id, this.currentX, this.currentY + 80, this.slots[i].quantity);
+                    }
                     this.slots[i] = null;
                     this.renderInventory(scene, container, player, scale, false, isCrafting);
                     return;

@@ -6,6 +6,7 @@ var RECIPES_LIST = [
     //Recetas nivel 1:
     {  
         //->Espada de piedra: 2 madera, 6 piedra.
+        name: 'stone sword',
         object: 'stone_sword',  // nombre del objeto
         number: 0,  // número de receta en la lista de recetas (solo sirve para la lógica del juego)
         unlocked: true,  // si se ha desbloqueado la receta
@@ -19,6 +20,7 @@ var RECIPES_LIST = [
     },
     {
         //->Pico de piedra: 4 madera, 3 piedra.
+        name: 'stone pickaxe',
         object: 'stone_pick',
         number: 1,
         unlocked: true,
@@ -31,6 +33,7 @@ var RECIPES_LIST = [
     },
     {
         //->Hacha de piedra: 4 madera, 6 piedra
+        name: 'stone axe',
         object: 'stone_axe',
         number: 2,
         unlocked: true,
@@ -43,6 +46,7 @@ var RECIPES_LIST = [
     },
     {
         //->Pala de piedra: 4 madera, 4 piedra.
+        name: 'stone shovel',
         object: 'stone_shovel',
         number: 3,
         unlocked: true,
@@ -55,6 +59,7 @@ var RECIPES_LIST = [
     },
     {
         //->Metal : 1 carbón, 2 hierro.
+        name: 'metal',
         object: 'metal',
         number: 4,
         unlocked: true,
@@ -68,6 +73,7 @@ var RECIPES_LIST = [
     },
     {
         //->Antorcha: 1 madera, 1 carbón.
+        name: 'torch',
         object: 'torch',
         number: 5,
         unlocked: true,
@@ -81,6 +87,7 @@ var RECIPES_LIST = [
     },
     {
         //->Cubo: 2 de hierro.
+        name: 'bucket',
         object: 'bucket',
         number: 6,
         unlocked: true,
@@ -92,6 +99,7 @@ var RECIPES_LIST = [
     //Recetas nivel 2:
     {
         //->Armadura de hierro: 10 de hierro.
+        name: 'iron armor',
         object: 'iron_armor',
         number: 7,
         unlocked: false,
@@ -104,6 +112,7 @@ var RECIPES_LIST = [
     },
     {
         //->Espada de hierro: 2 madera, 6 hierro.
+        name: 'iron sword',
         object: 'iron_sword',
         number: 8,
         unlocked: false,
@@ -116,6 +125,7 @@ var RECIPES_LIST = [
     },
     {  
         //->Espada de metal: 2 de madera, 6 de metal
+        name: 'metal sword',
         object: 'metal_sword',
         number: 9,
         unlocked: false,
@@ -129,6 +139,7 @@ var RECIPES_LIST = [
     },
     {
         //->Armadura de metal: 10 de metal
+        name: 'metal armor',
         object: 'metal_armor',
         number: 10,
         unlocked: false,
@@ -141,21 +152,10 @@ var RECIPES_LIST = [
 
     },
     {
-        //->Armadura de hierro: 10 de hierro
-        object: 'iron_armor',
-        number: 11,
-        unlocked: false,
-        craftable: false,
-        numIngredients: 2,
-        ing1: 'iron',
-        quant1: 10,
-        ing2: 'animal_skin',
-        quant2: 3
-    },
-    {
         //->Armadura de hielo: 10 de hielo
+        name: 'ice armor',
         object: 'ice_armor',
-        number: 12,
+        number: 11,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -166,8 +166,9 @@ var RECIPES_LIST = [
     },
     {
         //->Pico de hierro: 4 madera, 3 hierro.
+        name: 'iron pickaxe',
         object: 'iron_pick',
-        number: 13,
+        number: 12,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -178,8 +179,9 @@ var RECIPES_LIST = [
     },
     {
         //->Hacha de hierro: 4 madera, 6 hierro.
+        name: 'iron axe',
         object: 'iron_axe',
-        number: 14,
+        number: 13,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -190,8 +192,9 @@ var RECIPES_LIST = [
     },
     {
         //->Pala de hierro: 4 madera, 4 hierro.
+        name: 'iron shovel',
         object: 'iron_shovel',
-        number: 15,
+        number: 14,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -202,8 +205,9 @@ var RECIPES_LIST = [
     },
     {
         //->Cerámica: 5 de arcilla.
+        name: 'ceramic',
         object: 'ceramic',
-        number: 16,
+        number: 15,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -214,8 +218,9 @@ var RECIPES_LIST = [
     },
     {
         //->Tela: 4 algodón, 6 de paja.
+        name: 'fabric',
         object: 'fabric',
-        number: 17,
+        number: 16,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -227,8 +232,9 @@ var RECIPES_LIST = [
     //Recetas nivel 3:
     {
         //->Almohada: 10 de tela, 15 algodón.
+        name: 'pillow',
         object: 'pillow',
-        number: 18,
+        number: 17,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -239,8 +245,9 @@ var RECIPES_LIST = [
     },
     {
         //->Sartén: 5 piedra, 5 hierro.
+        name: 'pan',
         object: 'pan',
-        number: 19,
+        number: 18,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -251,8 +258,9 @@ var RECIPES_LIST = [
     },
     {
         //->Bañera: 15 cerámica.
+        name: 'bathtub',
         object: 'bathtub',
-        number: 20,
+        number: 19,
         unlocked: false,
         craftable: false,
         numIngredients: 2,
@@ -263,8 +271,9 @@ var RECIPES_LIST = [
     },
     {
         //->Yunque: 15 metal.
+        name: 'anvil',
         object: 'anvil',
-        number: 21,
+        number: 20,
         unlocked: false,
         craftable: false,
         numIngredients: 2,

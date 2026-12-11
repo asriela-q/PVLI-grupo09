@@ -30,7 +30,7 @@ export default class Bath extends Phaser.GameObjects.Sprite {
         this.player.movePsy(this.x, this.y);
         this.scene.time.delayedCall(4000, () => {
             this.player.movePsy(playerX, playerY);
-            this.setTexture("bath");
+            this.setTexture("bathtub");
             this.player.isBathing = false;
         }
     );

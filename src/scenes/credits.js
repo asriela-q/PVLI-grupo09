@@ -70,7 +70,7 @@ export default class credits extends Phaser.Scene {
         this.tweens.add({
             targets: format,
             y: -format.height - 50,
-            duration: 15000,
+            duration: 20000,
             ease: 'Linear',
             onComplete: () => this.volver()
         });

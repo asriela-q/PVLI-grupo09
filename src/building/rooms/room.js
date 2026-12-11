@@ -10,6 +10,7 @@ export default class Room extends Phaser.GameObjects.Sprite {
 
         this.scene.add.existing(this); 
         this.scene.physics.add.existing(this, true);
+        scene[roomId] = this;
     }
 
     interact(){

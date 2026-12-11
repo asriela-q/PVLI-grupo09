@@ -30,14 +30,14 @@ export default class Craft extends Phaser.GameObjects.Sprite {
         const room = ROOMS_LIST.find(r => r.object === 'workshop');
         if (room.activeLevel > this.currentLvl) {
             if (room.activeLevel === 2) {
-                for (let i = 7; i < 18; i++) {
+                for (let i = 7; i < 17; i++) {
                     const recipe = OBJECT_LIST.find(r => r.number === i);
                     recipe.unlocked = true;
                 }
                 this.currentLvl = 2;
             }
             else if (room.activeLevel === 3) {
-                for (let i = 18; i < 22; i++) {
+                for (let i = 18; i < 21; i++) {
                     const recipe = OBJECT_LIST.find(r => r.number === i);
                     recipe.unlocked = true;
                 }
